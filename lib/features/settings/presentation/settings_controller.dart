@@ -345,7 +345,7 @@ class SettingsController extends _$SettingsController {
       price: r'~$0.22 / 100 logs',
       accuracy: 96,
       description:
-          'Recommended default — fast, cheap, multilingual, and among the most accurate',
+          'Padrão recomendado — rápido, barato, multilíngue e entre os mais precisos',
     ),
     AIModelInfo(
       id: 'google/gemini-3.7-flash',
@@ -353,7 +353,7 @@ class SettingsController extends _$SettingsController {
       price: r'~$0.14 / 100 logs',
       accuracy: 95,
       description:
-          'Good accuracy for the price, but ~3x slower than 3.5 Flash with no accuracy gain',
+          'Boa precisão pelo preço, mas ~3x mais lento que o 3.5 Flash sem ganho de precisão',
     ),
     AIModelInfo(
       id: 'google/gemini-3-flash-preview',
@@ -361,7 +361,7 @@ class SettingsController extends _$SettingsController {
       price: r'~$0.07 / 100 logs',
       accuracy: 93,
       description:
-          'Cheapest and fast, but 3.5 Flash is more accurate for a bit more',
+          'O mais barato e rápido, mas o 3.5 Flash é mais preciso por um pouco mais',
     ),
     AIModelInfo(
       id: 'x-ai/grok-4.3',
@@ -369,7 +369,7 @@ class SettingsController extends _$SettingsController {
       price: r'~$0.25 / 100 logs',
       accuracy: 95,
       description:
-          'Good accuracy at low cost, but slower than the Flash models',
+          'Boa precisão com custo baixo, mas mais lento que os modelos Flash',
     ),
     AIModelInfo(
       id: 'anthropic/claude-opus-4.8',
@@ -377,14 +377,14 @@ class SettingsController extends _$SettingsController {
       price: r'~$0.69 / 100 logs',
       accuracy: 95,
       description:
-          'Fast and accurate, but 3.5 Flash matches it for a third the price',
+          'Rápido e preciso, mas o 3.5 Flash iguala por um terço do preço',
     ),
     AIModelInfo(
       id: 'anthropic/claude-sonnet-5',
       name: 'Claude Sonnet 5',
       price: r'~$0.41 / 100 logs',
       accuracy: 94,
-      description: 'Solid all-rounder: mid cost, mid speed, good accuracy',
+      description: 'Equilibrado: custo médio, velocidade média, boa precisão',
     ),
     AIModelInfo(
       id: 'openai/gpt-5.6-luna-pro',
@@ -392,21 +392,21 @@ class SettingsController extends _$SettingsController {
       price: r'~$0.23 / 100 logs',
       accuracy: 94,
       description:
-          'Matches Claude Sonnet 5\'s accuracy for near half the price, but the 2nd-slowest model here',
+          'Iguala a precisão do Claude Sonnet 5 por quase metade do preço, mas é o 2º mais lento da lista',
     ),
     AIModelInfo(
       id: 'openai/gpt-5.5',
       name: 'GPT-5.5',
       price: r'~$1.17 / 100 logs',
       accuracy: 96,
-      description: 'Most accurate overall, but slow and expensive',
+      description: 'O mais preciso no geral, mas lento e caro',
     ),
     AIModelInfo(
       id: 'google/gemini-3.1-pro-preview',
       name: 'Gemini 3.1 Pro',
       price: r'~$1.37 / 100 logs',
       accuracy: 95,
-      description: 'Slow and pricey, with no accuracy gain over 3.5 Flash',
+      description: 'Lento e caro, sem ganho de precisão sobre o 3.5 Flash',
     ),
     AIModelInfo(
       id: 'openai/gpt-5.6-terra-pro',
@@ -414,7 +414,7 @@ class SettingsController extends _$SettingsController {
       price: r'~$1.70 / 100 logs',
       accuracy: 95,
       description:
-          'Same accuracy as much cheaper options — the priciest and among the slowest models here',
+          'Mesma precisão de opções bem mais baratas — o mais caro e entre os mais lentos da lista',
     ),
     AIModelInfo(
       id: 'minimax/minimax-m3',
@@ -422,14 +422,14 @@ class SettingsController extends _$SettingsController {
       price: r'~$0.07 / 100 logs',
       accuracy: 93,
       description:
-          'Cheap, but slower and only middling accuracy with occasional large errors',
+          'Barato, mas mais lento e com precisão mediana, com erros grandes ocasionais',
     ),
     AIModelInfo(
       id: 'openai/gpt-5.4-mini',
       name: 'GPT-5.4 Mini',
       price: r'~$0.09 / 100 logs',
       accuracy: 88,
-      description: 'Very fast and cheap, but clearly the least accurate',
+      description: 'Muito rápido e barato, mas claramente o menos preciso',
     ),
     AIModelInfo(
       id: 'google/gemma-4-31b-it',
@@ -437,7 +437,7 @@ class SettingsController extends _$SettingsController {
       price: r'~$0.01 / 100 logs',
       accuracy: 89,
       description:
-          'Cheapest of all, but the least accurate — expect big misses on some foods',
+          'O mais barato de todos, mas o menos preciso — espere erros grandes em alguns alimentos',
     ),
     AIModelInfo(
       id: 'xiaomi/mimo-v2.5',
@@ -445,13 +445,13 @@ class SettingsController extends _$SettingsController {
       price: r'~$0.02 / 100 logs',
       accuracy: 88,
       description:
-          'Very cheap, but painfully slow (~30s/log) and among the least accurate',
+          'Muito barato, mas lento demais (~30s por registro) e entre os menos precisos',
     ),
     AIModelInfo(
       id: 'custom',
-      name: 'Custom OpenRouter model',
-      price: 'Varies',
-      description: 'Advanced, not recommended',
+      name: 'Modelo personalizado do OpenRouter',
+      price: 'Varia',
+      description: 'Avançado, não recomendado',
     ),
   ];
 

@@ -77,7 +77,7 @@ const List<AiProviderInfo> kAiProviders = [
     name: 'Together',
     baseUrl: 'https://api.together.xyz/v1',
     apiKeyUrl: 'https://api.together.xyz/settings/api-keys',
-    keyHint: 'API key',
+    keyHint: 'Chave de API',
     suggestedModel: 'meta-llama/Llama-3.3-70B-Instruct-Turbo',
   ),
   AiProviderInfo(
@@ -90,10 +90,10 @@ const List<AiProviderInfo> kAiProviders = [
   ),
   AiProviderInfo(
     id: kCustomProviderId,
-    name: 'Custom (OpenAI-compatible)',
+    name: 'Personalizado (compatível com OpenAI)',
     baseUrl: null,
     apiKeyUrl: null,
-    keyHint: 'API key',
+    keyHint: 'Chave de API',
     suggestedModel: '',
   ),
 ];

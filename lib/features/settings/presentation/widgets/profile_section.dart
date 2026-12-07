@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:nutrinutri/core/domain/nutrition_metric.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
+import 'package:nutrinutri/l10n/metric_labels.dart';
 
 final FilteringTextInputFormatter _decimalMetricFormatter =
     FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'));
@@ -31,12 +33,15 @@ class ProfileSection extends StatelessWidget {
     return metricGoalControllers[metric]!;
   }
 
-  Widget _buildMetricGoalField(NutritionMetricType metric) {
+  Widget _buildMetricGoalField(
+    AppLocalizations l10n,
+    NutritionMetricType metric,
+  ) {
     return SizedBox(
       width: 190,
       child: _NumericField(
         controller: _controllerFor(metric),
-        labelText: '${metric.label} (${metric.unit})',
+        labelText: '${metric.localizedLabel(l10n)} (${metric.unit})',
         allowDecimal: true,
       ),
     );
@@ -44,6 +49,7 @@ class ProfileSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final nonCalorieMetrics = NutritionMetricType.values
         .where((metric) => metric != NutritionMetricType.calories)
         .toList(growable: false);
@@ -51,24 +57,33 @@ class ProfileSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Personal Profile',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        Text(
+          l10n.settingsPersonalProfile,
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         const Gap(16),
         Row(
           children: [
             Expanded(
-              child: _NumericField(controller: ageController, labelText: 'Age'),
+              child: _NumericField(
+                controller: ageController,
+                labelText: l10n.settingsAge,
+              ),
             ),
             const Gap(16),
             Expanded(
               child: _DropdownField<String>(
-                labelText: 'Biological Sex',
+                labelText: l10n.settingsBiologicalSex,
                 value: gender,
-                items: const [
-                  DropdownMenuItem(value: 'male', child: Text('Male')),
-                  DropdownMenuItem(value: 'female', child: Text('Female')),
+                items: [
+                  DropdownMenuItem(
+                    value: 'male',
+                    child: Text(l10n.settingsMale),
+                  ),
+                  DropdownMenuItem(
+                    value: 'female',
+                    child: Text(l10n.settingsFemale),
+                  ),
                 ],
                 onChanged: onGenderChanged,
               ),
@@ -81,7 +96,7 @@ class ProfileSection extends StatelessWidget {
             Expanded(
               child: _NumericField(
                 controller: weightController,
-                labelText: 'Weight (kg)',
+                labelText: l10n.settingsWeightKg,
                 suffixText: 'kg',
               ),
             ),
@@ -89,7 +104,7 @@ class ProfileSection extends StatelessWidget {
             Expanded(
               child: _NumericField(
                 controller: heightController,
-                labelText: 'Height (cm)',
+                labelText: l10n.settingsHeightCm,
                 suffixText: 'cm',
               ),
             ),
@@ -97,28 +112,28 @@ class ProfileSection extends StatelessWidget {
         ),
         const Gap(16),
         _DropdownField<String>(
-          labelText: 'Activity Level',
+          labelText: l10n.settingsActivityLevel,
           value: activityLevel,
-          items: const [
+          items: [
             DropdownMenuItem(
               value: 'sedentary',
-              child: Text('Sedentary (Office job)'),
+              child: Text(l10n.settingsActivitySedentary),
             ),
             DropdownMenuItem(
               value: 'light',
-              child: Text('Light (Exercise 1-3x/week)'),
+              child: Text(l10n.settingsActivityLight),
             ),
             DropdownMenuItem(
               value: 'moderate',
-              child: Text('Moderate (Exercise 3-5x/week)'),
+              child: Text(l10n.settingsActivityModerate),
             ),
             DropdownMenuItem(
               value: 'very_active',
-              child: Text('Active (Exercise 6-7x/week)'),
+              child: Text(l10n.settingsActivityActive),
             ),
             DropdownMenuItem(
               value: 'super_active',
-              child: Text('Super Active (Physical job)'),
+              child: Text(l10n.settingsActivitySuperActive),
             ),
           ],
           onChanged: onActivityLevelChanged,
@@ -126,21 +141,21 @@ class ProfileSection extends StatelessWidget {
         const Gap(16),
         _NumericField(
           controller: _controllerFor(NutritionMetricType.calories),
-          labelText: 'Daily Calorie Goal',
-          helperText: 'Auto-calculated (Maintenance - 250)',
+          labelText: l10n.settingsDailyCalorieGoal,
+          helperText: l10n.settingsAutoCalculatedHelper,
           allowDecimal: true,
         ),
         const Gap(16),
-        const Text(
-          'Metric Goals (Optional)',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        Text(
+          l10n.settingsMetricGoalsOptional,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         ),
         const Gap(8),
         Wrap(
           spacing: 12,
           runSpacing: 12,
           children: nonCalorieMetrics
-              .map(_buildMetricGoalField)
+              .map((metric) => _buildMetricGoalField(l10n, metric))
               .toList(growable: false),
         ),
       ],

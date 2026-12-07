@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 class FoodImagePicker extends StatelessWidget {
   const FoodImagePicker({
@@ -16,6 +17,7 @@ class FoodImagePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -31,14 +33,18 @@ class FoodImagePicker extends StatelessWidget {
                   : null,
             ),
             child: image == null
-                ? const Column(
+                ? Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.add_a_photo, size: 40, color: Colors.grey),
-                      Gap(8),
+                      const Icon(
+                        Icons.add_a_photo,
+                        size: 40,
+                        color: Colors.grey,
+                      ),
+                      const Gap(8),
                       Text(
-                        'Tap to add photo',
-                        style: TextStyle(color: Colors.grey),
+                        l10n.loggingTapToAddPhoto,
+                        style: const TextStyle(color: Colors.grey),
                       ),
                     ],
                   )
@@ -54,12 +60,12 @@ class FoodImagePicker extends StatelessWidget {
                   ? () => onPickImage(ImageSource.camera)
                   : null,
               icon: const Icon(Icons.camera_alt),
-              label: const Text('Camera'),
+              label: Text(l10n.loggingCamera),
             ),
             TextButton.icon(
               onPressed: () => onPickImage(ImageSource.gallery),
               icon: const Icon(Icons.photo_library),
-              label: const Text('Gallery'),
+              label: Text(l10n.loggingGallery),
             ),
           ],
         ),

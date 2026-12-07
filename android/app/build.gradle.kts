@@ -1,10 +1,8 @@
 import java.util.Properties
 import java.io.FileInputStream
-import org.gradle.api.attributes.Attribute
 
 plugins {
     id("com.android.application")
-    id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
     id("com.google.android.gms.oss-licenses-plugin")
@@ -26,9 +24,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
 
     defaultConfig {
         applicationId = "sk.popelis.nutrinutri"
@@ -58,22 +53,16 @@ android {
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
 flutter {
     source = "../.."
 }
 
 dependencies {
     implementation("com.google.android.gms:play-services-oss-licenses:17.4.0")
-}
-
-// Workaround for OSS Licenses Plugin variant ambiguity in AGP 8+
-configurations.all {
-    attributes {
-        // If the query doesn't specify an artifact type, we force it to 'android-classes-jar'
-        // to stop the plugin from getting confused by the multiple variants.
-        attribute(
-            Attribute.of("artifactType", String::class.java),
-            "android-classes-jar"
-        )
-    }
 }

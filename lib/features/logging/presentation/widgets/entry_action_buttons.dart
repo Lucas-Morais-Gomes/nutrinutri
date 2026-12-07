@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:nutrinutri/core/widgets/confirm_dialog.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 class EntryActionButtons extends StatelessWidget {
   const EntryActionButtons({
@@ -17,6 +18,7 @@ class EntryActionButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Row(
       children: [
         if (isEditing) ...[
@@ -27,10 +29,11 @@ class EntryActionButtons extends StatelessWidget {
                   : () async {
                       final confirmed = await showDialog<bool>(
                         context: context,
-                        builder: (context) => const ConfirmDialog(
-                          title: 'Delete Entry',
-                          content:
-                              'Are you sure you want to delete this entry?',
+                        builder: (context) => ConfirmDialog(
+                          title: l10n.loggingDeleteEntry,
+                          content: l10n.loggingDeleteEntryConfirm,
+                          confirmText: l10n.delete,
+                          cancelText: l10n.cancel,
                         ),
                       );
 
@@ -39,7 +42,7 @@ class EntryActionButtons extends StatelessWidget {
                       }
                     },
               icon: const Icon(Icons.delete_outline),
-              label: const Text('Delete'),
+              label: Text(l10n.delete),
               style: OutlinedButton.styleFrom(
                 foregroundColor: Theme.of(context).colorScheme.error,
                 side: BorderSide(color: Theme.of(context).colorScheme.error),
@@ -56,7 +59,9 @@ class EntryActionButtons extends StatelessWidget {
           child: FilledButton.icon(
             onPressed: isLoading ? null : onSave,
             icon: const Icon(Icons.check_circle_outline),
-            label: Text(isEditing ? 'Update Entry' : 'Save to Diary'),
+            label: Text(
+              isEditing ? l10n.loggingUpdateEntry : l10n.loggingSaveToDiary,
+            ),
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 16),
               shape: RoundedRectangleBorder(

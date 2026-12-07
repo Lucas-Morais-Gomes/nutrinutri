@@ -55,4 +55,579 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get retry => 'Tentar novamente';
+
+  @override
+  String get loggingEditEntry => 'Editar entrada';
+
+  @override
+  String get loggingLogExercise => 'Registrar exercício';
+
+  @override
+  String get loggingLogFood => 'Registrar comida';
+
+  @override
+  String get loggingSettings => 'Configurações';
+
+  @override
+  String get loggingPleaseSetApiKey =>
+      'Defina sua chave de API nas Configurações';
+
+  @override
+  String get loggingPleaseProvideTextOrImage =>
+      'Informe um texto ou uma imagem.';
+
+  @override
+  String loggingFailedToAddEntry(String error) {
+    return 'Falha ao adicionar entrada: $error';
+  }
+
+  @override
+  String loggingFailedToSave(String error) {
+    return 'Falha ao salvar: $error';
+  }
+
+  @override
+  String loggingFailedToDelete(String error) {
+    return 'Falha ao excluir: $error';
+  }
+
+  @override
+  String get loggingDescribeExercise => 'Descreva o exercício';
+
+  @override
+  String get loggingAiPromptLabel => 'Prompt de IA (opcional se houver imagem)';
+
+  @override
+  String get loggingExerciseHint => 'ex.: 30 min correndo';
+
+  @override
+  String get loggingFoodHint => 'ex.: 2 ovos e torrada';
+
+  @override
+  String get loggingAddEntryWithAi => 'Adicionar entrada com IA';
+
+  @override
+  String get loggingOr => 'OU';
+
+  @override
+  String get loggingEnterManually => 'Inserir manualmente';
+
+  @override
+  String get loggingEntryDetails => 'Detalhes da entrada';
+
+  @override
+  String get loggingExerciseName => 'Nome do exercício';
+
+  @override
+  String get loggingFoodName => 'Nome da comida';
+
+  @override
+  String get loggingCalories => 'Calorias';
+
+  @override
+  String get loggingCaloriesBurned => 'Calorias queimadas';
+
+  @override
+  String get loggingDurationMin => 'Duração (min)';
+
+  @override
+  String get loggingTapToAddPhoto => 'Toque para adicionar foto';
+
+  @override
+  String get loggingCamera => 'Câmera';
+
+  @override
+  String get loggingGallery => 'Galeria';
+
+  @override
+  String get loggingSelectIcon => 'Selecionar ícone';
+
+  @override
+  String get loggingBackToAiWizard => 'Voltar ao assistente de IA';
+
+  @override
+  String get loggingDeleteEntry => 'Excluir entrada';
+
+  @override
+  String get loggingDeleteEntryConfirm =>
+      'Tem certeza de que deseja excluir esta entrada?';
+
+  @override
+  String get loggingUpdateEntry => 'Atualizar entrada';
+
+  @override
+  String get loggingSaveToDiary => 'Salvar no diário';
+
+  @override
+  String loggingSuggestionNutrition(
+    String calories,
+    String protein,
+    String carbs,
+    String fats,
+  ) {
+    return '$calories cal | P:$protein C:$carbs G:$fats';
+  }
+
+  @override
+  String get onboardingSetupTitle => 'Configurar NutriNutri';
+
+  @override
+  String onboardingStepIndicator(String current, String total) {
+    return 'Etapa $current de $total';
+  }
+
+  @override
+  String get onboardingConnectDriveTitle => 'Conectar o Google Drive';
+
+  @override
+  String get onboardingConnectDriveDescription =>
+      'Opcional: entre para sincronizar seu diário entre dispositivos.';
+
+  @override
+  String get onboardingSetGoalsTitle => 'Defina suas metas';
+
+  @override
+  String get onboardingSetGoalsDescription =>
+      'Adicione suas medidas corporais e metas nutricionais. As calorias são calculadas automaticamente.';
+
+  @override
+  String get onboardingConnectAiTitle => 'Conectar provedor de IA';
+
+  @override
+  String get onboardingConnectAiDescription =>
+      'Escolha seu provedor de IA e adicione sua chave de API e as configurações do modelo para análise de alimentos.';
+
+  @override
+  String get onboardingFinishSetup => 'Concluir configuração';
+
+  @override
+  String onboardingLoadDefaultsError(String error) {
+    return 'Não foi possível carregar os padrões de configuração: $error';
+  }
+
+  @override
+  String onboardingSyncComplete(String downloaded, String uploaded) {
+    return 'Sincronização concluída: ↓$downloaded ↑$uploaded';
+  }
+
+  @override
+  String onboardingSyncFailedError(String error) {
+    return 'Falha na sincronização: $error';
+  }
+
+  @override
+  String onboardingConnectedAndSynced(String downloaded, String uploaded) {
+    return 'Conectado e sincronizado: ↓$downloaded ↑$uploaded';
+  }
+
+  @override
+  String onboardingSignInFailed(String error) {
+    return 'Falha ao entrar: $error';
+  }
+
+  @override
+  String onboardingSignOutFailed(String error) {
+    return 'Falha ao sair: $error';
+  }
+
+  @override
+  String get onboardingInvalidAge => 'Informe uma idade válida.';
+
+  @override
+  String get onboardingInvalidWeight => 'Informe um peso válido.';
+
+  @override
+  String get onboardingInvalidHeight => 'Informe uma altura válida.';
+
+  @override
+  String get onboardingInvalidCalorieGoal =>
+      'Informe uma meta diária de calorias válida.';
+
+  @override
+  String onboardingInvalidMetricGoal(String metric) {
+    return 'Informe uma meta válida de $metric.';
+  }
+
+  @override
+  String onboardingSetupError(String error) {
+    return 'Erro ao concluir a configuração: $error';
+  }
+
+  @override
+  String get onboardingSyncBeforeSkip =>
+      'Sincronize primeiro ou saia para pular o Google Drive.';
+
+  @override
+  String onboardingSyncBeforeContinue(String error) {
+    return 'Falha na sincronização. Sincronize antes de continuar: $error';
+  }
+
+  @override
+  String get settingsTitle => 'Configurações';
+
+  @override
+  String settingsErrorSaving(String error) {
+    return 'Erro ao salvar: $error';
+  }
+
+  @override
+  String settingsSyncComplete(String downloaded, String uploaded) {
+    return 'Sincronização concluída: ↓$downloaded ↑$uploaded';
+  }
+
+  @override
+  String settingsSyncFailed(String error) {
+    return 'Falha na sincronização: $error';
+  }
+
+  @override
+  String get settingsUnsavedChanges => 'Alterações não salvas';
+
+  @override
+  String get settingsUnsavedChangesMessage =>
+      'Você tem alterações não salvas. Deseja salvá-las antes de sair?';
+
+  @override
+  String get settingsDiscard => 'Descartar';
+
+  @override
+  String get settingsSaveAndLeave => 'Salvar e sair';
+
+  @override
+  String settingsFailedToLoadLicenses(String error) {
+    return 'Falha ao carregar as licenças: \'$error\'.';
+  }
+
+  @override
+  String get settingsAbout => 'Sobre';
+
+  @override
+  String get settingsOpenSourceLicenses => 'Licenças de código aberto';
+
+  @override
+  String get settingsDataSynchronization => 'Sincronização de dados';
+
+  @override
+  String get settingsSyncSubtitle =>
+      'Sincronize seu diário com o Google Drive.';
+
+  @override
+  String get settingsSignInWithGoogle => 'Entrar com o Google';
+
+  @override
+  String get settingsConnectedToGoogleDrive => 'Conectado ao Google Drive';
+
+  @override
+  String get settingsSyncing => 'Sincronizando...';
+
+  @override
+  String get settingsSyncNow => 'Sincronizar agora';
+
+  @override
+  String get settingsPersonalProfile => 'Perfil pessoal';
+
+  @override
+  String get settingsAge => 'Idade';
+
+  @override
+  String get settingsBiologicalSex => 'Sexo biológico';
+
+  @override
+  String get settingsMale => 'Masculino';
+
+  @override
+  String get settingsFemale => 'Feminino';
+
+  @override
+  String get settingsWeightKg => 'Peso (kg)';
+
+  @override
+  String get settingsHeightCm => 'Altura (cm)';
+
+  @override
+  String get settingsActivityLevel => 'Nível de atividade';
+
+  @override
+  String get settingsActivitySedentary => 'Sedentário (trabalho de escritório)';
+
+  @override
+  String get settingsActivityLight => 'Leve (exercício 1 a 3x/semana)';
+
+  @override
+  String get settingsActivityModerate => 'Moderado (exercício 3 a 5x/semana)';
+
+  @override
+  String get settingsActivityActive => 'Ativo (exercício 6 a 7x/semana)';
+
+  @override
+  String get settingsActivitySuperActive => 'Muito ativo (trabalho físico)';
+
+  @override
+  String get settingsDailyCalorieGoal => 'Meta diária de calorias';
+
+  @override
+  String get settingsAutoCalculatedHelper =>
+      'Calculado automaticamente (manutenção - 250)';
+
+  @override
+  String get settingsMetricGoalsOptional => 'Metas de nutrientes (opcional)';
+
+  @override
+  String settingsCouldNotOpenBrowser(String url) {
+    return 'Não foi possível abrir o navegador. Acesse $url';
+  }
+
+  @override
+  String settingsAccuracy(String accuracy) {
+    return '$accuracy% de precisão';
+  }
+
+  @override
+  String get settingsAiProvider => 'Provedor de IA';
+
+  @override
+  String get settingsAiModel => 'Modelo de IA';
+
+  @override
+  String get settingsCustomModelId => 'ID do modelo personalizado (OpenRouter)';
+
+  @override
+  String get settingsModelIdExample => 'ex.: meta-llama/llama-3-70b-instruct';
+
+  @override
+  String get settingsFallbackModelOptional => 'Modelo reserva (opcional)';
+
+  @override
+  String get settingsFallbackModelHelper =>
+      'Usado se o modelo principal falhar';
+
+  @override
+  String get settingsCustomFallbackModelId =>
+      'ID do modelo reserva personalizado (OpenRouter)';
+
+  @override
+  String get settingsModelId => 'ID do modelo';
+
+  @override
+  String get settingsModelIdExampleSimple => 'ex.: gpt-5.5';
+
+  @override
+  String get settingsFallbackModelIdOptional =>
+      'ID do modelo reserva (opcional)';
+
+  @override
+  String get settingsAiConfiguration => 'Configuração de IA';
+
+  @override
+  String get settingsAiConfigurationDescription =>
+      'Este app usa um provedor de IA compatível com OpenAI para analisar seus alimentos. Escolha um provedor e informe sua própria chave de API.';
+
+  @override
+  String get settingsApiBaseUrl => 'URL base da API';
+
+  @override
+  String get settingsApiBaseUrlHint => 'https://seu-host/v1';
+
+  @override
+  String get settingsApiBaseUrlHelper =>
+      'URL base compatível com OpenAI para chat completions';
+
+  @override
+  String settingsApiKeyForProvider(String providerName) {
+    return 'Chave de API do provedor $providerName';
+  }
+
+  @override
+  String get settingsGetApiKey => 'Obter chave de API';
+
+  @override
+  String get settingsNutritionistInstructionsOptional =>
+      'Instruções do nutricionista (opcional)';
+
+  @override
+  String get settingsNutritionistInstructionsHelper =>
+      'Orientações extras para a análise dos alimentos, somadas às instruções integradas. Use para receber respostas no seu idioma, definir seu país ou refinar a estimativa das porções. Deixe em branco para usar o padrão.';
+
+  @override
+  String get settingsNutritionistInstructionsHint =>
+      'ex.: Responda em português; moro no Brasil; estime as porções com generosidade.';
+
+  @override
+  String get settingsTrainerInstructionsOptional =>
+      'Instruções do personal trainer (opcional)';
+
+  @override
+  String get settingsTrainerInstructionsHelper =>
+      'Orientações extras para a análise de exercícios, somadas às instruções integradas. Use para receber respostas no seu idioma ou refinar a estimativa de calorias queimadas. Deixe em branco para usar o padrão.';
+
+  @override
+  String get settingsTrainerInstructionsHint =>
+      'ex.: Responda em português; faço principalmente treino de força.';
+
+  @override
+  String get navDashboard => 'Painel';
+
+  @override
+  String get navCharts => 'Gráficos';
+
+  @override
+  String get navSettings => 'Configurações';
+
+  @override
+  String errorWithMessage(String error) {
+    return 'Erro: $error';
+  }
+
+  @override
+  String get dashboardAnalysisFailed => 'Falha na análise';
+
+  @override
+  String get dashboardLogWater => 'Registrar água';
+
+  @override
+  String get dashboardLogExercise => 'Registrar exercício';
+
+  @override
+  String get dashboardLogFood => 'Registrar refeição';
+
+  @override
+  String dashboardAddedWater(String amount) {
+    return '$amount ml de água registrados';
+  }
+
+  @override
+  String get dashboardCaloriesToday => 'Calorias de hoje';
+
+  @override
+  String dashboardGoalKcal(String amount) {
+    return 'Meta: $amount kcal';
+  }
+
+  @override
+  String dashboardBurned(String amount) {
+    return '(+$amount gastas)';
+  }
+
+  @override
+  String get dashboardOver => 'Acima';
+
+  @override
+  String get dashboardLeft => 'Restam';
+
+  @override
+  String get dashboardToday => 'Hoje';
+
+  @override
+  String get dashboardSatFatsShort => 'Gord. sat.';
+
+  @override
+  String get dashboardNoEntries => 'Nenhum registro ainda.';
+
+  @override
+  String get dashboardLogs => 'Registros';
+
+  @override
+  String get dashboardProfileNotFound => 'Perfil não encontrado';
+
+  @override
+  String get dashboardDeleteEntryTitle => 'Excluir registro';
+
+  @override
+  String get dashboardDeleteEntryContent =>
+      'Tem certeza de que deseja excluir este registro?';
+
+  @override
+  String dashboardErrorLoadingEntries(String error) {
+    return 'Erro ao carregar registros: $error';
+  }
+
+  @override
+  String get dashboardAnalyzing => 'Analisando com IA...';
+
+  @override
+  String get dashboardAiFailed =>
+      'Falha na análise da IA. Toque para editar/tentar de novo.';
+
+  @override
+  String get dashboardAnalysisCancelled =>
+      'Análise cancelada. Toque para editar/tentar de novo.';
+
+  @override
+  String dashboardEntrySubtitle(String time, String calories) {
+    return '$time • $calories kcal';
+  }
+
+  @override
+  String get dashboardNoGoal => 'Sem meta';
+
+  @override
+  String get dashboardInvalidAmount => 'Digite uma quantidade válida';
+
+  @override
+  String get dashboardAmountMl => 'Quantidade (ml)';
+
+  @override
+  String get dashboardLog => 'Registrar';
+
+  @override
+  String get chartsTitle => 'Gráficos';
+
+  @override
+  String get chartsWeek => 'Semana';
+
+  @override
+  String get chartsMonth => 'Mês';
+
+  @override
+  String get chartsMetric => 'Métrica';
+
+  @override
+  String get chartsAverage => 'Média';
+
+  @override
+  String get chartsTotal => 'Total';
+
+  @override
+  String get chartsNoData => 'Sem dados para este período';
+
+  @override
+  String get metricCalories => 'Calorias';
+
+  @override
+  String get metricCarbs => 'Carboidratos';
+
+  @override
+  String get metricSugars => 'Açúcares';
+
+  @override
+  String get metricFats => 'Gorduras';
+
+  @override
+  String get metricSaturatedFats => 'Gorduras saturadas';
+
+  @override
+  String get metricProtein => 'Proteínas';
+
+  @override
+  String get metricFiber => 'Fibras';
+
+  @override
+  String get metricSodium => 'Sódio';
+
+  @override
+  String get metricCaffeine => 'Cafeína';
+
+  @override
+  String get metricWater => 'Água';
+
+  @override
+  String get dashboardUnknownFood => 'Alimento desconhecido';
+
+  @override
+  String get dashboardUnknownExercise => 'Exercício desconhecido';
+
+  @override
+  String dashboardWaterEntry(String amount) {
+    return 'Água ($amount)';
+  }
 }

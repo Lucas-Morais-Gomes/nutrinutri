@@ -9,6 +9,7 @@ import 'package:nutrinutri/core/widgets/confirm_dialog.dart';
 import 'package:nutrinutri/features/dashboard/presentation/dashboard_providers.dart';
 import 'package:nutrinutri/features/diary/application/diary_controller.dart';
 import 'package:nutrinutri/features/diary/domain/diary_entry.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 class EntriesList extends ConsumerWidget {
   const EntriesList({super.key, required this.today, required this.onRefresh});
@@ -20,14 +21,44 @@ class EntriesList extends ConsumerWidget {
         status == FoodEntryStatus.cancelled;
   }
 
-  String _subtitleFor(DiaryEntry entry, String caloriesText) {
+  String _subtitleFor(
+    AppLocalizations l10n,
+    String locale,
+    DiaryEntry entry,
+    String caloriesText,
+  ) {
     return switch (entry.status) {
-      FoodEntryStatus.processing => 'Analyzing with AI...',
-      FoodEntryStatus.failed => 'AI Analysis Failed. Tap to edit/retry.',
-      FoodEntryStatus.cancelled => 'Analysis Cancelled. Tap to edit/retry.',
-      FoodEntryStatus.synced =>
-        '${DateFormat('HH:mm').format(entry.timestamp)} • $caloriesText kcal',
+      FoodEntryStatus.processing => l10n.dashboardAnalyzing,
+      FoodEntryStatus.failed => l10n.dashboardAiFailed,
+      FoodEntryStatus.cancelled => l10n.dashboardAnalysisCancelled,
+      FoodEntryStatus.synced => l10n.dashboardEntrySubtitle(
+        DateFormat('HH:mm', locale).format(entry.timestamp),
+        caloriesText,
+      ),
     };
+  }
+
+  /// Names created internally by the app (placeholders, water logs) are stored
+  /// in English; show their localized version without touching the stored data.
+  String _titleFor(AppLocalizations l10n, DiaryEntry entry) {
+    switch (entry.name) {
+      case 'Analyzing...':
+        return l10n.dashboardAnalyzing;
+      case 'Analysis Failed':
+        return l10n.dashboardAnalysisFailed;
+      case 'Analysis Cancelled':
+        return l10n.dashboardAnalysisCancelled;
+      case 'Unknown Food':
+        return l10n.dashboardUnknownFood;
+      case 'Unknown Exercise':
+        return l10n.dashboardUnknownExercise;
+    }
+    if (entry.name.startsWith('Water (')) {
+      return l10n.dashboardWaterEntry(
+        entry.name.substring('Water ('.length).replaceFirst(')', ''),
+      );
+    }
+    return entry.name;
   }
 
   void _refreshDay(WidgetRef ref) {
@@ -39,17 +70,19 @@ class EntriesList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final entriesAsync = ref.watch(dayEntriesProvider(today));
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toLanguageTag();
 
     return entriesAsync.when(
       data: (entries) {
-        if (entries.isEmpty) return const Text('No entries yet.');
+        if (entries.isEmpty) return Text(l10n.dashboardNoEntries);
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              "Logs",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Text(
+              l10n.dashboardLogs,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const Gap(8),
             ListView.builder(
@@ -90,7 +123,7 @@ class EntriesList extends ConsumerWidget {
                         : Icon(iconData),
                   ),
                   title: Text(
-                    entry.name,
+                    _titleFor(l10n, entry),
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
                       color: isError
@@ -99,7 +132,7 @@ class EntriesList extends ConsumerWidget {
                     ),
                   ),
                   subtitle: Text(
-                    _subtitleFor(entry, caloriesText),
+                    _subtitleFor(l10n, locale, entry, caloriesText),
                     style: TextStyle(color: Colors.grey[600]),
                   ),
                   trailing: Row(
@@ -128,10 +161,11 @@ class EntriesList extends ConsumerWidget {
                           onPressed: () async {
                             final confirmed = await showDialog<bool>(
                               context: context,
-                              builder: (context) => const ConfirmDialog(
-                                title: 'Delete Entry',
-                                content:
-                                    'Are you sure you want to delete this entry?',
+                              builder: (context) => ConfirmDialog(
+                                title: l10n.dashboardDeleteEntryTitle,
+                                content: l10n.dashboardDeleteEntryContent,
+                                confirmText: l10n.delete,
+                                cancelText: l10n.cancel,
                               ),
                             );
 
@@ -153,7 +187,8 @@ class EntriesList extends ConsumerWidget {
         );
       },
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (err, stack) => Text('Error loading entries: $err'),
+      error: (err, stack) =>
+          Text(l10n.dashboardErrorLoadingEntries(err.toString())),
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:gap/gap.dart';
 import 'package:nutrinutri/core/domain/nutrition_metric.dart';
 import 'package:nutrinutri/features/logging/presentation/widgets/entry_action_buttons.dart';
 import 'package:nutrinutri/features/logging/presentation/widgets/entry_form.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 class ManualEntrySection extends StatelessWidget {
   const ManualEntrySection({
@@ -39,6 +40,7 @@ class ManualEntrySection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -46,7 +48,7 @@ class ManualEntrySection extends StatelessWidget {
           TextButton.icon(
             onPressed: onBackToWizard,
             icon: const Icon(Icons.arrow_back),
-            label: const Text('Back to AI Wizard'),
+            label: Text(l10n.loggingBackToAiWizard),
           ),
           const Gap(16),
         ],

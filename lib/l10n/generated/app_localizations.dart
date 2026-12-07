@@ -190,6 +190,989 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
+
+  /// No description provided for @loggingEditEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Entry'**
+  String get loggingEditEntry;
+
+  /// No description provided for @loggingLogExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Exercise'**
+  String get loggingLogExercise;
+
+  /// No description provided for @loggingLogFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Food'**
+  String get loggingLogFood;
+
+  /// No description provided for @loggingSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get loggingSettings;
+
+  /// No description provided for @loggingPleaseSetApiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Please set your API Key in Settings'**
+  String get loggingPleaseSetApiKey;
+
+  /// No description provided for @loggingPleaseProvideTextOrImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please provide text or an image.'**
+  String get loggingPleaseProvideTextOrImage;
+
+  /// No description provided for @loggingFailedToAddEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to add entry: {error}'**
+  String loggingFailedToAddEntry(String error);
+
+  /// No description provided for @loggingFailedToSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save: {error}'**
+  String loggingFailedToSave(String error);
+
+  /// No description provided for @loggingFailedToDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete: {error}'**
+  String loggingFailedToDelete(String error);
+
+  /// No description provided for @loggingDescribeExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the exercise'**
+  String get loggingDescribeExercise;
+
+  /// No description provided for @loggingAiPromptLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'AI prompt (optional if image provided)'**
+  String get loggingAiPromptLabel;
+
+  /// No description provided for @loggingExerciseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 30 mins running'**
+  String get loggingExerciseHint;
+
+  /// No description provided for @loggingFoodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 2 eggs and toast'**
+  String get loggingFoodHint;
+
+  /// No description provided for @loggingAddEntryWithAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Entry with AI'**
+  String get loggingAddEntryWithAi;
+
+  /// No description provided for @loggingOr.
+  ///
+  /// In en, this message translates to:
+  /// **'OR'**
+  String get loggingOr;
+
+  /// No description provided for @loggingEnterManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Manually'**
+  String get loggingEnterManually;
+
+  /// No description provided for @loggingEntryDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry Details'**
+  String get loggingEntryDetails;
+
+  /// No description provided for @loggingExerciseName.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise Name'**
+  String get loggingExerciseName;
+
+  /// No description provided for @loggingFoodName.
+  ///
+  /// In en, this message translates to:
+  /// **'Food Name'**
+  String get loggingFoodName;
+
+  /// No description provided for @loggingCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories'**
+  String get loggingCalories;
+
+  /// No description provided for @loggingCaloriesBurned.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories Burned'**
+  String get loggingCaloriesBurned;
+
+  /// No description provided for @loggingDurationMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration (min)'**
+  String get loggingDurationMin;
+
+  /// No description provided for @loggingTapToAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to add photo'**
+  String get loggingTapToAddPhoto;
+
+  /// No description provided for @loggingCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get loggingCamera;
+
+  /// No description provided for @loggingGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get loggingGallery;
+
+  /// No description provided for @loggingSelectIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Icon'**
+  String get loggingSelectIcon;
+
+  /// No description provided for @loggingBackToAiWizard.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to AI Wizard'**
+  String get loggingBackToAiWizard;
+
+  /// No description provided for @loggingDeleteEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Entry'**
+  String get loggingDeleteEntry;
+
+  /// No description provided for @loggingDeleteEntryConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this entry?'**
+  String get loggingDeleteEntryConfirm;
+
+  /// No description provided for @loggingUpdateEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Entry'**
+  String get loggingUpdateEntry;
+
+  /// No description provided for @loggingSaveToDiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to Diary'**
+  String get loggingSaveToDiary;
+
+  /// No description provided for @loggingSuggestionNutrition.
+  ///
+  /// In en, this message translates to:
+  /// **'{calories} cal | P:{protein} C:{carbs} F:{fats}'**
+  String loggingSuggestionNutrition(
+    String calories,
+    String protein,
+    String carbs,
+    String fats,
+  );
+
+  /// No description provided for @onboardingSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup NutriNutri'**
+  String get onboardingSetupTitle;
+
+  /// No description provided for @onboardingStepIndicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onboardingStepIndicator(String current, String total);
+
+  /// No description provided for @onboardingConnectDriveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Google Drive'**
+  String get onboardingConnectDriveTitle;
+
+  /// No description provided for @onboardingConnectDriveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: sign in to sync your diary across devices.'**
+  String get onboardingConnectDriveDescription;
+
+  /// No description provided for @onboardingSetGoalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Your Goals'**
+  String get onboardingSetGoalsTitle;
+
+  /// No description provided for @onboardingSetGoalsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your body stats and nutrition goals. Calories are auto-calculated.'**
+  String get onboardingSetGoalsDescription;
+
+  /// No description provided for @onboardingConnectAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect AI Provider'**
+  String get onboardingConnectAiTitle;
+
+  /// No description provided for @onboardingConnectAiDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your AI provider and add your API key and model settings for food analysis.'**
+  String get onboardingConnectAiDescription;
+
+  /// No description provided for @onboardingFinishSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish Setup'**
+  String get onboardingFinishSetup;
+
+  /// No description provided for @onboardingLoadDefaultsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load setup defaults: {error}'**
+  String onboardingLoadDefaultsError(String error);
+
+  /// No description provided for @onboardingSyncComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync complete: ↓{downloaded} ↑{uploaded}'**
+  String onboardingSyncComplete(String downloaded, String uploaded);
+
+  /// No description provided for @onboardingSyncFailedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed: {error}'**
+  String onboardingSyncFailedError(String error);
+
+  /// No description provided for @onboardingConnectedAndSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected and synced: ↓{downloaded} ↑{uploaded}'**
+  String onboardingConnectedAndSynced(String downloaded, String uploaded);
+
+  /// No description provided for @onboardingSignInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in failed: {error}'**
+  String onboardingSignInFailed(String error);
+
+  /// No description provided for @onboardingSignOutFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-out failed: {error}'**
+  String onboardingSignOutFailed(String error);
+
+  /// No description provided for @onboardingInvalidAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid age.'**
+  String get onboardingInvalidAge;
+
+  /// No description provided for @onboardingInvalidWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid weight.'**
+  String get onboardingInvalidWeight;
+
+  /// No description provided for @onboardingInvalidHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid height.'**
+  String get onboardingInvalidHeight;
+
+  /// No description provided for @onboardingInvalidCalorieGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid daily calorie goal.'**
+  String get onboardingInvalidCalorieGoal;
+
+  /// No description provided for @onboardingInvalidMetricGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid {metric} goal.'**
+  String onboardingInvalidMetricGoal(String metric);
+
+  /// No description provided for @onboardingSetupError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error completing setup: {error}'**
+  String onboardingSetupError(String error);
+
+  /// No description provided for @onboardingSyncBeforeSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync first, or sign out to skip Google Drive.'**
+  String get onboardingSyncBeforeSkip;
+
+  /// No description provided for @onboardingSyncBeforeContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed. Please sync before continuing: {error}'**
+  String onboardingSyncBeforeContinue(String error);
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsErrorSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Error saving: {error}'**
+  String settingsErrorSaving(String error);
+
+  /// No description provided for @settingsSyncComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync complete: ↓{downloaded} ↑{uploaded}'**
+  String settingsSyncComplete(String downloaded, String uploaded);
+
+  /// No description provided for @settingsSyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed: {error}'**
+  String settingsSyncFailed(String error);
+
+  /// No description provided for @settingsUnsavedChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved Changes'**
+  String get settingsUnsavedChanges;
+
+  /// No description provided for @settingsUnsavedChangesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You have unsaved changes. Do you want to save them before leaving?'**
+  String get settingsUnsavedChangesMessage;
+
+  /// No description provided for @settingsDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get settingsDiscard;
+
+  /// No description provided for @settingsSaveAndLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & Leave'**
+  String get settingsSaveAndLeave;
+
+  /// No description provided for @settingsFailedToLoadLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load licenses: \'{error}\'.'**
+  String settingsFailedToLoadLicenses(String error);
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsOpenSourceLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Source Licenses'**
+  String get settingsOpenSourceLicenses;
+
+  /// No description provided for @settingsDataSynchronization.
+  ///
+  /// In en, this message translates to:
+  /// **'Data Synchronization'**
+  String get settingsDataSynchronization;
+
+  /// No description provided for @settingsSyncSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync your diary with Google Drive.'**
+  String get settingsSyncSubtitle;
+
+  /// No description provided for @settingsSignInWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Google'**
+  String get settingsSignInWithGoogle;
+
+  /// No description provided for @settingsConnectedToGoogleDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to Google Drive'**
+  String get settingsConnectedToGoogleDrive;
+
+  /// No description provided for @settingsSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing...'**
+  String get settingsSyncing;
+
+  /// No description provided for @settingsSyncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync Now'**
+  String get settingsSyncNow;
+
+  /// No description provided for @settingsPersonalProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Profile'**
+  String get settingsPersonalProfile;
+
+  /// No description provided for @settingsAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get settingsAge;
+
+  /// No description provided for @settingsBiologicalSex.
+  ///
+  /// In en, this message translates to:
+  /// **'Biological Sex'**
+  String get settingsBiologicalSex;
+
+  /// No description provided for @settingsMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get settingsMale;
+
+  /// No description provided for @settingsFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get settingsFemale;
+
+  /// No description provided for @settingsWeightKg.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg)'**
+  String get settingsWeightKg;
+
+  /// No description provided for @settingsHeightCm.
+  ///
+  /// In en, this message translates to:
+  /// **'Height (cm)'**
+  String get settingsHeightCm;
+
+  /// No description provided for @settingsActivityLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Level'**
+  String get settingsActivityLevel;
+
+  /// No description provided for @settingsActivitySedentary.
+  ///
+  /// In en, this message translates to:
+  /// **'Sedentary (Office job)'**
+  String get settingsActivitySedentary;
+
+  /// No description provided for @settingsActivityLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light (Exercise 1-3x/week)'**
+  String get settingsActivityLight;
+
+  /// No description provided for @settingsActivityModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate (Exercise 3-5x/week)'**
+  String get settingsActivityModerate;
+
+  /// No description provided for @settingsActivityActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active (Exercise 6-7x/week)'**
+  String get settingsActivityActive;
+
+  /// No description provided for @settingsActivitySuperActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Super Active (Physical job)'**
+  String get settingsActivitySuperActive;
+
+  /// No description provided for @settingsDailyCalorieGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Calorie Goal'**
+  String get settingsDailyCalorieGoal;
+
+  /// No description provided for @settingsAutoCalculatedHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-calculated (Maintenance - 250)'**
+  String get settingsAutoCalculatedHelper;
+
+  /// No description provided for @settingsMetricGoalsOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Metric Goals (Optional)'**
+  String get settingsMetricGoalsOptional;
+
+  /// No description provided for @settingsCouldNotOpenBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open browser. Visit {url}'**
+  String settingsCouldNotOpenBrowser(String url);
+
+  /// No description provided for @settingsAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'{accuracy}% accurate'**
+  String settingsAccuracy(String accuracy);
+
+  /// No description provided for @settingsAiProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Provider'**
+  String get settingsAiProvider;
+
+  /// No description provided for @settingsAiModel.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Model'**
+  String get settingsAiModel;
+
+  /// No description provided for @settingsCustomModelId.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Model ID (OpenRouter)'**
+  String get settingsCustomModelId;
+
+  /// No description provided for @settingsModelIdExample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. meta-llama/llama-3-70b-instruct'**
+  String get settingsModelIdExample;
+
+  /// No description provided for @settingsFallbackModelOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Fallback Model (Optional)'**
+  String get settingsFallbackModelOptional;
+
+  /// No description provided for @settingsFallbackModelHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Used if the primary model fails'**
+  String get settingsFallbackModelHelper;
+
+  /// No description provided for @settingsCustomFallbackModelId.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Fallback Model ID (OpenRouter)'**
+  String get settingsCustomFallbackModelId;
+
+  /// No description provided for @settingsModelId.
+  ///
+  /// In en, this message translates to:
+  /// **'Model ID'**
+  String get settingsModelId;
+
+  /// No description provided for @settingsModelIdExampleSimple.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. gpt-5.5'**
+  String get settingsModelIdExampleSimple;
+
+  /// No description provided for @settingsFallbackModelIdOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Fallback Model ID (Optional)'**
+  String get settingsFallbackModelIdOptional;
+
+  /// No description provided for @settingsAiConfiguration.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Configuration'**
+  String get settingsAiConfiguration;
+
+  /// No description provided for @settingsAiConfigurationDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This app uses an OpenAI-compatible AI provider to analyze your food. Pick a provider and supply your own API key.'**
+  String get settingsAiConfigurationDescription;
+
+  /// No description provided for @settingsApiBaseUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'API Base URL'**
+  String get settingsApiBaseUrl;
+
+  /// No description provided for @settingsApiBaseUrlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'https://your-host/v1'**
+  String get settingsApiBaseUrlHint;
+
+  /// No description provided for @settingsApiBaseUrlHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenAI-compatible chat completions base URL'**
+  String get settingsApiBaseUrlHelper;
+
+  /// No description provided for @settingsApiKeyForProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'{providerName} API Key'**
+  String settingsApiKeyForProvider(String providerName);
+
+  /// No description provided for @settingsGetApiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Get API Key'**
+  String get settingsGetApiKey;
+
+  /// No description provided for @settingsNutritionistInstructionsOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutritionist Instructions (Optional)'**
+  String get settingsNutritionistInstructionsOptional;
+
+  /// No description provided for @settingsNutritionistInstructionsHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra guidance for food analysis, added on top of the built-in instructions. Use it to get responses in your language, set your country, or refine how portions are estimated. Leave empty for the default.'**
+  String get settingsNutritionistInstructionsHelper;
+
+  /// No description provided for @settingsNutritionistInstructionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Reply in Slovak; I live in Slovakia; estimate portions generously.'**
+  String get settingsNutritionistInstructionsHint;
+
+  /// No description provided for @settingsTrainerInstructionsOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness Trainer Instructions (Optional)'**
+  String get settingsTrainerInstructionsOptional;
+
+  /// No description provided for @settingsTrainerInstructionsHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra guidance for exercise analysis, added on top of the built-in instructions. Use it to get responses in your language or refine how burned calories are estimated. Leave empty for the default.'**
+  String get settingsTrainerInstructionsHelper;
+
+  /// No description provided for @settingsTrainerInstructionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Reply in Slovak; I mostly do strength training.'**
+  String get settingsTrainerInstructionsHint;
+
+  /// No description provided for @navDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get navDashboard;
+
+  /// No description provided for @navCharts.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts'**
+  String get navCharts;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// No description provided for @errorWithMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {error}'**
+  String errorWithMessage(String error);
+
+  /// No description provided for @dashboardAnalysisFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis Failed'**
+  String get dashboardAnalysisFailed;
+
+  /// No description provided for @dashboardLogWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Water'**
+  String get dashboardLogWater;
+
+  /// No description provided for @dashboardLogExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Exercise'**
+  String get dashboardLogExercise;
+
+  /// No description provided for @dashboardLogFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Food'**
+  String get dashboardLogFood;
+
+  /// No description provided for @dashboardAddedWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {amount}ml water'**
+  String dashboardAddedWater(String amount);
+
+  /// No description provided for @dashboardCaloriesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories Today'**
+  String get dashboardCaloriesToday;
+
+  /// No description provided for @dashboardGoalKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal: {amount} kcal'**
+  String dashboardGoalKcal(String amount);
+
+  /// No description provided for @dashboardBurned.
+  ///
+  /// In en, this message translates to:
+  /// **'(+{amount} burned)'**
+  String dashboardBurned(String amount);
+
+  /// No description provided for @dashboardOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over'**
+  String get dashboardOver;
+
+  /// No description provided for @dashboardLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get dashboardLeft;
+
+  /// No description provided for @dashboardToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get dashboardToday;
+
+  /// No description provided for @dashboardSatFatsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat. Fats'**
+  String get dashboardSatFatsShort;
+
+  /// No description provided for @dashboardNoEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries yet.'**
+  String get dashboardNoEntries;
+
+  /// No description provided for @dashboardLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Logs'**
+  String get dashboardLogs;
+
+  /// No description provided for @dashboardProfileNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile not found'**
+  String get dashboardProfileNotFound;
+
+  /// No description provided for @dashboardDeleteEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Entry'**
+  String get dashboardDeleteEntryTitle;
+
+  /// No description provided for @dashboardDeleteEntryContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this entry?'**
+  String get dashboardDeleteEntryContent;
+
+  /// No description provided for @dashboardErrorLoadingEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading entries: {error}'**
+  String dashboardErrorLoadingEntries(String error);
+
+  /// No description provided for @dashboardAnalyzing.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing with AI...'**
+  String get dashboardAnalyzing;
+
+  /// No description provided for @dashboardAiFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Analysis Failed. Tap to edit/retry.'**
+  String get dashboardAiFailed;
+
+  /// No description provided for @dashboardAnalysisCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis Cancelled. Tap to edit/retry.'**
+  String get dashboardAnalysisCancelled;
+
+  /// No description provided for @dashboardEntrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} • {calories} kcal'**
+  String dashboardEntrySubtitle(String time, String calories);
+
+  /// No description provided for @dashboardNoGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'No goal'**
+  String get dashboardNoGoal;
+
+  /// No description provided for @dashboardInvalidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid amount'**
+  String get dashboardInvalidAmount;
+
+  /// No description provided for @dashboardAmountMl.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (ml)'**
+  String get dashboardAmountMl;
+
+  /// No description provided for @dashboardLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log'**
+  String get dashboardLog;
+
+  /// No description provided for @chartsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts'**
+  String get chartsTitle;
+
+  /// No description provided for @chartsWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get chartsWeek;
+
+  /// No description provided for @chartsMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get chartsMonth;
+
+  /// No description provided for @chartsMetric.
+  ///
+  /// In en, this message translates to:
+  /// **'Metric'**
+  String get chartsMetric;
+
+  /// No description provided for @chartsAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get chartsAverage;
+
+  /// No description provided for @chartsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get chartsTotal;
+
+  /// No description provided for @chartsNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data for this period'**
+  String get chartsNoData;
+
+  /// No description provided for @metricCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories'**
+  String get metricCalories;
+
+  /// No description provided for @metricCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbs'**
+  String get metricCarbs;
+
+  /// No description provided for @metricSugars.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugars'**
+  String get metricSugars;
+
+  /// No description provided for @metricFats.
+  ///
+  /// In en, this message translates to:
+  /// **'Fats'**
+  String get metricFats;
+
+  /// No description provided for @metricSaturatedFats.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturated Fats'**
+  String get metricSaturatedFats;
+
+  /// No description provided for @metricProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein'**
+  String get metricProtein;
+
+  /// No description provided for @metricFiber.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiber'**
+  String get metricFiber;
+
+  /// No description provided for @metricSodium.
+  ///
+  /// In en, this message translates to:
+  /// **'Sodium'**
+  String get metricSodium;
+
+  /// No description provided for @metricCaffeine.
+  ///
+  /// In en, this message translates to:
+  /// **'Caffeine'**
+  String get metricCaffeine;
+
+  /// No description provided for @metricWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get metricWater;
+
+  /// No description provided for @dashboardUnknownFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown Food'**
+  String get dashboardUnknownFood;
+
+  /// No description provided for @dashboardUnknownExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown Exercise'**
+  String get dashboardUnknownExercise;
+
+  /// No description provided for @dashboardWaterEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Water ({amount})'**
+  String dashboardWaterEntry(String amount);
 }
 
 class _AppLocalizationsDelegate

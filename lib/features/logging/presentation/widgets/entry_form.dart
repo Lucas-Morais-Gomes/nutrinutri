@@ -5,6 +5,8 @@ import 'package:nutrinutri/core/domain/nutrition_metric.dart';
 import 'package:nutrinutri/core/utils/icon_utils.dart';
 import 'package:nutrinutri/core/utils/met_values.dart';
 import 'package:nutrinutri/features/logging/presentation/widgets/icon_picker_button.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
+import 'package:nutrinutri/l10n/metric_labels.dart';
 
 class EntryForm extends StatelessWidget {
   const EntryForm({
@@ -66,18 +68,19 @@ class EntryForm extends StatelessWidget {
     );
   }
 
-  Widget _buildMetricField(NutritionMetricType metric) {
+  Widget _buildMetricField(AppLocalizations l10n, NutritionMetricType metric) {
     return SizedBox(
       width: 190,
       child: _buildNumericField(
         controller: _controllerFor(metric),
-        labelText: '${metric.label} (${metric.unit})',
+        labelText: '${metric.localizedLabel(l10n)} (${metric.unit})',
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final nonCalorieMetrics = NutritionMetricType.values
         .where((metric) => metric != NutritionMetricType.calories)
         .toList(growable: false);
@@ -85,9 +88,9 @@ class EntryForm extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
-          'Entry Details',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        Text(
+          l10n.loggingEntryDetails,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const Gap(16),
         IntrinsicHeight(
@@ -106,7 +109,9 @@ class EntryForm extends StatelessWidget {
                 child: TextField(
                   controller: nameController,
                   decoration: InputDecoration(
-                    labelText: isExercise ? 'Exercise Name' : 'Food Name',
+                    labelText: isExercise
+                        ? l10n.loggingExerciseName
+                        : l10n.loggingFoodName,
                     border: const OutlineInputBorder(),
                   ),
                 ),
@@ -153,7 +158,9 @@ class EntryForm extends StatelessWidget {
             Expanded(
               child: _buildNumericField(
                 controller: _controllerFor(NutritionMetricType.calories),
-                labelText: isExercise ? 'Calories Burned' : 'Calories',
+                labelText: isExercise
+                    ? l10n.loggingCaloriesBurned
+                    : l10n.loggingCalories,
               ),
             ),
             if (isExercise && durationController != null) ...[
@@ -161,7 +168,7 @@ class EntryForm extends StatelessWidget {
               Expanded(
                 child: _buildNumericField(
                   controller: durationController!,
-                  labelText: 'Duration (min)',
+                  labelText: l10n.loggingDurationMin,
                   allowDecimal: false,
                 ),
               ),
@@ -174,7 +181,7 @@ class EntryForm extends StatelessWidget {
             spacing: 12,
             runSpacing: 12,
             children: nonCalorieMetrics
-                .map(_buildMetricField)
+                .map((metric) => _buildMetricField(l10n, metric))
                 .toList(growable: false),
           ),
         ],

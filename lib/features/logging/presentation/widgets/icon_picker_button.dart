@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:nutrinutri/core/utils/icon_utils.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 class IconPickerButton extends StatelessWidget {
   const IconPickerButton({
@@ -35,6 +36,7 @@ class IconPickerButton extends StatelessWidget {
   }
 
   void _showIconPicker(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     showDialog(
       context: context,
       builder: (context) => Dialog(
@@ -46,7 +48,7 @@ class IconPickerButton extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Select Icon',
+                  l10n.loggingSelectIcon,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const Gap(16),
@@ -104,7 +106,7 @@ class IconPickerButton extends StatelessWidget {
                 const Gap(8),
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Cancel'),
+                  child: Text(l10n.cancel),
                 ),
               ],
             ),

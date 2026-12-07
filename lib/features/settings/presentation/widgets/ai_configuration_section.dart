@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:nutrinutri/features/settings/domain/ai_model_info.dart';
 import 'package:nutrinutri/features/settings/domain/ai_provider.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AIConfigurationSection extends StatelessWidget {
@@ -44,7 +45,11 @@ class AIConfigurationSection extends StatelessWidget {
     final launched = await launchUrl(url, mode: LaunchMode.externalApplication);
     if (!launched && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not open browser. Visit $apiKeyUrl')),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).settingsCouldNotOpenBrowser(apiKeyUrl),
+          ),
+        ),
       );
     }
   }
@@ -94,7 +99,12 @@ class AIConfigurationSection extends StatelessWidget {
     );
   }
 
-  Widget _buildAccuracyBadge(ColorScheme colorScheme, int accuracy) {
+  Widget _buildAccuracyBadge(
+    BuildContext context,
+    ColorScheme colorScheme,
+    int accuracy,
+  ) {
+    final l10n = AppLocalizations.of(context);
     final color = _accuracyColor(colorScheme, accuracy);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
@@ -108,7 +118,7 @@ class AIConfigurationSection extends StatelessWidget {
           Icon(Icons.track_changes, size: 12, color: color),
           const Gap(4),
           Text(
-            '$accuracy% accurate',
+            l10n.settingsAccuracy(accuracy.toString()),
             style: TextStyle(
               fontSize: 12,
               color: color,
@@ -147,7 +157,7 @@ class AIConfigurationSection extends StatelessWidget {
           ),
           if (accuracy != null) ...[
             const Gap(4),
-            _buildAccuracyBadge(colorScheme, accuracy),
+            _buildAccuracyBadge(context, colorScheme, accuracy),
           ],
           const Gap(4),
           Text(
@@ -167,7 +177,10 @@ class AIConfigurationSection extends StatelessWidget {
 
     if (includeNone) {
       items.add(
-        const DropdownMenuItem<String>(value: null, child: Text('None')),
+        DropdownMenuItem<String>(
+          value: null,
+          child: Text(AppLocalizations.of(context).none),
+        ),
       );
     }
 
@@ -182,12 +195,18 @@ class AIConfigurationSection extends StatelessWidget {
     return items;
   }
 
-  List<Widget> _buildSelectedItems({required bool includeNone}) {
+  List<Widget> _buildSelectedItems(
+    BuildContext context, {
+    required bool includeNone,
+  }) {
     final items = <Widget>[];
 
     if (includeNone) {
       items.add(
-        const Align(alignment: Alignment.centerLeft, child: Text('None')),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Text(AppLocalizations.of(context).none),
+        ),
       );
     }
 
@@ -207,10 +226,10 @@ class AIConfigurationSection extends StatelessWidget {
 
   Widget _buildProviderDropdown(BuildContext context) {
     return InputDecorator(
-      decoration: const InputDecoration(
-        labelText: 'AI Provider',
-        border: OutlineInputBorder(),
-        contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      decoration: InputDecoration(
+        labelText: AppLocalizations.of(context).settingsAiProvider,
+        border: const OutlineInputBorder(),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
@@ -254,7 +273,7 @@ class AIConfigurationSection extends StatelessWidget {
           hint: hintText != null ? Text(hintText) : null,
           items: _buildModelItems(context, includeNone: includeNone),
           selectedItemBuilder: (_) {
-            return _buildSelectedItems(includeNone: includeNone);
+            return _buildSelectedItems(context, includeNone: includeNone);
           },
           onChanged: onChanged,
         ),
@@ -264,10 +283,11 @@ class AIConfigurationSection extends StatelessWidget {
 
   /// OpenRouter's rich preset dropdowns (+ custom model text fields).
   List<Widget> _buildPresetModelFields(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return [
       _buildModelDropdown(
         context: context,
-        label: 'AI Model',
+        label: l10n.settingsAiModel,
         value: selectedModel,
         onChanged: onModelChanged,
       ),
@@ -275,19 +295,19 @@ class AIConfigurationSection extends StatelessWidget {
         const Gap(8),
         TextField(
           controller: customModelController,
-          decoration: const InputDecoration(
-            labelText: 'Custom Model ID (OpenRouter)',
-            border: OutlineInputBorder(),
-            hintText: 'e.g. meta-llama/llama-3-70b-instruct',
+          decoration: InputDecoration(
+            labelText: l10n.settingsCustomModelId,
+            border: const OutlineInputBorder(),
+            hintText: l10n.settingsModelIdExample,
           ),
         ),
       ],
       const Gap(16),
       _buildModelDropdown(
         context: context,
-        label: 'Fallback Model (Optional)',
-        helperText: 'Used if the primary model fails',
-        hintText: 'None',
+        label: l10n.settingsFallbackModelOptional,
+        helperText: l10n.settingsFallbackModelHelper,
+        hintText: l10n.none,
         value: fallbackModel,
         includeNone: true,
         onChanged: onFallbackModelChanged,
@@ -296,10 +316,10 @@ class AIConfigurationSection extends StatelessWidget {
         const Gap(8),
         TextField(
           controller: customFallbackModelController,
-          decoration: const InputDecoration(
-            labelText: 'Custom Fallback Model ID (OpenRouter)',
-            border: OutlineInputBorder(),
-            hintText: 'e.g. meta-llama/llama-3-70b-instruct',
+          decoration: InputDecoration(
+            labelText: l10n.settingsCustomFallbackModelId,
+            border: const OutlineInputBorder(),
+            hintText: l10n.settingsModelIdExample,
           ),
         ),
       ],
@@ -307,24 +327,27 @@ class AIConfigurationSection extends StatelessWidget {
   }
 
   /// Free-text model id fields used by every non-OpenRouter provider.
-  List<Widget> _buildFreeTextModelFields() {
+  List<Widget> _buildFreeTextModelFields(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final suggested = _provider.suggestedModel;
     return [
       TextField(
         controller: customModelController,
         decoration: InputDecoration(
-          labelText: 'Model ID',
+          labelText: l10n.settingsModelId,
           border: const OutlineInputBorder(),
-          hintText: suggested.isEmpty ? 'e.g. gpt-5.5' : suggested,
+          hintText: suggested.isEmpty
+              ? l10n.settingsModelIdExampleSimple
+              : suggested,
         ),
       ),
       const Gap(16),
       TextField(
         controller: customFallbackModelController,
-        decoration: const InputDecoration(
-          labelText: 'Fallback Model ID (Optional)',
-          border: OutlineInputBorder(),
-          helperText: 'Used if the primary model fails',
+        decoration: InputDecoration(
+          labelText: l10n.settingsFallbackModelIdOptional,
+          border: const OutlineInputBorder(),
+          helperText: l10n.settingsFallbackModelHelper,
         ),
       ),
     ];
@@ -332,19 +355,19 @@ class AIConfigurationSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final provider = _provider;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'AI Configuration',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        Text(
+          l10n.settingsAiConfiguration,
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         const Gap(16),
-        const Text(
-          'This app uses an OpenAI-compatible AI provider to analyze your food. '
-          'Pick a provider and supply your own API key.',
-          style: TextStyle(color: Colors.grey),
+        Text(
+          l10n.settingsAiConfigurationDescription,
+          style: const TextStyle(color: Colors.grey),
         ),
         const Gap(16),
         _buildProviderDropdown(context),
@@ -352,11 +375,11 @@ class AIConfigurationSection extends StatelessWidget {
           const Gap(16),
           TextField(
             controller: customBaseUrlController,
-            decoration: const InputDecoration(
-              labelText: 'API Base URL',
-              border: OutlineInputBorder(),
-              hintText: 'https://your-host/v1',
-              helperText: 'OpenAI-compatible chat completions base URL',
+            decoration: InputDecoration(
+              labelText: l10n.settingsApiBaseUrl,
+              border: const OutlineInputBorder(),
+              hintText: l10n.settingsApiBaseUrlHint,
+              helperText: l10n.settingsApiBaseUrlHelper,
             ),
             keyboardType: TextInputType.url,
           ),
@@ -365,7 +388,7 @@ class AIConfigurationSection extends StatelessWidget {
         TextField(
           controller: apiKeyController,
           decoration: InputDecoration(
-            labelText: '${provider.name} API Key',
+            labelText: l10n.settingsApiKeyForProvider(provider.name),
             border: const OutlineInputBorder(),
             hintText: provider.keyHint,
           ),
@@ -379,7 +402,7 @@ class AIConfigurationSection extends StatelessWidget {
               child: OutlinedButton.icon(
                 onPressed: () => _openApiKeysPage(context),
                 icon: const Icon(Icons.open_in_new),
-                label: const Text('Get API Key'),
+                label: Text(l10n.settingsGetApiKey),
               ),
             ),
           ],
@@ -387,7 +410,7 @@ class AIConfigurationSection extends StatelessWidget {
           const Gap(16),
           ...(provider.id == kDefaultProviderId
               ? _buildPresetModelFields(context)
-              : _buildFreeTextModelFields()),
+              : _buildFreeTextModelFields(context)),
         ],
         const Gap(16),
         TextField(
@@ -395,19 +418,13 @@ class AIConfigurationSection extends StatelessWidget {
           minLines: 3,
           maxLines: 8,
           keyboardType: TextInputType.multiline,
-          decoration: const InputDecoration(
-            labelText: 'Nutritionist Instructions (Optional)',
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            labelText: l10n.settingsNutritionistInstructionsOptional,
+            border: const OutlineInputBorder(),
             alignLabelWithHint: true,
-            helperText:
-                'Extra guidance for food analysis, added on top of the '
-                'built-in instructions. Use it to get responses in your '
-                'language, set your country, or refine how portions are '
-                'estimated. Leave empty for the default.',
+            helperText: l10n.settingsNutritionistInstructionsHelper,
             helperMaxLines: 4,
-            hintText:
-                'e.g. Reply in Slovak; I live in Slovakia; estimate '
-                'portions generously.',
+            hintText: l10n.settingsNutritionistInstructionsHint,
           ),
         ),
         const Gap(16),
@@ -416,18 +433,13 @@ class AIConfigurationSection extends StatelessWidget {
           minLines: 3,
           maxLines: 8,
           keyboardType: TextInputType.multiline,
-          decoration: const InputDecoration(
-            labelText: 'Fitness Trainer Instructions (Optional)',
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            labelText: l10n.settingsTrainerInstructionsOptional,
+            border: const OutlineInputBorder(),
             alignLabelWithHint: true,
-            helperText:
-                'Extra guidance for exercise analysis, added on top of the '
-                'built-in instructions. Use it to get responses in your '
-                'language or refine how burned calories are estimated. Leave '
-                'empty for the default.',
+            helperText: l10n.settingsTrainerInstructionsHelper,
             helperMaxLines: 4,
-            hintText:
-                'e.g. Reply in Slovak; I mostly do strength training.',
+            hintText: l10n.settingsTrainerInstructionsHint,
           ),
         ),
       ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 class WaterLogDialog extends StatefulWidget {
   const WaterLogDialog({super.key});
@@ -23,7 +24,9 @@ class _WaterLogDialogState extends State<WaterLogDialog> {
       Navigator.of(context).pop(val);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter a valid amount')),
+        SnackBar(
+          content: Text(AppLocalizations.of(context).dashboardInvalidAmount),
+        ),
       );
     }
   }
@@ -41,8 +44,9 @@ class _WaterLogDialogState extends State<WaterLogDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return AlertDialog(
-      title: const Text('Log Water'),
+      title: Text(l10n.dashboardLogWater),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -50,9 +54,9 @@ class _WaterLogDialogState extends State<WaterLogDialog> {
             controller: _controller,
             keyboardType: TextInputType.number,
             autofocus: true,
-            decoration: const InputDecoration(
-              labelText: 'Amount (ml)',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              labelText: l10n.dashboardAmountMl,
+              border: const OutlineInputBorder(),
               suffixText: 'ml',
             ),
             onSubmitted: (_) => _submit(),
@@ -76,9 +80,9 @@ class _WaterLogDialogState extends State<WaterLogDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(l10n.cancel),
         ),
-        FilledButton(onPressed: _submit, child: const Text('Log')),
+        FilledButton(onPressed: _submit, child: Text(l10n.dashboardLog)),
       ],
     );
   }

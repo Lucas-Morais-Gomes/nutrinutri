@@ -3,39 +3,50 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nutrinutri/core/utils/platform_helper.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 /// A navigation destination for the desktop shell
 class DesktopNavDestination {
   const DesktopNavDestination({
     required this.path,
-    required this.label,
     required this.icon,
     required this.selectedIcon,
   });
 
   final String path;
-  final String label;
   final IconData icon;
   final IconData selectedIcon;
+}
+
+/// Localized label for a shell destination.
+String _destinationLabel(
+  AppLocalizations l10n,
+  DesktopNavDestination destination,
+) {
+  switch (destination.path) {
+    case '/charts':
+      return l10n.navCharts;
+    case '/settings':
+      return l10n.navSettings;
+    default:
+      return l10n.navDashboard;
+  }
 }
 
 /// The main destinations in the app
 const _destinations = [
   DesktopNavDestination(
     path: '/',
-    label: 'Dashboard',
     icon: Icons.dashboard_outlined,
     selectedIcon: Icons.dashboard,
   ),
   DesktopNavDestination(
     path: '/charts',
-    label: 'Charts',
     icon: Icons.bar_chart_outlined,
     selectedIcon: Icons.bar_chart,
   ),
   DesktopNavDestination(
     path: '/settings',
-    label: 'Settings',
     icon: Icons.settings_outlined,
     selectedIcon: Icons.settings,
   ),
@@ -128,6 +139,7 @@ class _DesktopLayoutShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       body: Row(
@@ -155,7 +167,7 @@ class _DesktopLayoutShell extends ConsumerWidget {
                 return NavigationRailDestination(
                   icon: Icon(d.icon),
                   selectedIcon: Icon(d.selectedIcon),
-                  label: Text(d.label),
+                  label: Text(_destinationLabel(l10n, d)),
                 );
               }).toList(),
             ),
@@ -187,6 +199,7 @@ class _ExpandedSidebar extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context);
 
     return Container(
       width: 250,
@@ -246,7 +259,7 @@ class _ExpandedSidebar extends StatelessWidget {
                         ),
                         const SizedBox(width: 16),
                         Text(
-                          destination.label,
+                          _destinationLabel(l10n, destination),
                           style: theme.textTheme.bodyLarge?.copyWith(
                             fontWeight: isSelected
                                 ? FontWeight.w600
@@ -301,6 +314,7 @@ class _MobileLayoutShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       body: child,
       bottomNavigationBar: NavigationBar(
@@ -310,7 +324,7 @@ class _MobileLayoutShell extends StatelessWidget {
           return NavigationDestination(
             icon: Icon(d.icon),
             selectedIcon: Icon(d.selectedIcon),
-            label: d.label,
+            label: _destinationLabel(l10n, d),
           );
         }).toList(),
       ),

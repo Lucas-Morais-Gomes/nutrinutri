@@ -15,6 +15,7 @@ import 'package:nutrinutri/features/settings/presentation/widgets/ai_configurati
 import 'package:nutrinutri/features/settings/presentation/widgets/language_section.dart';
 import 'package:nutrinutri/features/settings/presentation/widgets/profile_section.dart';
 import 'package:nutrinutri/features/settings/presentation/widgets/sync_section.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
@@ -57,15 +58,19 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     try {
       await _formManager.save();
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Settings saved')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context).settingsSaved)),
+        );
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error saving: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).settingsErrorSaving('$e'),
+            ),
+          ),
+        );
       }
     }
   }
@@ -80,16 +85,23 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Sync complete: ↓${result.downloaded} ↑${result.uploaded}',
+              AppLocalizations.of(context).settingsSyncComplete(
+                result.downloaded.toString(),
+                result.uploaded.toString(),
+              ),
             ),
           ),
         );
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Sync failed: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).settingsSyncFailed('$e'),
+            ),
+          ),
+        );
       }
     }
   }
@@ -99,29 +111,30 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
 
     final shouldPop = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Unsaved Changes'),
-        content: const Text(
-          'You have unsaved changes. Do you want to save them before leaving?',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Discard'),
-          ),
-          FilledButton(
-            onPressed: () async {
-              await _save();
-              if (context.mounted) Navigator.of(context).pop(true);
-            },
-            child: const Text('Save & Leave'),
-          ),
-        ],
-      ),
+      builder: (context) {
+        final l10n = AppLocalizations.of(context);
+        return AlertDialog(
+          title: Text(l10n.settingsUnsavedChanges),
+          content: Text(l10n.settingsUnsavedChangesMessage),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(l10n.cancel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(l10n.settingsDiscard),
+            ),
+            FilledButton(
+              onPressed: () async {
+                await _save();
+                if (context.mounted) Navigator.of(context).pop(true);
+              },
+              child: Text(l10n.settingsSaveAndLeave),
+            ),
+          ],
+        );
+      },
     );
 
     return shouldPop ?? false;
@@ -157,7 +170,11 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       } catch (e) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Failed to load licenses: '$e'.")),
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).settingsFailedToLoadLicenses('$e'),
+            ),
+          ),
         );
       }
       return;
@@ -165,7 +182,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
 
     showLicensePage(
       context: context,
-      applicationName: 'NutriNutri',
+      applicationName: AppLocalizations.of(context).appTitle,
       useRootNavigator: true,
     );
   }
@@ -203,7 +220,9 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         }
       },
       child: Scaffold(
-        appBar: isDesktop ? null : AppBar(title: const Text('Settings')),
+        appBar: isDesktop
+            ? null
+            : AppBar(title: Text(AppLocalizations.of(context).settingsTitle)),
         body: isDesktop
             ? _buildDesktopLayout(context, theme, state, settingsSections)
             : _buildMobileLayout(state, settingsSections),
@@ -226,7 +245,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           Row(
             children: [
               Text(
-                'Settings',
+                AppLocalizations.of(context).settingsTitle,
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -235,7 +254,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               FilledButton.icon(
                 onPressed: state.isLoading ? null : _save,
                 icon: const Icon(Icons.save),
-                label: const Text('Save Settings'),
+                label: Text(AppLocalizations.of(context).saveSettings),
               ),
             ],
           ),
@@ -265,7 +284,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           FilledButton.icon(
             onPressed: state.isLoading ? null : _save,
             icon: const Icon(Icons.save),
-            label: const Text('Save Settings'),
+            label: Text(AppLocalizations.of(context).saveSettings),
           ),
           const Gap(40),
         ],
@@ -374,16 +393,20 @@ class _AboutSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Text('About', style: Theme.of(context).textTheme.titleMedium),
+          child: Text(
+            l10n.settingsAbout,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
         ),
         const Gap(8),
         ListTile(
-          title: const Text('Open Source Licenses'),
+          title: Text(l10n.settingsOpenSourceLicenses),
           leading: const Icon(Icons.description),
           trailing: const Icon(Icons.chevron_right),
           onTap: onOpenLicenses,

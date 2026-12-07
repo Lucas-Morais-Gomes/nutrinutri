@@ -15,5 +15,388 @@
   "skip": "Skip",
   "continueLabel": "Continue",
   "none": "None",
-  "retry": "Retry"
+  "retry": "Retry",
+  "loggingEditEntry": "Edit Entry",
+  "loggingLogExercise": "Log Exercise",
+  "loggingLogFood": "Log Food",
+  "loggingSettings": "Settings",
+  "loggingPleaseSetApiKey": "Please set your API Key in Settings",
+  "loggingPleaseProvideTextOrImage": "Please provide text or an image.",
+  "loggingFailedToAddEntry": "Failed to add entry: {error}",
+  "loggingFailedToSave": "Failed to save: {error}",
+  "loggingFailedToDelete": "Failed to delete: {error}",
+  "loggingDescribeExercise": "Describe the exercise",
+  "loggingAiPromptLabel": "AI prompt (optional if image provided)",
+  "loggingExerciseHint": "e.g. 30 mins running",
+  "loggingFoodHint": "e.g. 2 eggs and toast",
+  "loggingAddEntryWithAi": "Add Entry with AI",
+  "loggingOr": "OR",
+  "loggingEnterManually": "Enter Manually",
+  "loggingEntryDetails": "Entry Details",
+  "loggingExerciseName": "Exercise Name",
+  "loggingFoodName": "Food Name",
+  "loggingCalories": "Calories",
+  "loggingCaloriesBurned": "Calories Burned",
+  "loggingDurationMin": "Duration (min)",
+  "loggingTapToAddPhoto": "Tap to add photo",
+  "loggingCamera": "Camera",
+  "loggingGallery": "Gallery",
+  "loggingSelectIcon": "Select Icon",
+  "loggingBackToAiWizard": "Back to AI Wizard",
+  "loggingDeleteEntry": "Delete Entry",
+  "loggingDeleteEntryConfirm": "Are you sure you want to delete this entry?",
+  "loggingUpdateEntry": "Update Entry",
+  "loggingSaveToDiary": "Save to Diary",
+  "loggingSuggestionNutrition": "{calories} cal | P:{protein} C:{carbs} F:{fats}",
+  "onboardingSetupTitle": "Setup NutriNutri",
+  "onboardingStepIndicator": "Step {current} of {total}",
+  "onboardingConnectDriveTitle": "Connect Google Drive",
+  "onboardingConnectDriveDescription": "Optional: sign in to sync your diary across devices.",
+  "onboardingSetGoalsTitle": "Set Your Goals",
+  "onboardingSetGoalsDescription": "Add your body stats and nutrition goals. Calories are auto-calculated.",
+  "onboardingConnectAiTitle": "Connect AI Provider",
+  "onboardingConnectAiDescription": "Pick your AI provider and add your API key and model settings for food analysis.",
+  "onboardingFinishSetup": "Finish Setup",
+  "onboardingLoadDefaultsError": "Could not load setup defaults: {error}",
+  "onboardingSyncComplete": "Sync complete: ↓{downloaded} ↑{uploaded}",
+  "onboardingSyncFailedError": "Sync failed: {error}",
+  "onboardingConnectedAndSynced": "Connected and synced: ↓{downloaded} ↑{uploaded}",
+  "onboardingSignInFailed": "Sign-in failed: {error}",
+  "onboardingSignOutFailed": "Sign-out failed: {error}",
+  "onboardingInvalidAge": "Please enter a valid age.",
+  "onboardingInvalidWeight": "Please enter a valid weight.",
+  "onboardingInvalidHeight": "Please enter a valid height.",
+  "onboardingInvalidCalorieGoal": "Please enter a valid daily calorie goal.",
+  "onboardingInvalidMetricGoal": "Please enter a valid {metric} goal.",
+  "onboardingSetupError": "Error completing setup: {error}",
+  "onboardingSyncBeforeSkip": "Sync first, or sign out to skip Google Drive.",
+  "onboardingSyncBeforeContinue": "Sync failed. Please sync before continuing: {error}",
+  "settingsTitle": "Settings",
+  "settingsErrorSaving": "Error saving: {error}",
+  "settingsSyncComplete": "Sync complete: ↓{downloaded} ↑{uploaded}",
+  "settingsSyncFailed": "Sync failed: {error}",
+  "settingsUnsavedChanges": "Unsaved Changes",
+  "settingsUnsavedChangesMessage": "You have unsaved changes. Do you want to save them before leaving?",
+  "settingsDiscard": "Discard",
+  "settingsSaveAndLeave": "Save & Leave",
+  "settingsFailedToLoadLicenses": "Failed to load licenses: '{error}'.",
+  "settingsAbout": "About",
+  "settingsOpenSourceLicenses": "Open Source Licenses",
+  "settingsDataSynchronization": "Data Synchronization",
+  "settingsSyncSubtitle": "Sync your diary with Google Drive.",
+  "settingsSignInWithGoogle": "Sign in with Google",
+  "settingsConnectedToGoogleDrive": "Connected to Google Drive",
+  "settingsSyncing": "Syncing...",
+  "settingsSyncNow": "Sync Now",
+  "settingsPersonalProfile": "Personal Profile",
+  "settingsAge": "Age",
+  "settingsBiologicalSex": "Biological Sex",
+  "settingsMale": "Male",
+  "settingsFemale": "Female",
+  "settingsWeightKg": "Weight (kg)",
+  "settingsHeightCm": "Height (cm)",
+  "settingsActivityLevel": "Activity Level",
+  "settingsActivitySedentary": "Sedentary (Office job)",
+  "settingsActivityLight": "Light (Exercise 1-3x/week)",
+  "settingsActivityModerate": "Moderate (Exercise 3-5x/week)",
+  "settingsActivityActive": "Active (Exercise 6-7x/week)",
+  "settingsActivitySuperActive": "Super Active (Physical job)",
+  "settingsDailyCalorieGoal": "Daily Calorie Goal",
+  "settingsAutoCalculatedHelper": "Auto-calculated (Maintenance - 250)",
+  "settingsMetricGoalsOptional": "Metric Goals (Optional)",
+  "settingsCouldNotOpenBrowser": "Could not open browser. Visit {url}",
+  "settingsAccuracy": "{accuracy}% accurate",
+  "settingsAiProvider": "AI Provider",
+  "settingsAiModel": "AI Model",
+  "settingsCustomModelId": "Custom Model ID (OpenRouter)",
+  "settingsModelIdExample": "e.g. meta-llama/llama-3-70b-instruct",
+  "settingsFallbackModelOptional": "Fallback Model (Optional)",
+  "settingsFallbackModelHelper": "Used if the primary model fails",
+  "settingsCustomFallbackModelId": "Custom Fallback Model ID (OpenRouter)",
+  "settingsModelId": "Model ID",
+  "settingsModelIdExampleSimple": "e.g. gpt-5.5",
+  "settingsFallbackModelIdOptional": "Fallback Model ID (Optional)",
+  "settingsAiConfiguration": "AI Configuration",
+  "settingsAiConfigurationDescription": "This app uses an OpenAI-compatible AI provider to analyze your food. Pick a provider and supply your own API key.",
+  "settingsApiBaseUrl": "API Base URL",
+  "settingsApiBaseUrlHint": "https://your-host/v1",
+  "settingsApiBaseUrlHelper": "OpenAI-compatible chat completions base URL",
+  "settingsApiKeyForProvider": "{providerName} API Key",
+  "settingsGetApiKey": "Get API Key",
+  "settingsNutritionistInstructionsOptional": "Nutritionist Instructions (Optional)",
+  "settingsNutritionistInstructionsHelper": "Extra guidance for food analysis, added on top of the built-in instructions. Use it to get responses in your language, set your country, or refine how portions are estimated. Leave empty for the default.",
+  "settingsNutritionistInstructionsHint": "e.g. Reply in Slovak; I live in Slovakia; estimate portions generously.",
+  "settingsTrainerInstructionsOptional": "Fitness Trainer Instructions (Optional)",
+  "settingsTrainerInstructionsHelper": "Extra guidance for exercise analysis, added on top of the built-in instructions. Use it to get responses in your language or refine how burned calories are estimated. Leave empty for the default.",
+  "settingsTrainerInstructionsHint": "e.g. Reply in Slovak; I mostly do strength training.",
+  "navDashboard": "Dashboard",
+  "navCharts": "Charts",
+  "navSettings": "Settings",
+  "errorWithMessage": "Error: {error}",
+  "dashboardAnalysisFailed": "Analysis Failed",
+  "dashboardLogWater": "Log Water",
+  "dashboardLogExercise": "Log Exercise",
+  "dashboardLogFood": "Log Food",
+  "dashboardAddedWater": "Added {amount}ml water",
+  "dashboardCaloriesToday": "Calories Today",
+  "dashboardGoalKcal": "Goal: {amount} kcal",
+  "dashboardBurned": "(+{amount} burned)",
+  "dashboardOver": "Over",
+  "dashboardLeft": "Left",
+  "dashboardToday": "Today",
+  "dashboardSatFatsShort": "Sat. Fats",
+  "dashboardNoEntries": "No entries yet.",
+  "dashboardLogs": "Logs",
+  "dashboardProfileNotFound": "Profile not found",
+  "dashboardDeleteEntryTitle": "Delete Entry",
+  "dashboardDeleteEntryContent": "Are you sure you want to delete this entry?",
+  "dashboardErrorLoadingEntries": "Error loading entries: {error}",
+  "dashboardAnalyzing": "Analyzing with AI...",
+  "dashboardAiFailed": "AI Analysis Failed. Tap to edit/retry.",
+  "dashboardAnalysisCancelled": "Analysis Cancelled. Tap to edit/retry.",
+  "dashboardEntrySubtitle": "{time} • {calories} kcal",
+  "dashboardNoGoal": "No goal",
+  "dashboardInvalidAmount": "Please enter a valid amount",
+  "dashboardAmountMl": "Amount (ml)",
+  "dashboardLog": "Log",
+  "chartsTitle": "Charts",
+  "chartsWeek": "Week",
+  "chartsMonth": "Month",
+  "chartsMetric": "Metric",
+  "chartsAverage": "Average",
+  "chartsTotal": "Total",
+  "chartsNoData": "No data for this period",
+  "metricCalories": "Calories",
+  "metricCarbs": "Carbs",
+  "metricSugars": "Sugars",
+  "metricFats": "Fats",
+  "metricSaturatedFats": "Saturated Fats",
+  "metricProtein": "Protein",
+  "metricFiber": "Fiber",
+  "metricSodium": "Sodium",
+  "metricCaffeine": "Caffeine",
+  "metricWater": "Water",
+  "@loggingFailedToAddEntry": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@loggingFailedToSave": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@loggingFailedToDelete": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@loggingSuggestionNutrition": {
+    "placeholders": {
+      "calories": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      },
+      "carbs": {
+        "type": "String"
+      },
+      "fats": {
+        "type": "String"
+      }
+    }
+  },
+  "@onboardingStepIndicator": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "@onboardingLoadDefaultsError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@onboardingSyncComplete": {
+    "placeholders": {
+      "downloaded": {
+        "type": "String"
+      },
+      "uploaded": {
+        "type": "String"
+      }
+    }
+  },
+  "@onboardingSyncFailedError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@onboardingConnectedAndSynced": {
+    "placeholders": {
+      "downloaded": {
+        "type": "String"
+      },
+      "uploaded": {
+        "type": "String"
+      }
+    }
+  },
+  "@onboardingSignInFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@onboardingSignOutFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@onboardingInvalidMetricGoal": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      }
+    }
+  },
+  "@onboardingSetupError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@onboardingSyncBeforeContinue": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsErrorSaving": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsSyncComplete": {
+    "placeholders": {
+      "downloaded": {
+        "type": "String"
+      },
+      "uploaded": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsSyncFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsFailedToLoadLicenses": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsCouldNotOpenBrowser": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsAccuracy": {
+    "placeholders": {
+      "accuracy": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsApiKeyForProvider": {
+    "placeholders": {
+      "providerName": {
+        "type": "String"
+      }
+    }
+  },
+  "@errorWithMessage": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@dashboardAddedWater": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@dashboardGoalKcal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@dashboardBurned": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@dashboardErrorLoadingEntries": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@dashboardEntrySubtitle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "calories": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUnknownFood": "Unknown Food",
+  "dashboardUnknownExercise": "Unknown Exercise",
+  "dashboardWaterEntry": "Water ({amount})",
+  "@dashboardWaterEntry": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

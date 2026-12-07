@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 class DateSwitcher extends StatelessWidget {
   const DateSwitcher({
@@ -19,6 +20,8 @@ class DateSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toLanguageTag();
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: Row(
@@ -31,14 +34,16 @@ class DateSwitcher extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  _isToday ? "Today" : DateFormat('EEEE').format(selectedDate),
+                  _isToday
+                      ? l10n.dashboardToday
+                      : DateFormat('EEEE', locale).format(selectedDate),
                   style: const TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Text(
-                  DateFormat('d MMM y').format(selectedDate),
+                  DateFormat('d MMM y', locale).format(selectedDate),
                   style: TextStyle(
                     fontSize: 14,
                     color: Colors.grey[600],

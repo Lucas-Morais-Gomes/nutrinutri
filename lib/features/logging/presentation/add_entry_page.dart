@@ -10,6 +10,7 @@ import 'package:nutrinutri/features/logging/presentation/add_entry_controller.da
 import 'package:nutrinutri/features/logging/presentation/managers/add_entry_form_manager.dart';
 import 'package:nutrinutri/features/logging/presentation/widgets/ai_entry_wizard.dart';
 import 'package:nutrinutri/features/logging/presentation/widgets/manual_entry_section.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 class AddEntryPage extends ConsumerStatefulWidget {
   const AddEntryPage({
@@ -74,11 +75,12 @@ class _AddEntryPageState extends ConsumerState<AddEntryPage> {
       if (mounted) context.pop();
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context);
         // If it's a validation error (empty input), just show message
         if (e.toString().contains('Please provide text')) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(e.toString())));
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.loggingPleaseProvideTextOrImage)),
+          );
           return;
         }
 
@@ -87,12 +89,12 @@ class _AddEntryPageState extends ConsumerState<AddEntryPage> {
           SnackBar(
             content: Text(
               e.toString().contains('API Key')
-                  ? 'Please set your API Key in Settings'
-                  : 'Failed to add entry: $e',
+                  ? l10n.loggingPleaseSetApiKey
+                  : l10n.loggingFailedToAddEntry(e.toString()),
             ),
             action: e.toString().contains('API Key')
                 ? SnackBarAction(
-                    label: 'Settings',
+                    label: l10n.loggingSettings,
                     onPressed: () => context.go('/settings'),
                   )
                 : null,
@@ -108,9 +110,13 @@ class _AddEntryPageState extends ConsumerState<AddEntryPage> {
       if (mounted) context.pop();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Failed to save: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).loggingFailedToSave(e.toString()),
+            ),
+          ),
+        );
       }
     }
   }
@@ -141,6 +147,7 @@ class _AddEntryPageState extends ConsumerState<AddEntryPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final state = ref.watch(addEntryControllerProvider);
     final isEditing = widget.existingEntry != null;
 
@@ -148,10 +155,10 @@ class _AddEntryPageState extends ConsumerState<AddEntryPage> {
         widget.initialType == EntryType.exercise ||
         (widget.existingEntry?.type == EntryType.exercise);
     final title = isEditing
-        ? 'Edit Entry'
+        ? l10n.loggingEditEntry
         : isExercise
-        ? 'Log Exercise'
-        : 'Log Food';
+        ? l10n.loggingLogExercise
+        : l10n.loggingLogFood;
 
     return Scaffold(
       appBar: AppBar(title: Text(title)),
@@ -214,7 +221,13 @@ class _AddEntryPageState extends ConsumerState<AddEntryPage> {
                     } catch (e) {
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Failed to delete: $e')),
+                          SnackBar(
+                            content: Text(
+                              AppLocalizations.of(
+                                context,
+                              ).loggingFailedToDelete(e.toString()),
+                            ),
+                          ),
                         );
                       }
                     }

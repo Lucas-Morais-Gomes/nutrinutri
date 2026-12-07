@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 class MetricRing extends StatelessWidget {
   const MetricRing({
@@ -36,6 +37,7 @@ class MetricRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final hasGoal = goal > 0;
     final isOver = hasGoal && value > goal;
     final totalProgress = hasGoal ? (value / goal).clamp(0.0, 1.0) : 0.0;
@@ -103,7 +105,7 @@ class MetricRing extends StatelessWidget {
           Text(
             hasGoal
                 ? '${_formatValue(value)}/${_formatValue(goal)} $unit'
-                : 'No goal',
+                : l10n.dashboardNoGoal,
             textAlign: TextAlign.center,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,

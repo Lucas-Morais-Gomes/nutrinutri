@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:nutrinutri/core/services/google_user_info.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 class SyncSection extends StatelessWidget {
   const SyncSection({
@@ -21,17 +22,18 @@ class SyncSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Data Synchronization',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        Text(
+          l10n.settingsDataSynchronization,
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         const Gap(8),
-        const Text(
-          'Sync your diary with Google Drive.',
-          style: TextStyle(color: Colors.grey),
+        Text(
+          l10n.settingsSyncSubtitle,
+          style: const TextStyle(color: Colors.grey),
         ),
         const Gap(16),
         if (currentUser == null)
@@ -41,7 +43,7 @@ class SyncSection extends StatelessWidget {
             FilledButton.icon(
               onPressed: onSignIn,
               icon: const Icon(Icons.login),
-              label: const Text('Sign in with Google'),
+              label: Text(l10n.settingsSignInWithGoogle),
               style: FilledButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: Colors.black,
@@ -61,7 +63,7 @@ class SyncSection extends StatelessWidget {
             title: Text(currentUser!.name ?? currentUser!.email),
             subtitle: currentUser!.name != null
                 ? Text(currentUser!.email)
-                : const Text('Connected to Google Drive'),
+                : Text(l10n.settingsConnectedToGoogleDrive),
             trailing: IconButton(
               icon: const Icon(Icons.logout),
               onPressed: onSignOut,
@@ -80,7 +82,9 @@ class SyncSection extends StatelessWidget {
                     ),
                   )
                 : const Icon(Icons.sync),
-            label: Text(isSyncing ? 'Syncing...' : 'Sync Now'),
+            label: Text(
+              isSyncing ? l10n.settingsSyncing : l10n.settingsSyncNow,
+            ),
           ),
         ],
       ],

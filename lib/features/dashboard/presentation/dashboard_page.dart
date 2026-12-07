@@ -10,6 +10,7 @@ import 'package:nutrinutri/features/dashboard/presentation/widgets/date_switcher
 import 'package:nutrinutri/features/dashboard/presentation/widgets/entries_list.dart';
 import 'package:nutrinutri/features/dashboard/presentation/widgets/water_log_dialog.dart';
 import 'package:nutrinutri/features/diary/application/diary_controller.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 class DashboardPage extends ConsumerStatefulWidget {
   const DashboardPage({super.key});
@@ -32,11 +33,12 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
   void _showAnalysisErrorDialog(AnalysisFailure failure) {
     if (!mounted || _errorDialogVisible) return;
     _errorDialogVisible = true;
+    final l10n = AppLocalizations.of(context);
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         icon: const Icon(Icons.error_outline),
-        title: const Text('Analysis Failed'),
+        title: Text(l10n.dashboardAnalysisFailed),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -54,7 +56,7 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Close'),
+            child: Text(l10n.close),
           ),
         ],
       ),
@@ -100,9 +102,10 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
     if (amount != null && amount > 0) {
       await ref.read(diaryControllerProvider.notifier).logWater(amount);
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Added ${amount}ml water')));
+        final l10n = AppLocalizations.of(context);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.dashboardAddedWater(amount.toString()))),
+        );
       }
       _refresh();
     }
@@ -150,6 +153,7 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
 
   Widget _buildDesktopLayout(BuildContext context, BoxConstraints constraints) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Align(
       alignment: Alignment.topCenter,
@@ -164,7 +168,7 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
               Row(
                 children: [
                   Text(
-                    'Dashboard',
+                    l10n.navDashboard,
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -174,19 +178,19 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
                   FilledButton.tonalIcon(
                     onPressed: () => _logWater(context),
                     icon: const Icon(Icons.water_drop),
-                    label: const Text('Log Water'),
+                    label: Text(l10n.dashboardLogWater),
                   ),
                   const Gap(12),
                   FilledButton.tonalIcon(
                     onPressed: () => _openAddEntry(context, isExercise: true),
                     icon: const Icon(Icons.fitness_center),
-                    label: const Text('Log Exercise'),
+                    label: Text(l10n.dashboardLogExercise),
                   ),
                   const Gap(12),
                   FilledButton.icon(
                     onPressed: () => _openAddEntry(context, isExercise: false),
                     icon: const Icon(Icons.restaurant),
-                    label: const Text('Log Food'),
+                    label: Text(l10n.dashboardLogFood),
                   ),
                 ],
               ),
@@ -260,6 +264,8 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
       return null;
     }
 
+    final l10n = AppLocalizations.of(context);
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -267,21 +273,21 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
         FloatingActionButton.small(
           heroTag: 'log_water',
           onPressed: () => _logWater(context),
-          tooltip: 'Log Water',
+          tooltip: l10n.dashboardLogWater,
           child: const Icon(Icons.water_drop),
         ),
         const Gap(16),
         FloatingActionButton.small(
           heroTag: 'log_exercise',
           onPressed: () => _openAddEntry(context, isExercise: true),
-          tooltip: 'Log Exercise',
+          tooltip: l10n.dashboardLogExercise,
           child: const Icon(Icons.fitness_center),
         ),
         const Gap(16),
         FloatingActionButton.extended(
           heroTag: 'log_food',
           onPressed: () => _openAddEntry(context, isExercise: false),
-          label: const Text('Log Food'),
+          label: Text(l10n.dashboardLogFood),
           icon: const Icon(Icons.restaurant),
         ),
       ],

@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 import 'package:nutrinutri/core/domain/nutrition_metric.dart';
 import 'package:nutrinutri/core/domain/user_profile.dart';
 import 'package:nutrinutri/features/charts/presentation/charts_providers.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
+import 'package:nutrinutri/l10n/metric_labels.dart';
 
 class ChartsPage extends ConsumerStatefulWidget {
   const ChartsPage({super.key});
@@ -40,18 +42,20 @@ class _ChartsPageState extends ConsumerState<ChartsPage> {
     setState(() => _anchor = shiftChartPeriod(_period, _anchor, direction));
   }
 
-  String get _periodLabel {
+  String _periodLabel(String locale) {
     final bounds = _bounds;
     switch (_period) {
       case ChartPeriod.week:
-        return '${DateFormat('d MMM').format(bounds.start)} – ${DateFormat('d MMM').format(bounds.end)}';
+        return '${DateFormat('d MMM', locale).format(bounds.start)} – ${DateFormat('d MMM', locale).format(bounds.end)}';
       case ChartPeriod.month:
-        return DateFormat('MMMM y').format(bounds.start);
+        return DateFormat('MMMM y', locale).format(bounds.start);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toLanguageTag();
     final bounds = _bounds;
     final dataAsync = ref.watch(chartsDataProvider(bounds.start, bounds.end));
 
@@ -60,11 +64,11 @@ class _ChartsPageState extends ConsumerState<ChartsPage> {
       initialIndex: _period.index,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Charts'),
+          title: Text(l10n.chartsTitle),
           bottom: TabBar(
-            tabs: const [
-              Tab(text: 'Week'),
-              Tab(text: 'Month'),
+            tabs: [
+              Tab(text: l10n.chartsWeek),
+              Tab(text: l10n.chartsMonth),
             ],
             onTap: (index) {
               setState(() => _period = ChartPeriod.values[index]);
@@ -89,7 +93,7 @@ class _ChartsPageState extends ConsumerState<ChartsPage> {
                         ),
                         Expanded(
                           child: Text(
-                            _periodLabel,
+                            _periodLabel(locale),
                             textAlign: TextAlign.center,
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
@@ -105,15 +109,17 @@ class _ChartsPageState extends ConsumerState<ChartsPage> {
                     const Gap(8),
                     DropdownButtonFormField<NutritionMetricType>(
                       initialValue: _metric,
-                      decoration: const InputDecoration(
-                        labelText: 'Metric',
-                        border: OutlineInputBorder(),
+                      decoration: InputDecoration(
+                        labelText: l10n.chartsMetric,
+                        border: const OutlineInputBorder(),
                       ),
                       items: NutritionMetricType.values
                           .map(
                             (type) => DropdownMenuItem(
                               value: type,
-                              child: Text('${type.label} (${type.unit})'),
+                              child: Text(
+                                '${type.localizedLabel(l10n)} (${type.unit})',
+                              ),
                             ),
                           )
                           .toList(),
@@ -125,7 +131,7 @@ class _ChartsPageState extends ConsumerState<ChartsPage> {
                     dataAsync.when(
                       data: (data) {
                         if (data == null) {
-                          return const Text('Profile not found');
+                          return Text(l10n.dashboardProfileNotFound);
                         }
                         return _ChartContent(
                           profile: data.profile,
@@ -135,7 +141,8 @@ class _ChartsPageState extends ConsumerState<ChartsPage> {
                       },
                       loading: () =>
                           const Center(child: CircularProgressIndicator()),
-                      error: (err, stack) => Text('Error: $err'),
+                      error: (err, stack) =>
+                          Text(l10n.errorWithMessage(err.toString())),
                     ),
                     const Gap(24),
                   ],
@@ -162,6 +169,8 @@ class _ChartContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toLanguageTag();
     final days = dailyTotals.keys.toList()..sort();
     final values = [
       for (final day in days) dailyTotals[day]?[metric.key] ?? 0.0,
@@ -181,15 +190,19 @@ class _ChartContent extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _StatTile(label: 'Average', value: average, unit: metric.unit),
-            _StatTile(label: 'Total', value: total, unit: metric.unit),
+            _StatTile(
+              label: l10n.chartsAverage,
+              value: average,
+              unit: metric.unit,
+            ),
+            _StatTile(label: l10n.chartsTotal, value: total, unit: metric.unit),
           ],
         ),
         const Gap(24),
         SizedBox(
           height: 260,
           child: maxValue <= 0
-              ? const Center(child: Text('No data for this period'))
+              ? Center(child: Text(l10n.chartsNoData))
               : BarChart(
                   BarChartData(
                     maxY: maxValue * 1.15,
@@ -214,7 +227,7 @@ class _ChartContent extends StatelessWidget {
                             final day = days[index];
                             final label = isSingleMonth
                                 ? '${day.day}'
-                                : DateFormat('EEEEE').format(day);
+                                : DateFormat('EEEEE', locale).format(day);
                             return Padding(
                               padding: const EdgeInsets.only(top: 4),
                               child: Text(

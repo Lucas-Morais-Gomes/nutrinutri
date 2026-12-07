@@ -6,6 +6,8 @@ import 'package:nutrinutri/core/domain/nutrition_metric.dart';
 import 'package:nutrinutri/core/domain/user_profile.dart';
 import 'package:nutrinutri/features/dashboard/presentation/dashboard_providers.dart';
 import 'package:nutrinutri/features/dashboard/presentation/widgets/metric_ring.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
+import 'package:nutrinutri/l10n/metric_labels.dart';
 
 class DailySummarySection extends ConsumerWidget {
   const DailySummarySection({super.key, required this.today});
@@ -14,14 +16,17 @@ class DailySummarySection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final summaryDataAsync = ref.watch(dailySummaryDataProvider(today));
+    final l10n = AppLocalizations.of(context);
 
     return summaryDataAsync.when(
       data: (summaryData) {
-        if (summaryData == null) return const Text('Profile not found');
+        if (summaryData == null) {
+          return Text(l10n.dashboardProfileNotFound);
+        }
         return _buildContent(context, summaryData.profile, summaryData.summary);
       },
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (err, stack) => Text('Error: $err'),
+      error: (err, stack) => Text(l10n.errorWithMessage(err.toString())),
     );
   }
 
@@ -30,6 +35,7 @@ class DailySummarySection extends ConsumerWidget {
     UserProfile profile,
     Map<String, double> summary,
   ) {
+    final l10n = AppLocalizations.of(context);
     final consumed = summary[NutritionMetricType.calories.key] ?? 0;
     final burned = summary['caloriesBurned'] ?? 0.0;
     final goal = profile.goalFor(NutritionMetricType.calories);
@@ -56,20 +62,23 @@ class DailySummarySection extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Calories Today',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                Text(
+                  l10n.dashboardCaloriesToday,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      'Goal: ${effectiveGoal.round()} kcal',
+                      l10n.dashboardGoalKcal(effectiveGoal.round().toString()),
                       style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                     ),
                     if (burned > 0)
                       Text(
-                        '(+${burned.round()} burned)',
+                        l10n.dashboardBurned(burned.round().toString()),
                         style: const TextStyle(
                           fontSize: 12,
                           color: Colors.orange,
@@ -87,7 +96,7 @@ class DailySummarySection extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   MetricRing(
-                    label: NutritionMetricType.caffeine.label,
+                    label: NutritionMetricType.caffeine.localizedLabel(l10n),
                     value: summary[NutritionMetricType.caffeine.key] ?? 0,
                     goal: profile.goalFor(NutritionMetricType.caffeine),
                     unit: NutritionMetricType.caffeine.unit,
@@ -136,7 +145,9 @@ class DailySummarySection extends ConsumerWidget {
                                 ),
                               ),
                               Text(
-                                isOver ? 'Over' : 'Left',
+                                isOver
+                                    ? l10n.dashboardOver
+                                    : l10n.dashboardLeft,
                                 style: TextStyle(
                                   color: isOver
                                       ? Colors.redAccent
@@ -151,7 +162,7 @@ class DailySummarySection extends ConsumerWidget {
                     ),
                   ),
                   MetricRing(
-                    label: NutritionMetricType.water.label,
+                    label: NutritionMetricType.water.localizedLabel(l10n),
                     value: summary[NutritionMetricType.water.key] ?? 0,
                     goal: profile.goalFor(NutritionMetricType.water),
                     unit: NutritionMetricType.water.unit,
@@ -168,8 +179,8 @@ class DailySummarySection extends ConsumerWidget {
             LayoutBuilder(
               builder: (context, constraints) {
                 const spacing = 16.0;
-                final itemWidth =
-                    ((constraints.maxWidth - spacing * 2) / 3).floorToDouble();
+                final itemWidth = ((constraints.maxWidth - spacing * 2) / 3)
+                    .floorToDouble();
                 return Wrap(
                   spacing: spacing,
                   runSpacing: 16,
@@ -177,7 +188,7 @@ class DailySummarySection extends ConsumerWidget {
                   children: [
                     MetricRing(
                       width: itemWidth,
-                      label: NutritionMetricType.protein.label,
+                      label: NutritionMetricType.protein.localizedLabel(l10n),
                       value: summary[NutritionMetricType.protein.key] ?? 0,
                       goal: profile.goalFor(NutritionMetricType.protein),
                       unit: NutritionMetricType.protein.unit,
@@ -185,24 +196,24 @@ class DailySummarySection extends ConsumerWidget {
                     ),
                     MetricRing(
                       width: itemWidth,
-                      label: NutritionMetricType.carbs.label,
+                      label: NutritionMetricType.carbs.localizedLabel(l10n),
                       value: summary[NutritionMetricType.carbs.key] ?? 0,
                       goal: profile.goalFor(NutritionMetricType.carbs),
                       unit: NutritionMetricType.carbs.unit,
                       color: NutritionMetricType.carbs.color,
-                      subLabel: NutritionMetricType.sugars.label,
+                      subLabel: NutritionMetricType.sugars.localizedLabel(l10n),
                       subValue: summary[NutritionMetricType.sugars.key] ?? 0,
                       subGoal: profile.goalFor(NutritionMetricType.sugars),
                       subColor: NutritionMetricType.sugars.color,
                     ),
                     MetricRing(
                       width: itemWidth,
-                      label: NutritionMetricType.fats.label,
+                      label: NutritionMetricType.fats.localizedLabel(l10n),
                       value: summary[NutritionMetricType.fats.key] ?? 0,
                       goal: profile.goalFor(NutritionMetricType.fats),
                       unit: NutritionMetricType.fats.unit,
                       color: NutritionMetricType.fats.color,
-                      subLabel: 'Sat. Fats',
+                      subLabel: l10n.dashboardSatFatsShort,
                       subValue:
                           summary[NutritionMetricType.saturatedFats.key] ?? 0,
                       subGoal: profile.goalFor(
@@ -212,7 +223,7 @@ class DailySummarySection extends ConsumerWidget {
                     ),
                     MetricRing(
                       width: itemWidth,
-                      label: NutritionMetricType.fiber.label,
+                      label: NutritionMetricType.fiber.localizedLabel(l10n),
                       value: summary[NutritionMetricType.fiber.key] ?? 0,
                       goal: profile.goalFor(NutritionMetricType.fiber),
                       unit: NutritionMetricType.fiber.unit,
@@ -220,7 +231,7 @@ class DailySummarySection extends ConsumerWidget {
                     ),
                     MetricRing(
                       width: itemWidth,
-                      label: NutritionMetricType.sodium.label,
+                      label: NutritionMetricType.sodium.localizedLabel(l10n),
                       value: summary[NutritionMetricType.sodium.key] ?? 0,
                       goal: profile.goalFor(NutritionMetricType.sodium),
                       unit: NutritionMetricType.sodium.unit,
@@ -235,5 +246,4 @@ class DailySummarySection extends ConsumerWidget {
       ),
     );
   }
-
 }

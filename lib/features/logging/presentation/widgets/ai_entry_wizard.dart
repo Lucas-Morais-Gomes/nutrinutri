@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:nutrinutri/core/utils/icon_utils.dart';
 import 'package:nutrinutri/features/diary/domain/diary_entry.dart';
 import 'package:nutrinutri/features/logging/presentation/widgets/food_image_picker.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 class AIEntryWizard extends StatefulWidget {
   const AIEntryWizard({
@@ -57,6 +58,7 @@ class _AIEntryWizardState extends State<AIEntryWizard> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -89,12 +91,12 @@ class _AIEntryWizardState extends State<AIEntryWizard> {
                   focusNode: focusNode,
                   decoration: InputDecoration(
                     labelText: widget.isExercise
-                        ? 'Describe the exercise'
-                        : 'AI prompt (optional if image provided)',
+                        ? l10n.loggingDescribeExercise
+                        : l10n.loggingAiPromptLabel,
                     border: const OutlineInputBorder(),
                     hintText: widget.isExercise
-                        ? 'e.g. 30 mins running'
-                        : 'e.g. 2 eggs and toast',
+                        ? l10n.loggingExerciseHint
+                        : l10n.loggingFoodHint,
                     suffixIcon: const Icon(Icons.history),
                   ),
                   maxLines: 3,
@@ -131,7 +133,12 @@ class _AIEntryWizardState extends State<AIEntryWizard> {
                               ? option.calories.round().toString()
                               : option.calories.toStringAsFixed(1);
                           subtitleParts.add(
-                            '$calories cal | P:${option.protein.toStringAsFixed(1)} C:${option.carbs.toStringAsFixed(1)} F:${option.fats.toStringAsFixed(1)}',
+                            l10n.loggingSuggestionNutrition(
+                              calories,
+                              option.protein.toStringAsFixed(1),
+                              option.carbs.toStringAsFixed(1),
+                              option.fats.toStringAsFixed(1),
+                            ),
                           );
 
                           final iconName = option.icon?.trim();
@@ -160,16 +167,16 @@ class _AIEntryWizardState extends State<AIEntryWizard> {
         FilledButton.icon(
           onPressed: widget.onAddOptimistic,
           icon: const Icon(Icons.auto_awesome),
-          label: const Text('Add Entry with AI'),
+          label: Text(l10n.loggingAddEntryWithAi),
           style: FilledButton.styleFrom(padding: const EdgeInsets.all(16)),
         ),
         const Gap(16),
         Row(
           children: [
             const Expanded(child: Divider()),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: Text('OR'),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(l10n.loggingOr),
             ),
             const Expanded(child: Divider()),
           ],
@@ -178,7 +185,7 @@ class _AIEntryWizardState extends State<AIEntryWizard> {
         OutlinedButton(
           onPressed: widget.onEnterManually,
           style: OutlinedButton.styleFrom(padding: const EdgeInsets.all(16)),
-          child: const Text('Enter Manually'),
+          child: Text(l10n.loggingEnterManually),
         ),
       ],
     );

@@ -10,6 +10,8 @@ import 'package:nutrinutri/features/settings/presentation/settings_controller.da
 import 'package:nutrinutri/features/settings/presentation/widgets/ai_configuration_section.dart';
 import 'package:nutrinutri/features/settings/presentation/widgets/profile_section.dart';
 import 'package:nutrinutri/features/settings/presentation/widgets/sync_section.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
+import 'package:nutrinutri/l10n/metric_labels.dart';
 
 class OnboardingPage extends ConsumerStatefulWidget {
   const OnboardingPage({super.key});
@@ -51,31 +53,39 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   }
 
   Future<void> _loadSettings() async {
+    final l10n = AppLocalizations.of(context);
     try {
       await _formManager.loadSettings();
     } catch (e) {
       if (mounted) {
-        _showSnack('Could not load setup defaults: $e');
+        _showSnack(l10n.onboardingLoadDefaultsError('$e'));
       }
     }
   }
 
   Future<void> _handleSync() async {
+    final l10n = AppLocalizations.of(context);
     try {
       final result = await ref.read(settingsControllerProvider.notifier).sync();
       await _formManager.loadSettings();
       _hasSyncedAfterSignIn = true;
       if (mounted) {
-        _showSnack('Sync complete: ↓${result.downloaded} ↑${result.uploaded}');
+        _showSnack(
+          l10n.onboardingSyncComplete(
+            '${result.downloaded}',
+            '${result.uploaded}',
+          ),
+        );
       }
     } catch (e) {
       if (mounted) {
-        _showSnack('Sync failed: $e');
+        _showSnack(l10n.onboardingSyncFailedError('$e'));
       }
     }
   }
 
   Future<void> _handleSignIn() async {
+    final l10n = AppLocalizations.of(context);
     if (_isSigningIn) return;
     setState(() => _isSigningIn = true);
     try {
@@ -89,12 +99,15 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       _hasSyncedAfterSignIn = true;
       if (mounted) {
         _showSnack(
-          'Connected and synced: ↓${result.downloaded} ↑${result.uploaded}',
+          l10n.onboardingConnectedAndSynced(
+            '${result.downloaded}',
+            '${result.uploaded}',
+          ),
         );
       }
     } catch (e) {
       if (mounted) {
-        _showSnack('Sign-in failed: $e');
+        _showSnack(l10n.onboardingSignInFailed('$e'));
       }
     } finally {
       if (mounted) {
@@ -104,12 +117,13 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   }
 
   Future<void> _handleSignOut() async {
+    final l10n = AppLocalizations.of(context);
     try {
       await ref.read(settingsControllerProvider.notifier).signOut();
       _hasSyncedAfterSignIn = false;
     } catch (e) {
       if (mounted) {
-        _showSnack('Sign-out failed: $e');
+        _showSnack(l10n.onboardingSignOutFailed('$e'));
       }
     }
   }
@@ -121,9 +135,10 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   }
 
   String? _validateAndNormalizeProfileStep() {
+    final l10n = AppLocalizations.of(context);
     final age = int.tryParse(_formManager.ageController.text.trim());
     if (age == null || age <= 0) {
-      return 'Please enter a valid age.';
+      return l10n.onboardingInvalidAge;
     }
 
     final weightText = _formManager.weightController.text.trim().replaceAll(
@@ -132,7 +147,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     );
     final weight = double.tryParse(weightText);
     if (weight == null || weight <= 0) {
-      return 'Please enter a valid weight.';
+      return l10n.onboardingInvalidWeight;
     }
 
     final heightText = _formManager.heightController.text.trim().replaceAll(
@@ -141,7 +156,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     );
     final height = double.tryParse(heightText);
     if (height == null || height <= 0) {
-      return 'Please enter a valid height.';
+      return l10n.onboardingInvalidHeight;
     }
 
     final goalText = _formManager.goalController.text.trim().replaceAll(
@@ -150,7 +165,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     );
     final goal = double.tryParse(goalText);
     if (goal == null || goal <= 0) {
-      return 'Please enter a valid daily calorie goal.';
+      return l10n.onboardingInvalidCalorieGoal;
     }
 
     for (final metric in NutritionMetricType.values) {
@@ -161,7 +176,9 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       final normalized = raw.replaceAll(',', '.');
       final parsed = double.tryParse(normalized);
       if (parsed == null) {
-        return 'Please enter a valid ${metric.label.toLowerCase()} goal.';
+        return l10n.onboardingInvalidMetricGoal(
+          metric.localizedLabel(l10n).toLowerCase(),
+        );
       }
       controller.text = normalized;
     }
@@ -203,6 +220,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   }
 
   Future<void> _finishOnboarding() async {
+    final l10n = AppLocalizations.of(context);
     final profileError = _validateAndNormalizeProfileStep();
     if (profileError != null) {
       if (mounted) {
@@ -220,7 +238,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       }
     } catch (e) {
       if (mounted) {
-        _showSnack('Error completing setup: $e');
+        _showSnack(l10n.onboardingSetupError('$e'));
       }
     } finally {
       if (mounted) {
@@ -237,44 +255,44 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   void _skipSync() {
     if (_currentStep != 0) return;
     final currentUser = ref.read(syncServiceProvider).currentUser;
+    final l10n = AppLocalizations.of(context);
     if (currentUser != null && !_hasSyncedAfterSignIn) {
-      _showSnack('Sync first, or sign out to skip Google Drive.');
+      _showSnack(l10n.onboardingSyncBeforeSkip);
       return;
     }
     setState(() => _currentStep = 1);
   }
 
   Future<String?> _syncAndPrefill() async {
+    final l10n = AppLocalizations.of(context);
     try {
       await ref.read(settingsControllerProvider.notifier).sync();
       await _formManager.loadSettings();
       _hasSyncedAfterSignIn = true;
       return null;
     } catch (e) {
-      return 'Sync failed. Please sync before continuing: $e';
+      return l10n.onboardingSyncBeforeContinue('$e');
     }
   }
 
   _OnboardingStep _currentStepData() {
+    final l10n = AppLocalizations.of(context);
     switch (_currentStep) {
       case 0:
-        return const _OnboardingStep(
-          title: 'Connect Google Drive',
-          description: 'Optional: sign in to sync your diary across devices.',
+        return _OnboardingStep(
+          title: l10n.onboardingConnectDriveTitle,
+          description: l10n.onboardingConnectDriveDescription,
         );
       case 1:
-        return const _OnboardingStep(
-          title: 'Set Your Goals',
-          description:
-              'Add your body stats and nutrition goals. Calories are auto-calculated.',
+        return _OnboardingStep(
+          title: l10n.onboardingSetGoalsTitle,
+          description: l10n.onboardingSetGoalsDescription,
         );
       case 2:
       default:
-        return const _OnboardingStep(
-          title: 'Connect AI Provider',
-          description:
-              'Pick your AI provider and add your API key and model settings '
-              'for food analysis.',
+        return _OnboardingStep(
+          title: l10n.onboardingConnectAiTitle,
+          description: l10n.onboardingConnectAiDescription,
         );
     }
   }
@@ -348,6 +366,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final state = ref.watch(settingsControllerProvider);
     final currentUser = ref.watch(currentUserProvider).value;
     final controller = ref.read(settingsControllerProvider.notifier);
@@ -357,7 +376,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         _isSaving || state.isLoading || state.isSyncing || _isSigningIn;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Setup NutriNutri')),
+      appBar: AppBar(title: Text(l10n.onboardingSetupTitle)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -371,7 +390,10 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Step ${_currentStep + 1} of $_totalSteps',
+                        l10n.onboardingStepIndicator(
+                          '${_currentStep + 1}',
+                          '$_totalSteps',
+                        ),
                         style: Theme.of(context).textTheme.labelLarge,
                       ),
                       const Gap(8),
@@ -406,13 +428,13 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                       if (_currentStep > 0)
                         OutlinedButton(
                           onPressed: actionInProgress ? null : _goBack,
-                          child: const Text('Back'),
+                          child: Text(l10n.back),
                         ),
                       const Spacer(),
                       if (_currentStep == 0 && !currentSyncRequired)
                         TextButton(
                           onPressed: actionInProgress ? null : _skipSync,
-                          child: const Text('Skip'),
+                          child: Text(l10n.skip),
                         ),
                       if (_currentStep == 0 && !currentSyncRequired)
                         const Gap(8),
@@ -429,8 +451,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                               )
                             : Text(
                                 _currentStep == _totalSteps - 1
-                                    ? 'Finish Setup'
-                                    : 'Continue',
+                                    ? l10n.onboardingFinishSetup
+                                    : l10n.continueLabel,
                               ),
                       ),
                     ],
