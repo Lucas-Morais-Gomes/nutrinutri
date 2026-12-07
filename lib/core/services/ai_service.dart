@@ -75,7 +75,8 @@ class AIService {
     final messages = <Map<String, dynamic>>[
       {
         'role': 'system',
-        'content': '''
+        'content':
+            '''
 ${_guidance(_defaultFoodGuidance, nutritionistInstructions)}
 Return STRICT JSON ONLY. No markdown, no intro/outro.
 Select the most appropriate icon from this list:
@@ -234,18 +235,29 @@ Calculate calories based on the user profile provided and standard MET values.
       _activeRequests[requestId] = client;
     }
 
-    final body = jsonEncode({
+    final payload = <String, dynamic>{
       'model': modelOverride ?? model,
       'messages': messages,
       'response_format': {'type': 'json_object'},
-    });
+    };
+
+    Future<http.Response> send() => client.post(
+      Uri.parse(baseUrl),
+      headers: _headers(),
+      body: jsonEncode(payload),
+    );
 
     try {
-      final response = await client.post(
-        Uri.parse(baseUrl),
-        headers: _headers(),
-        body: body,
-      );
+      var response = await send();
+
+      // Some free/older models reject `response_format`. The system prompt
+      // already asks for strict JSON, so retry once without it instead of
+      // failing the whole analysis.
+      if (response.statusCode == 400 &&
+          response.body.contains('response_format')) {
+        payload.remove('response_format');
+        response = await send();
+      }
 
       if (response.statusCode != 200) {
         throw AiRequestException(
@@ -336,7 +348,6 @@ Calculate calories based on the user profile provided and standard MET values.
       _activeRequests.remove(requestId);
     }
   }
-
 }
 
 /// Parses the JSON object out of a model's chat reply.
