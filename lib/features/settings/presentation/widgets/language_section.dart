@@ -16,6 +16,10 @@ class LanguageSection extends StatelessWidget {
   final String? languageCode;
   final ValueChanged<String?> onChanged;
 
+  /// Sentinel for "follow the system locale"; DropdownButton needs a non-null
+  /// value to render the selected item instead of an empty field.
+  static const _systemValue = 'system';
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -35,30 +39,28 @@ class LanguageSection extends StatelessWidget {
           child: InputDecorator(
             decoration: const InputDecoration(
               border: OutlineInputBorder(),
-              contentPadding: EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 4,
-              ),
+              contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             ),
             child: DropdownButtonHideUnderline(
-              child: DropdownButton<String?>(
-                value: languageCode,
+              child: DropdownButton<String>(
+                value: languageCode ?? _systemValue,
                 isExpanded: true,
                 items: [
-                  DropdownMenuItem<String?>(
-                    value: null,
+                  DropdownMenuItem<String>(
+                    value: _systemValue,
                     child: Text(l10n.languageSystem),
                   ),
-                  DropdownMenuItem<String?>(
+                  DropdownMenuItem<String>(
                     value: 'en',
                     child: Text(l10n.languageEnglish),
                   ),
-                  DropdownMenuItem<String?>(
+                  DropdownMenuItem<String>(
                     value: 'pt',
                     child: Text(l10n.languagePortuguese),
                   ),
                 ],
-                onChanged: onChanged,
+                onChanged: (value) =>
+                    onChanged(value == _systemValue ? null : value),
               ),
             ),
           ),
