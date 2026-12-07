@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:nutrinutri/core/domain/nutrition_metric.dart';
 import 'package:nutrinutri/core/domain/user_profile.dart';
 import 'package:nutrinutri/core/providers.dart';
+import 'package:nutrinutri/core/services/settings_service.dart';
 import 'package:nutrinutri/core/services/sync_service.dart';
 import 'package:nutrinutri/core/utils/calorie_calculator.dart';
 import 'package:nutrinutri/features/settings/domain/ai_model_info.dart';
@@ -20,8 +21,8 @@ class SettingsState {
     this.isLoading = false,
     this.isSyncing = false,
     this.selectedProvider = kDefaultProviderId,
-    this.selectedModel = 'google/gemini-3.5-flash',
-    this.fallbackModel = 'anthropic/claude-sonnet-5',
+    this.selectedModel = kDefaultAiModel,
+    this.fallbackModel = kDefaultFallbackModel,
     this.gender = 'male',
     this.activityLevel = 'sedentary',
     this.homeMetricTypes = defaultHomeMetricTypes,
@@ -79,7 +80,8 @@ class SettingsController extends _$SettingsController {
     required void Function(UserProfile profile) onProfileLoaded,
     required void Function(String modelId) onCustomFallbackLoaded,
     required void Function(String url) onCustomBaseUrlLoaded,
-    required void Function(String instructions) onNutritionistInstructionsLoaded,
+    required void Function(String instructions)
+    onNutritionistInstructionsLoaded,
     required void Function(String instructions) onTrainerInstructionsLoaded,
   }) async {
     final settings = ref.read(settingsServiceProvider);
@@ -114,7 +116,8 @@ class SettingsController extends _$SettingsController {
     }
 
     final model = await settings.getAIModel();
-    final isKnownModel = usesPresets && availableModels.any((m) => m.id == model);
+    final isKnownModel =
+        usesPresets && availableModels.any((m) => m.id == model);
 
     if (isKnownModel) {
       state = state.copyWith(selectedModel: model);
@@ -303,40 +306,61 @@ class SettingsController extends _$SettingsController {
   // Ordered best-first by value — balancing accuracy, price, and speed —
   // so the top of the list is the smart default. 'custom' stays last.
   final List<AIModelInfo> availableModels = const [
+    // Free vision models: useful when the user has no paid credit. They share
+    // the OpenRouter key and have daily free-tier limits.
+    AIModelInfo(
+      id: kDefaultAiModel,
+      name: 'Gemma 4 31B (grátis)',
+      price: 'Grátis',
+      description:
+          'Modelo grátis com visão no OpenRouter; tier grátis tem limite diário',
+    ),
+    AIModelInfo(
+      id: kDefaultFallbackModel,
+      name: 'Nemotron 3.5 Super VL (grátis)',
+      price: 'Grátis',
+      description:
+          'Modelo grátis de visão usado como reserva quando o principal falha',
+    ),
     AIModelInfo(
       id: 'google/gemini-3.5-flash',
       name: 'Gemini 3.5 Flash',
       price: r'~$0.22 / 100 logs',
       accuracy: 96,
-      description: 'Recommended default — fast, cheap, multilingual, and among the most accurate',
+      description:
+          'Recommended default — fast, cheap, multilingual, and among the most accurate',
     ),
     AIModelInfo(
       id: 'google/gemini-3.7-flash',
       name: 'Gemini 3.7 Flash',
       price: r'~$0.14 / 100 logs',
       accuracy: 95,
-      description: 'Good accuracy for the price, but ~3x slower than 3.5 Flash with no accuracy gain',
+      description:
+          'Good accuracy for the price, but ~3x slower than 3.5 Flash with no accuracy gain',
     ),
     AIModelInfo(
       id: 'google/gemini-3-flash-preview',
       name: 'Gemini 3 Flash',
       price: r'~$0.07 / 100 logs',
       accuracy: 93,
-      description: 'Cheapest and fast, but 3.5 Flash is more accurate for a bit more',
+      description:
+          'Cheapest and fast, but 3.5 Flash is more accurate for a bit more',
     ),
     AIModelInfo(
       id: 'x-ai/grok-4.3',
       name: 'Grok 4.3',
       price: r'~$0.25 / 100 logs',
       accuracy: 95,
-      description: 'Good accuracy at low cost, but slower than the Flash models',
+      description:
+          'Good accuracy at low cost, but slower than the Flash models',
     ),
     AIModelInfo(
       id: 'anthropic/claude-opus-4.8',
       name: 'Claude Opus 4.8',
       price: r'~$0.69 / 100 logs',
       accuracy: 95,
-      description: 'Fast and accurate, but 3.5 Flash matches it for a third the price',
+      description:
+          'Fast and accurate, but 3.5 Flash matches it for a third the price',
     ),
     AIModelInfo(
       id: 'anthropic/claude-sonnet-5',
@@ -350,7 +374,8 @@ class SettingsController extends _$SettingsController {
       name: 'GPT-5.6 Luna Pro',
       price: r'~$0.23 / 100 logs',
       accuracy: 94,
-      description: 'Matches Claude Sonnet 5\'s accuracy for near half the price, but the 2nd-slowest model here',
+      description:
+          'Matches Claude Sonnet 5\'s accuracy for near half the price, but the 2nd-slowest model here',
     ),
     AIModelInfo(
       id: 'openai/gpt-5.5',
@@ -371,14 +396,16 @@ class SettingsController extends _$SettingsController {
       name: 'GPT-5.6 Terra Pro',
       price: r'~$1.70 / 100 logs',
       accuracy: 95,
-      description: 'Same accuracy as much cheaper options — the priciest and among the slowest models here',
+      description:
+          'Same accuracy as much cheaper options — the priciest and among the slowest models here',
     ),
     AIModelInfo(
       id: 'minimax/minimax-m3',
       name: 'MiniMax M3',
       price: r'~$0.07 / 100 logs',
       accuracy: 93,
-      description: 'Cheap, but slower and only middling accuracy with occasional large errors',
+      description:
+          'Cheap, but slower and only middling accuracy with occasional large errors',
     ),
     AIModelInfo(
       id: 'openai/gpt-5.4-mini',
@@ -392,14 +419,16 @@ class SettingsController extends _$SettingsController {
       name: 'Gemma 4 31B',
       price: r'~$0.01 / 100 logs',
       accuracy: 89,
-      description: 'Cheapest of all, but the least accurate — expect big misses on some foods',
+      description:
+          'Cheapest of all, but the least accurate — expect big misses on some foods',
     ),
     AIModelInfo(
       id: 'xiaomi/mimo-v2.5',
       name: 'MiMo V2.5',
       price: r'~$0.02 / 100 logs',
       accuracy: 88,
-      description: 'Very cheap, but painfully slow (~30s/log) and among the least accurate',
+      description:
+          'Very cheap, but painfully slow (~30s/log) and among the least accurate',
     ),
     AIModelInfo(
       id: 'custom',

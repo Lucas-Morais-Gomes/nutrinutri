@@ -4,6 +4,23 @@ import 'package:nutrinutri/core/domain/nutrition_metric.dart';
 import 'package:nutrinutri/core/domain/user_profile.dart';
 import 'package:nutrinutri/core/services/device_id_service.dart';
 
+/// Default model for this build: a free, vision-capable OpenRouter model, so
+/// photo analysis works without paid credits.
+const String kDefaultAiModel = 'google/gemma-4-31b-it:free';
+
+/// Free model used when the primary one fails (e.g. free-tier rate limit).
+const String kDefaultFallbackModel = 'nvidia/nemotron-3.5-super-vl:free';
+
+/// Default guidance so the AI answers in Brazilian Portuguese from the first
+/// run. Independent of the UI language; the user can edit or clear it in
+/// Settings.
+const String kDefaultNutritionistInstructions =
+    'Responda sempre em português do Brasil, usando nomes de alimentos e '
+    'medidas caseiras brasileiras.';
+
+const String kDefaultTrainerInstructions =
+    'Responda sempre em português do Brasil.';
+
 class SettingsService {
   SettingsService(this._db, this._deviceId);
   final AppDatabase _db;
@@ -33,7 +50,7 @@ class SettingsService {
   }
 
   Future<String> getAIModel() async {
-    return (await _settings())?.aiModel ?? 'google/gemini-3-flash-preview';
+    return (await _settings())?.aiModel ?? kDefaultAiModel;
   }
 
   Future<void> saveFallbackModel(String? model) async {
@@ -45,7 +62,7 @@ class SettingsService {
   }
 
   Future<String?> getFallbackModel() async {
-    return (await _settings())?.fallbackModel;
+    return (await _settings())?.fallbackModel ?? kDefaultFallbackModel;
   }
 
   Future<void> saveProvider(String provider) async {
@@ -75,7 +92,8 @@ class SettingsService {
   }
 
   Future<String?> getNutritionistInstructions() async {
-    return (await _settings())?.nutritionistInstructions;
+    return (await _settings())?.nutritionistInstructions ??
+        kDefaultNutritionistInstructions;
   }
 
   Future<void> saveTrainerInstructions(String? instructions) async {
@@ -87,7 +105,8 @@ class SettingsService {
   }
 
   Future<String?> getTrainerInstructions() async {
-    return (await _settings())?.trainerInstructions;
+    return (await _settings())?.trainerInstructions ??
+        kDefaultTrainerInstructions;
   }
 
   Future<void> saveUserProfile({
@@ -212,10 +231,10 @@ class SettingsService {
     final nextApiKey = apiKey.present ? apiKey.value : existing?.apiKey;
     final nextAiModel = aiModel.present
         ? aiModel.value
-        : (existing?.aiModel ?? 'google/gemini-3-flash-preview');
+        : (existing?.aiModel ?? kDefaultAiModel);
     final nextFallbackModel = fallbackModel.present
         ? fallbackModel.value
-        : existing?.fallbackModel;
+        : (existing?.fallbackModel ?? kDefaultFallbackModel);
     final nextProvider = provider.present
         ? provider.value
         : (existing?.provider ?? 'openrouter');
