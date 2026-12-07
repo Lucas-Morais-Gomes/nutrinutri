@@ -46,6 +46,11 @@ Future<String?> apiKey(Ref ref) async {
 }
 
 @Riverpod(keepAlive: true)
+Future<String?> languageCode(Ref ref) async {
+  return ref.watch(settingsServiceProvider).getLanguage();
+}
+
+@Riverpod(keepAlive: true)
 Future<UserProfile?> userProfile(Ref ref) async {
   ref.watch(syncUpdateProvider);
   return ref.watch(settingsServiceProvider).getUserProfile();

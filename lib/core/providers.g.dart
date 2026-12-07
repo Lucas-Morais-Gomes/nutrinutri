@@ -211,6 +211,39 @@ final class ApiKeyProvider
 
 String _$apiKeyHash() => r'820b66d2e07b3f387fe97a276e86000ac1684663';
 
+@ProviderFor(languageCode)
+final languageCodeProvider = LanguageCodeProvider._();
+
+final class LanguageCodeProvider
+    extends $FunctionalProvider<AsyncValue<String?>, String?, FutureOr<String?>>
+    with $FutureModifier<String?>, $FutureProvider<String?> {
+  LanguageCodeProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'languageCodeProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$languageCodeHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<String?> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<String?> create(Ref ref) {
+    return languageCode(ref);
+  }
+}
+
+String _$languageCodeHash() => r'9b5e14ededc0e6b8990a365b151224155f74d606';
+
 @ProviderFor(userProfile)
 final userProfileProvider = UserProfileProvider._();
 

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:nutrinutri/core/providers.dart';
 import 'package:nutrinutri/core/router.dart';
+import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -78,9 +79,15 @@ class MyApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
+    final languageCode = ref.watch(languageCodeProvider).value;
 
     return MaterialApp.router(
       title: 'NutriNutri',
+      locale: languageCode == null || languageCode.isEmpty
+          ? null
+          : Locale(languageCode),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFFFF6F61), // Vibrant Coral

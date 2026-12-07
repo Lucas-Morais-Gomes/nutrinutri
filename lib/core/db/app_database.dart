@@ -78,6 +78,9 @@ class AppSettings extends Table with AuditColumns {
       text().withDefault(const Constant('openrouter'))();
   TextColumn get customBaseUrl => text().nullable()();
 
+  /// UI language override ('en', 'pt'). Null means follow the system locale.
+  TextColumn get language => text().nullable()();
+
   /// Optional user-supplied guidance appended on top of the built-in
   /// nutritionist (food analysis) instructions.  The default behaviour and the
   /// strict-JSON response contract stay hardcoded; this only adds extra
@@ -130,7 +133,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -148,6 +151,9 @@ class AppDatabase extends _$AppDatabase {
       if (from < 4) {
         await m.addColumn(appSettings, appSettings.provider);
         await m.addColumn(appSettings, appSettings.customBaseUrl);
+      }
+      if (from < 5) {
+        await m.addColumn(appSettings, appSettings.language);
       }
     },
   );

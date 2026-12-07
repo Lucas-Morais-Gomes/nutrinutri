@@ -83,6 +83,16 @@ class SettingsService {
     return (await _settings())?.customBaseUrl;
   }
 
+  Future<void> saveLanguage(String? code) async {
+    await _updateSettings(
+      language: Value(code?.trim().isEmpty == true ? null : code?.trim()),
+    );
+  }
+
+  Future<String?> getLanguage() async {
+    return (await _settings())?.language;
+  }
+
   Future<void> saveNutritionistInstructions(String? instructions) async {
     await _updateSettings(
       nutritionistInstructions: Value(
@@ -222,6 +232,7 @@ class SettingsService {
     Value<String?> fallbackModel = const Value.absent(),
     Value<String> provider = const Value.absent(),
     Value<String?> customBaseUrl = const Value.absent(),
+    Value<String?> language = const Value.absent(),
     Value<String?> nutritionistInstructions = const Value.absent(),
     Value<String?> trainerInstructions = const Value.absent(),
   }) async {
@@ -241,6 +252,9 @@ class SettingsService {
     final nextCustomBaseUrl = customBaseUrl.present
         ? customBaseUrl.value
         : existing?.customBaseUrl;
+    final nextLanguage = language.present
+        ? language.value
+        : existing?.language;
     final nextNutritionistInstructions = nutritionistInstructions.present
         ? nutritionistInstructions.value
         : existing?.nutritionistInstructions;
@@ -258,6 +272,7 @@ class SettingsService {
             fallbackModel: Value(nextFallbackModel),
             provider: Value(nextProvider),
             customBaseUrl: Value(nextCustomBaseUrl),
+            language: Value(nextLanguage),
             nutritionistInstructions: Value(nextNutritionistInstructions),
             trainerInstructions: Value(nextTrainerInstructions),
             updatedAt: Value(audit.now),

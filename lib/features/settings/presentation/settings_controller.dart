@@ -26,6 +26,7 @@ class SettingsState {
     this.gender = 'male',
     this.activityLevel = 'sedentary',
     this.homeMetricTypes = defaultHomeMetricTypes,
+    this.languageCode,
   });
 
   final bool isLoading;
@@ -37,6 +38,9 @@ class SettingsState {
   final List<NutritionMetricType> homeMetricTypes;
 
   final String? fallbackModel;
+
+  /// UI language override ('en', 'pt'); null means follow the system locale.
+  final String? languageCode;
 
   /// Whether the currently selected provider uses OpenRouter's rich preset
   /// model list (true) versus a free-text model id field (false).
@@ -51,6 +55,7 @@ class SettingsState {
     String? gender,
     String? activityLevel,
     List<NutritionMetricType>? homeMetricTypes,
+    Object? languageCode = _kUnset,
   }) {
     return SettingsState(
       isLoading: isLoading ?? this.isLoading,
@@ -63,6 +68,9 @@ class SettingsState {
       gender: gender ?? this.gender,
       activityLevel: activityLevel ?? this.activityLevel,
       homeMetricTypes: homeMetricTypes ?? this.homeMetricTypes,
+      languageCode: identical(languageCode, _kUnset)
+          ? this.languageCode
+          : languageCode as String?,
     );
   }
 }
@@ -90,6 +98,8 @@ class SettingsController extends _$SettingsController {
     if (key != null) {
       onKeyLoaded(key);
     }
+
+    state = state.copyWith(languageCode: await settings.getLanguage());
 
     final provider = await settings.getProvider();
     state = state.copyWith(selectedProvider: provider);
@@ -152,6 +162,13 @@ class SettingsController extends _$SettingsController {
 
   void updateProvider(String providerId) {
     state = state.copyWith(selectedProvider: providerId);
+  }
+
+  /// Applies and persists the UI language immediately (null = system locale).
+  Future<void> setLanguage(String? code) async {
+    await ref.read(settingsServiceProvider).saveLanguage(code);
+    state = state.copyWith(languageCode: code);
+    ref.invalidate(languageCodeProvider);
   }
 
   void updateModel(String modelId) {

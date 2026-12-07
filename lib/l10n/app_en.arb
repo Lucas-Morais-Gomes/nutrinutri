@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "appTitle": "NutriNutri",
+  "languageSectionTitle": "Language",
+  "languageSystem": "System default",
+  "languageEnglish": "English",
+  "languagePortuguese": "Português (Brasil)",
+  "saveSettings": "Save Settings",
+  "settingsSaved": "Settings saved",
+  "cancel": "Cancel",
+  "save": "Save",
+  "delete": "Delete",
+  "close": "Close",
+  "back": "Back",
+  "skip": "Skip",
+  "continueLabel": "Continue",
+  "none": "None",
+  "retry": "Retry"
+}

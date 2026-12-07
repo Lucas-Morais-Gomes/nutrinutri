@@ -12,6 +12,7 @@ import 'package:nutrinutri/core/widgets/responsive_center.dart';
 import 'package:nutrinutri/features/settings/presentation/managers/settings_form_manager.dart';
 import 'package:nutrinutri/features/settings/presentation/settings_controller.dart';
 import 'package:nutrinutri/features/settings/presentation/widgets/ai_configuration_section.dart';
+import 'package:nutrinutri/features/settings/presentation/widgets/language_section.dart';
 import 'package:nutrinutri/features/settings/presentation/widgets/profile_section.dart';
 import 'package:nutrinutri/features/settings/presentation/widgets/sync_section.dart';
 
@@ -189,6 +190,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           _onActivityLevelChanged(controller, value),
       onSync: () => unawaited(_handleSync()),
       onOpenLicenses: () => unawaited(_openLicenses()),
+      onLanguageChanged: (code) => unawaited(controller.setLanguage(code)),
     );
 
     return PopScope(
@@ -285,6 +287,7 @@ class _SettingsSections extends StatelessWidget {
     required this.onActivityLevelChanged,
     required this.onSync,
     required this.onOpenLicenses,
+    required this.onLanguageChanged,
   });
 
   final SettingsState state;
@@ -298,12 +301,18 @@ class _SettingsSections extends StatelessWidget {
   final ValueChanged<String?> onActivityLevelChanged;
   final VoidCallback onSync;
   final VoidCallback onOpenLicenses;
+  final ValueChanged<String?> onLanguageChanged;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        LanguageSection(
+          languageCode: state.languageCode,
+          onChanged: onLanguageChanged,
+        ),
+        const _SettingsSectionBreak(),
         AIConfigurationSection(
           apiKeyController: formManager.apiKeyController,
           customModelController: formManager.customModelController,

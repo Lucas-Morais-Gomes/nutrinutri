@@ -2039,6 +2039,17 @@ class $AppSettingsTable extends AppSettings
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _languageMeta = const VerificationMeta(
+    'language',
+  );
+  @override
+  late final GeneratedColumn<String> language = GeneratedColumn<String>(
+    'language',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _nutritionistInstructionsMeta =
       const VerificationMeta('nutritionistInstructions');
   @override
@@ -2072,6 +2083,7 @@ class $AppSettingsTable extends AppSettings
     fallbackModel,
     provider,
     customBaseUrl,
+    language,
     nutritionistInstructions,
     trainerInstructions,
   ];
@@ -2144,6 +2156,12 @@ class $AppSettingsTable extends AppSettings
         ),
       );
     }
+    if (data.containsKey('language')) {
+      context.handle(
+        _languageMeta,
+        language.isAcceptableOrUnknown(data['language']!, _languageMeta),
+      );
+    }
     if (data.containsKey('nutritionist_instructions')) {
       context.handle(
         _nutritionistInstructionsMeta,
@@ -2207,6 +2225,10 @@ class $AppSettingsTable extends AppSettings
         DriftSqlType.string,
         data['${effectivePrefix}custom_base_url'],
       ),
+      language: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}language'],
+      ),
       nutritionistInstructions: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}nutritionist_instructions'],
@@ -2235,6 +2257,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
   final String provider;
   final String? customBaseUrl;
 
+  /// UI language override ('en', 'pt'). Null means follow the system locale.
+  final String? language;
+
   /// Optional user-supplied guidance appended on top of the built-in
   /// nutritionist (food analysis) instructions.  The default behaviour and the
   /// strict-JSON response contract stay hardcoded; this only adds extra
@@ -2256,6 +2281,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     this.fallbackModel,
     required this.provider,
     this.customBaseUrl,
+    this.language,
     this.nutritionistInstructions,
     this.trainerInstructions,
   });
@@ -2278,6 +2304,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     map['provider'] = Variable<String>(provider);
     if (!nullToAbsent || customBaseUrl != null) {
       map['custom_base_url'] = Variable<String>(customBaseUrl);
+    }
+    if (!nullToAbsent || language != null) {
+      map['language'] = Variable<String>(language);
     }
     if (!nullToAbsent || nutritionistInstructions != null) {
       map['nutritionist_instructions'] = Variable<String>(
@@ -2309,6 +2338,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       customBaseUrl: customBaseUrl == null && nullToAbsent
           ? const Value.absent()
           : Value(customBaseUrl),
+      language: language == null && nullToAbsent
+          ? const Value.absent()
+          : Value(language),
       nutritionistInstructions: nutritionistInstructions == null && nullToAbsent
           ? const Value.absent()
           : Value(nutritionistInstructions),
@@ -2333,6 +2365,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       fallbackModel: serializer.fromJson<String?>(json['fallbackModel']),
       provider: serializer.fromJson<String>(json['provider']),
       customBaseUrl: serializer.fromJson<String?>(json['customBaseUrl']),
+      language: serializer.fromJson<String?>(json['language']),
       nutritionistInstructions: serializer.fromJson<String?>(
         json['nutritionistInstructions'],
       ),
@@ -2354,6 +2387,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       'fallbackModel': serializer.toJson<String?>(fallbackModel),
       'provider': serializer.toJson<String>(provider),
       'customBaseUrl': serializer.toJson<String?>(customBaseUrl),
+      'language': serializer.toJson<String?>(language),
       'nutritionistInstructions': serializer.toJson<String?>(
         nutritionistInstructions,
       ),
@@ -2371,6 +2405,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     Value<String?> fallbackModel = const Value.absent(),
     String? provider,
     Value<String?> customBaseUrl = const Value.absent(),
+    Value<String?> language = const Value.absent(),
     Value<String?> nutritionistInstructions = const Value.absent(),
     Value<String?> trainerInstructions = const Value.absent(),
   }) => AppSettingsRow(
@@ -2387,6 +2422,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     customBaseUrl: customBaseUrl.present
         ? customBaseUrl.value
         : this.customBaseUrl,
+    language: language.present ? language.value : this.language,
     nutritionistInstructions: nutritionistInstructions.present
         ? nutritionistInstructions.value
         : this.nutritionistInstructions,
@@ -2409,6 +2445,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       customBaseUrl: data.customBaseUrl.present
           ? data.customBaseUrl.value
           : this.customBaseUrl,
+      language: data.language.present ? data.language.value : this.language,
       nutritionistInstructions: data.nutritionistInstructions.present
           ? data.nutritionistInstructions.value
           : this.nutritionistInstructions,
@@ -2430,6 +2467,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
           ..write('fallbackModel: $fallbackModel, ')
           ..write('provider: $provider, ')
           ..write('customBaseUrl: $customBaseUrl, ')
+          ..write('language: $language, ')
           ..write('nutritionistInstructions: $nutritionistInstructions, ')
           ..write('trainerInstructions: $trainerInstructions')
           ..write(')'))
@@ -2447,6 +2485,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     fallbackModel,
     provider,
     customBaseUrl,
+    language,
     nutritionistInstructions,
     trainerInstructions,
   );
@@ -2463,6 +2502,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
           other.fallbackModel == this.fallbackModel &&
           other.provider == this.provider &&
           other.customBaseUrl == this.customBaseUrl &&
+          other.language == this.language &&
           other.nutritionistInstructions == this.nutritionistInstructions &&
           other.trainerInstructions == this.trainerInstructions);
 }
@@ -2477,6 +2517,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
   final Value<String?> fallbackModel;
   final Value<String> provider;
   final Value<String?> customBaseUrl;
+  final Value<String?> language;
   final Value<String?> nutritionistInstructions;
   final Value<String?> trainerInstructions;
   const AppSettingsCompanion({
@@ -2489,6 +2530,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     this.fallbackModel = const Value.absent(),
     this.provider = const Value.absent(),
     this.customBaseUrl = const Value.absent(),
+    this.language = const Value.absent(),
     this.nutritionistInstructions = const Value.absent(),
     this.trainerInstructions = const Value.absent(),
   });
@@ -2502,6 +2544,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     this.fallbackModel = const Value.absent(),
     this.provider = const Value.absent(),
     this.customBaseUrl = const Value.absent(),
+    this.language = const Value.absent(),
     this.nutritionistInstructions = const Value.absent(),
     this.trainerInstructions = const Value.absent(),
   });
@@ -2515,6 +2558,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     Expression<String>? fallbackModel,
     Expression<String>? provider,
     Expression<String>? customBaseUrl,
+    Expression<String>? language,
     Expression<String>? nutritionistInstructions,
     Expression<String>? trainerInstructions,
   }) {
@@ -2528,6 +2572,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
       if (fallbackModel != null) 'fallback_model': fallbackModel,
       if (provider != null) 'provider': provider,
       if (customBaseUrl != null) 'custom_base_url': customBaseUrl,
+      if (language != null) 'language': language,
       if (nutritionistInstructions != null)
         'nutritionist_instructions': nutritionistInstructions,
       if (trainerInstructions != null)
@@ -2545,6 +2590,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     Value<String?>? fallbackModel,
     Value<String>? provider,
     Value<String?>? customBaseUrl,
+    Value<String?>? language,
     Value<String?>? nutritionistInstructions,
     Value<String?>? trainerInstructions,
   }) {
@@ -2558,6 +2604,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
       fallbackModel: fallbackModel ?? this.fallbackModel,
       provider: provider ?? this.provider,
       customBaseUrl: customBaseUrl ?? this.customBaseUrl,
+      language: language ?? this.language,
       nutritionistInstructions:
           nutritionistInstructions ?? this.nutritionistInstructions,
       trainerInstructions: trainerInstructions ?? this.trainerInstructions,
@@ -2594,6 +2641,9 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     if (customBaseUrl.present) {
       map['custom_base_url'] = Variable<String>(customBaseUrl.value);
     }
+    if (language.present) {
+      map['language'] = Variable<String>(language.value);
+    }
     if (nutritionistInstructions.present) {
       map['nutritionist_instructions'] = Variable<String>(
         nutritionistInstructions.value,
@@ -2617,6 +2667,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
           ..write('fallbackModel: $fallbackModel, ')
           ..write('provider: $provider, ')
           ..write('customBaseUrl: $customBaseUrl, ')
+          ..write('language: $language, ')
           ..write('nutritionistInstructions: $nutritionistInstructions, ')
           ..write('trainerInstructions: $trainerInstructions')
           ..write(')'))
@@ -3862,6 +3913,7 @@ typedef $$AppSettingsTableCreateCompanionBuilder =
       Value<String?> fallbackModel,
       Value<String> provider,
       Value<String?> customBaseUrl,
+      Value<String?> language,
       Value<String?> nutritionistInstructions,
       Value<String?> trainerInstructions,
     });
@@ -3876,6 +3928,7 @@ typedef $$AppSettingsTableUpdateCompanionBuilder =
       Value<String?> fallbackModel,
       Value<String> provider,
       Value<String?> customBaseUrl,
+      Value<String?> language,
       Value<String?> nutritionistInstructions,
       Value<String?> trainerInstructions,
     });
@@ -3931,6 +3984,11 @@ class $$AppSettingsTableFilterComposer
 
   ColumnFilters<String> get customBaseUrl => $composableBuilder(
     column: $table.customBaseUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get language => $composableBuilder(
+    column: $table.language,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3999,6 +4057,11 @@ class $$AppSettingsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get language => $composableBuilder(
+    column: $table.language,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get nutritionistInstructions => $composableBuilder(
     column: $table.nutritionistInstructions,
     builder: (column) => ColumnOrderings(column),
@@ -4049,6 +4112,9 @@ class $$AppSettingsTableAnnotationComposer
     column: $table.customBaseUrl,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get language =>
+      $composableBuilder(column: $table.language, builder: (column) => column);
 
   GeneratedColumn<String> get nutritionistInstructions => $composableBuilder(
     column: $table.nutritionistInstructions,
@@ -4101,6 +4167,7 @@ class $$AppSettingsTableTableManager
                 Value<String?> fallbackModel = const Value.absent(),
                 Value<String> provider = const Value.absent(),
                 Value<String?> customBaseUrl = const Value.absent(),
+                Value<String?> language = const Value.absent(),
                 Value<String?> nutritionistInstructions = const Value.absent(),
                 Value<String?> trainerInstructions = const Value.absent(),
               }) => AppSettingsCompanion(
@@ -4113,6 +4180,7 @@ class $$AppSettingsTableTableManager
                 fallbackModel: fallbackModel,
                 provider: provider,
                 customBaseUrl: customBaseUrl,
+                language: language,
                 nutritionistInstructions: nutritionistInstructions,
                 trainerInstructions: trainerInstructions,
               ),
@@ -4127,6 +4195,7 @@ class $$AppSettingsTableTableManager
                 Value<String?> fallbackModel = const Value.absent(),
                 Value<String> provider = const Value.absent(),
                 Value<String?> customBaseUrl = const Value.absent(),
+                Value<String?> language = const Value.absent(),
                 Value<String?> nutritionistInstructions = const Value.absent(),
                 Value<String?> trainerInstructions = const Value.absent(),
               }) => AppSettingsCompanion.insert(
@@ -4139,6 +4208,7 @@ class $$AppSettingsTableTableManager
                 fallbackModel: fallbackModel,
                 provider: provider,
                 customBaseUrl: customBaseUrl,
+                language: language,
                 nutritionistInstructions: nutritionistInstructions,
                 trainerInstructions: trainerInstructions,
               ),
