@@ -67,6 +67,27 @@ class EntriesList extends ConsumerWidget {
     onRefresh();
   }
 
+  Future<void> _confirmAndDelete(
+    BuildContext context,
+    WidgetRef ref,
+    DiaryEntry entry,
+    AppLocalizations l10n,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => ConfirmDialog(
+        title: l10n.dashboardDeleteEntryTitle,
+        content: l10n.dashboardDeleteEntryContent,
+        confirmText: l10n.delete,
+        cancelText: l10n.cancel,
+      ),
+    );
+
+    if (confirmed != true) return;
+    await ref.read(diaryServiceProvider).deleteEntry(entry);
+    if (context.mounted) _refreshDay(ref);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final entriesAsync = ref.watch(dayEntriesProvider(today));
@@ -147,7 +168,7 @@ class EntriesList extends ConsumerWidget {
                                 .cancelAnalysis(entry);
                           },
                         ),
-                      if (isError) ...[
+                      if (isError)
                         IconButton(
                           icon: const Icon(Icons.refresh),
                           onPressed: () {
@@ -156,28 +177,13 @@ class EntriesList extends ConsumerWidget {
                                 .retryAnalysis(entry);
                           },
                         ),
+                      if (!isProcessing)
                         IconButton(
                           icon: const Icon(Icons.delete, color: Colors.red),
-                          onPressed: () async {
-                            final confirmed = await showDialog<bool>(
-                              context: context,
-                              builder: (context) => ConfirmDialog(
-                                title: l10n.dashboardDeleteEntryTitle,
-                                content: l10n.dashboardDeleteEntryContent,
-                                confirmText: l10n.delete,
-                                cancelText: l10n.cancel,
-                              ),
-                            );
-
-                            if (confirmed == true) {
-                              await ref
-                                  .read(diaryServiceProvider)
-                                  .deleteEntry(entry);
-                              if (context.mounted) _refreshDay(ref);
-                            }
-                          },
+                          tooltip: l10n.delete,
+                          onPressed: () =>
+                              _confirmAndDelete(context, ref, entry, l10n),
                         ),
-                      ],
                     ],
                   ),
                 );
