@@ -71,9 +71,13 @@ class EntryForm extends StatelessWidget {
     );
   }
 
-  Widget _buildMetricField(AppLocalizations l10n, NutritionMetricType metric) {
+  Widget _buildMetricField(
+    AppLocalizations l10n,
+    NutritionMetricType metric,
+    double width,
+  ) {
     return SizedBox(
-      width: 190,
+      width: width,
       child: _buildNumericField(
         controller: _controllerFor(metric),
         labelText: '${metric.localizedLabel(l10n)} (${metric.unit})',
@@ -88,129 +92,149 @@ class EntryForm extends StatelessWidget {
         .where((metric) => metric != NutritionMetricType.calories)
         .toList(growable: false);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          l10n.loggingEntryDetails,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-        ),
-        const Gap(16),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              IconPickerButton(
-                selectedIcon: selectedIcon,
-                onIconChanged: onIconChanged,
-                availableIcons: isExercise
-                    ? IconUtils.availableExerciseIcons
-                    : IconUtils.availableFoodIcons,
-              ),
-              const Gap(16),
-              Expanded(
-                child: TextField(
-                  controller: nameController,
-                  decoration: InputDecoration(
-                    labelText: isExercise
-                        ? l10n.loggingExerciseName
-                        : l10n.loggingFoodName,
-                    border: const OutlineInputBorder(),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        if (isExercise) ...[
-          const Gap(8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: MetValues.commonExercises.keys.map((name) {
-              return ActionChip(
-                label: Text(name),
-                onPressed: () {
-                  nameController.text = name;
-                  onIconChanged(IconUtils.exerciseNameMap[name] ?? 'sports');
-                },
-              );
-            }).toList(),
-          ),
-        ],
-        const Gap(16),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        const spacing = 12.0;
+        final twoColumns = constraints.maxWidth >= 320;
+        final fieldWidth = twoColumns
+            ? (constraints.maxWidth - spacing) / 2 - 0.5
+            : constraints.maxWidth;
 
-        Row(
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _buildDateTimeButton(
-              onPressed: onPickDate,
-              icon: Icons.calendar_today,
-              label: DateFormat('yyyy-MM-dd').format(selectedDate),
+            Text(
+              l10n.loggingEntryDetails,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const Gap(16),
-            _buildDateTimeButton(
-              onPressed: onPickTime,
-              icon: Icons.access_time,
-              label: selectedTime.format(context),
-            ),
-          ],
-        ),
-        if (!isExercise && ingredientDrafts.isNotEmpty) ...[
-          const Gap(16),
-          Text(
-            l10n.loggingIngredients,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          ),
-          const Gap(8),
-          Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: [
-              for (final draft in ingredientDrafts)
-                SizedBox(
-                  width: 190,
-                  child: _buildNumericField(
-                    controller: draft.gramsController,
-                    labelText: l10n.loggingIngredientGrams(draft.name),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  IconPickerButton(
+                    selectedIcon: selectedIcon,
+                    onIconChanged: onIconChanged,
+                    availableIcons: isExercise
+                        ? IconUtils.availableExerciseIcons
+                        : IconUtils.availableFoodIcons,
                   ),
-                ),
-            ],
-          ),
-        ],
-        const Gap(16),
-        Row(
-          children: [
-            Expanded(
-              child: _buildNumericField(
-                controller: _controllerFor(NutritionMetricType.calories),
-                labelText: isExercise
-                    ? l10n.loggingCaloriesBurned
-                    : l10n.loggingCalories,
+                  const Gap(16),
+                  Expanded(
+                    child: TextField(
+                      controller: nameController,
+                      decoration: InputDecoration(
+                        labelText: isExercise
+                            ? l10n.loggingExerciseName
+                            : l10n.loggingFoodName,
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-            if (isExercise && durationController != null) ...[
-              const Gap(16),
-              Expanded(
-                child: _buildNumericField(
-                  controller: durationController!,
-                  labelText: l10n.loggingDurationMin,
-                  allowDecimal: false,
-                ),
+            if (isExercise) ...[
+              const Gap(8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: MetValues.commonExercises.keys.map((name) {
+                  return ActionChip(
+                    label: Text(name),
+                    onPressed: () {
+                      nameController.text = name;
+                      onIconChanged(
+                        IconUtils.exerciseNameMap[name] ?? 'sports',
+                      );
+                    },
+                  );
+                }).toList(),
               ),
             ],
+            const Gap(16),
+
+            Row(
+              children: [
+                _buildDateTimeButton(
+                  onPressed: onPickDate,
+                  icon: Icons.calendar_today,
+                  label: DateFormat('yyyy-MM-dd').format(selectedDate),
+                ),
+                const Gap(16),
+                _buildDateTimeButton(
+                  onPressed: onPickTime,
+                  icon: Icons.access_time,
+                  label: selectedTime.format(context),
+                ),
+              ],
+            ),
+            if (!isExercise && ingredientDrafts.isNotEmpty) ...[
+              const Gap(16),
+              Text(
+                l10n.loggingIngredients,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const Gap(8),
+              Wrap(
+                spacing: spacing,
+                runSpacing: spacing,
+                children: [
+                  for (final draft in ingredientDrafts)
+                    SizedBox(
+                      width: fieldWidth,
+                      child: _buildNumericField(
+                        controller: draft.gramsController,
+                        labelText: l10n.loggingIngredientGrams(draft.name),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+            const Gap(16),
+            if (isExercise)
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildNumericField(
+                      controller: _controllerFor(NutritionMetricType.calories),
+                      labelText: l10n.loggingCaloriesBurned,
+                    ),
+                  ),
+                  if (durationController != null) ...[
+                    const Gap(16),
+                    Expanded(
+                      child: _buildNumericField(
+                        controller: durationController!,
+                        labelText: l10n.loggingDurationMin,
+                        allowDecimal: false,
+                      ),
+                    ),
+                  ],
+                ],
+              )
+            else
+              Wrap(
+                spacing: spacing,
+                runSpacing: spacing,
+                children: [
+                  SizedBox(
+                    width: fieldWidth,
+                    child: _buildNumericField(
+                      controller: _controllerFor(NutritionMetricType.calories),
+                      labelText: l10n.loggingCalories,
+                    ),
+                  ),
+                  for (final metric in nonCalorieMetrics)
+                    _buildMetricField(l10n, metric, fieldWidth),
+                ],
+              ),
           ],
-        ),
-        if (!isExercise) ...[
-          const Gap(16),
-          Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: nonCalorieMetrics
-                .map((metric) => _buildMetricField(l10n, metric))
-                .toList(growable: false),
-          ),
-        ],
-      ],
+        );
+      },
     );
   }
 }
