@@ -145,6 +145,17 @@ class $DiaryEntriesTable extends DiaryEntries
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _ingredientsJsonMeta = const VerificationMeta(
+    'ingredientsJson',
+  );
+  @override
+  late final GeneratedColumn<String> ingredientsJson = GeneratedColumn<String>(
+    'ingredients_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     updatedAt,
@@ -160,6 +171,7 @@ class $DiaryEntriesTable extends DiaryEntries
     status,
     description,
     durationMinutes,
+    ingredientsJson,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -267,6 +279,15 @@ class $DiaryEntriesTable extends DiaryEntries
         ),
       );
     }
+    if (data.containsKey('ingredients_json')) {
+      context.handle(
+        _ingredientsJsonMeta,
+        ingredientsJson.isAcceptableOrUnknown(
+          data['ingredients_json']!,
+          _ingredientsJsonMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -328,6 +349,10 @@ class $DiaryEntriesTable extends DiaryEntries
         DriftSqlType.int,
         data['${effectivePrefix}duration_minutes'],
       ),
+      ingredientsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ingredients_json'],
+      ),
     );
   }
 
@@ -351,6 +376,7 @@ class DiaryEntryRow extends DataClass implements Insertable<DiaryEntryRow> {
   final int status;
   final String? description;
   final int? durationMinutes;
+  final String? ingredientsJson;
   const DiaryEntryRow({
     required this.updatedAt,
     required this.updatedBy,
@@ -365,6 +391,7 @@ class DiaryEntryRow extends DataClass implements Insertable<DiaryEntryRow> {
     required this.status,
     this.description,
     this.durationMinutes,
+    this.ingredientsJson,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -392,6 +419,9 @@ class DiaryEntryRow extends DataClass implements Insertable<DiaryEntryRow> {
     if (!nullToAbsent || durationMinutes != null) {
       map['duration_minutes'] = Variable<int>(durationMinutes);
     }
+    if (!nullToAbsent || ingredientsJson != null) {
+      map['ingredients_json'] = Variable<String>(ingredientsJson);
+    }
     return map;
   }
 
@@ -418,6 +448,9 @@ class DiaryEntryRow extends DataClass implements Insertable<DiaryEntryRow> {
       durationMinutes: durationMinutes == null && nullToAbsent
           ? const Value.absent()
           : Value(durationMinutes),
+      ingredientsJson: ingredientsJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ingredientsJson),
     );
   }
 
@@ -440,6 +473,7 @@ class DiaryEntryRow extends DataClass implements Insertable<DiaryEntryRow> {
       status: serializer.fromJson<int>(json['status']),
       description: serializer.fromJson<String?>(json['description']),
       durationMinutes: serializer.fromJson<int?>(json['durationMinutes']),
+      ingredientsJson: serializer.fromJson<String?>(json['ingredientsJson']),
     );
   }
   @override
@@ -459,6 +493,7 @@ class DiaryEntryRow extends DataClass implements Insertable<DiaryEntryRow> {
       'status': serializer.toJson<int>(status),
       'description': serializer.toJson<String?>(description),
       'durationMinutes': serializer.toJson<int?>(durationMinutes),
+      'ingredientsJson': serializer.toJson<String?>(ingredientsJson),
     };
   }
 
@@ -476,6 +511,7 @@ class DiaryEntryRow extends DataClass implements Insertable<DiaryEntryRow> {
     int? status,
     Value<String?> description = const Value.absent(),
     Value<int?> durationMinutes = const Value.absent(),
+    Value<String?> ingredientsJson = const Value.absent(),
   }) => DiaryEntryRow(
     updatedAt: updatedAt ?? this.updatedAt,
     updatedBy: updatedBy ?? this.updatedBy,
@@ -492,6 +528,9 @@ class DiaryEntryRow extends DataClass implements Insertable<DiaryEntryRow> {
     durationMinutes: durationMinutes.present
         ? durationMinutes.value
         : this.durationMinutes,
+    ingredientsJson: ingredientsJson.present
+        ? ingredientsJson.value
+        : this.ingredientsJson,
   );
   DiaryEntryRow copyWithCompanion(DiaryEntriesCompanion data) {
     return DiaryEntryRow(
@@ -514,6 +553,9 @@ class DiaryEntryRow extends DataClass implements Insertable<DiaryEntryRow> {
       durationMinutes: data.durationMinutes.present
           ? data.durationMinutes.value
           : this.durationMinutes,
+      ingredientsJson: data.ingredientsJson.present
+          ? data.ingredientsJson.value
+          : this.ingredientsJson,
     );
   }
 
@@ -532,7 +574,8 @@ class DiaryEntryRow extends DataClass implements Insertable<DiaryEntryRow> {
           ..write('icon: $icon, ')
           ..write('status: $status, ')
           ..write('description: $description, ')
-          ..write('durationMinutes: $durationMinutes')
+          ..write('durationMinutes: $durationMinutes, ')
+          ..write('ingredientsJson: $ingredientsJson')
           ..write(')'))
         .toString();
   }
@@ -552,6 +595,7 @@ class DiaryEntryRow extends DataClass implements Insertable<DiaryEntryRow> {
     status,
     description,
     durationMinutes,
+    ingredientsJson,
   );
   @override
   bool operator ==(Object other) =>
@@ -569,7 +613,8 @@ class DiaryEntryRow extends DataClass implements Insertable<DiaryEntryRow> {
           other.icon == this.icon &&
           other.status == this.status &&
           other.description == this.description &&
-          other.durationMinutes == this.durationMinutes);
+          other.durationMinutes == this.durationMinutes &&
+          other.ingredientsJson == this.ingredientsJson);
 }
 
 class DiaryEntriesCompanion extends UpdateCompanion<DiaryEntryRow> {
@@ -586,6 +631,7 @@ class DiaryEntriesCompanion extends UpdateCompanion<DiaryEntryRow> {
   final Value<int> status;
   final Value<String?> description;
   final Value<int?> durationMinutes;
+  final Value<String?> ingredientsJson;
   final Value<int> rowid;
   const DiaryEntriesCompanion({
     this.updatedAt = const Value.absent(),
@@ -601,6 +647,7 @@ class DiaryEntriesCompanion extends UpdateCompanion<DiaryEntryRow> {
     this.status = const Value.absent(),
     this.description = const Value.absent(),
     this.durationMinutes = const Value.absent(),
+    this.ingredientsJson = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   DiaryEntriesCompanion.insert({
@@ -617,6 +664,7 @@ class DiaryEntriesCompanion extends UpdateCompanion<DiaryEntryRow> {
     this.status = const Value.absent(),
     this.description = const Value.absent(),
     this.durationMinutes = const Value.absent(),
+    this.ingredientsJson = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name),
@@ -637,6 +685,7 @@ class DiaryEntriesCompanion extends UpdateCompanion<DiaryEntryRow> {
     Expression<int>? status,
     Expression<String>? description,
     Expression<int>? durationMinutes,
+    Expression<String>? ingredientsJson,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -653,6 +702,7 @@ class DiaryEntriesCompanion extends UpdateCompanion<DiaryEntryRow> {
       if (status != null) 'status': status,
       if (description != null) 'description': description,
       if (durationMinutes != null) 'duration_minutes': durationMinutes,
+      if (ingredientsJson != null) 'ingredients_json': ingredientsJson,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -671,6 +721,7 @@ class DiaryEntriesCompanion extends UpdateCompanion<DiaryEntryRow> {
     Value<int>? status,
     Value<String?>? description,
     Value<int?>? durationMinutes,
+    Value<String?>? ingredientsJson,
     Value<int>? rowid,
   }) {
     return DiaryEntriesCompanion(
@@ -687,6 +738,7 @@ class DiaryEntriesCompanion extends UpdateCompanion<DiaryEntryRow> {
       status: status ?? this.status,
       description: description ?? this.description,
       durationMinutes: durationMinutes ?? this.durationMinutes,
+      ingredientsJson: ingredientsJson ?? this.ingredientsJson,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -733,6 +785,9 @@ class DiaryEntriesCompanion extends UpdateCompanion<DiaryEntryRow> {
     if (durationMinutes.present) {
       map['duration_minutes'] = Variable<int>(durationMinutes.value);
     }
+    if (ingredientsJson.present) {
+      map['ingredients_json'] = Variable<String>(ingredientsJson.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -755,6 +810,7 @@ class DiaryEntriesCompanion extends UpdateCompanion<DiaryEntryRow> {
           ..write('status: $status, ')
           ..write('description: $description, ')
           ..write('durationMinutes: $durationMinutes, ')
+          ..write('ingredientsJson: $ingredientsJson, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2921,6 +2977,7 @@ typedef $$DiaryEntriesTableCreateCompanionBuilder =
       Value<int> status,
       Value<String?> description,
       Value<int?> durationMinutes,
+      Value<String?> ingredientsJson,
       Value<int> rowid,
     });
 typedef $$DiaryEntriesTableUpdateCompanionBuilder =
@@ -2938,6 +2995,7 @@ typedef $$DiaryEntriesTableUpdateCompanionBuilder =
       Value<int> status,
       Value<String?> description,
       Value<int?> durationMinutes,
+      Value<String?> ingredientsJson,
       Value<int> rowid,
     });
 
@@ -3012,6 +3070,11 @@ class $$DiaryEntriesTableFilterComposer
 
   ColumnFilters<int> get durationMinutes => $composableBuilder(
     column: $table.durationMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ingredientsJson => $composableBuilder(
+    column: $table.ingredientsJson,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -3089,6 +3152,11 @@ class $$DiaryEntriesTableOrderingComposer
     column: $table.durationMinutes,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get ingredientsJson => $composableBuilder(
+    column: $table.ingredientsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$DiaryEntriesTableAnnotationComposer
@@ -3144,6 +3212,11 @@ class $$DiaryEntriesTableAnnotationComposer
     column: $table.durationMinutes,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get ingredientsJson => $composableBuilder(
+    column: $table.ingredientsJson,
+    builder: (column) => column,
+  );
 }
 
 class $$DiaryEntriesTableTableManager
@@ -3190,6 +3263,7 @@ class $$DiaryEntriesTableTableManager
                 Value<int> status = const Value.absent(),
                 Value<String?> description = const Value.absent(),
                 Value<int?> durationMinutes = const Value.absent(),
+                Value<String?> ingredientsJson = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DiaryEntriesCompanion(
                 updatedAt: updatedAt,
@@ -3205,6 +3279,7 @@ class $$DiaryEntriesTableTableManager
                 status: status,
                 description: description,
                 durationMinutes: durationMinutes,
+                ingredientsJson: ingredientsJson,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3222,6 +3297,7 @@ class $$DiaryEntriesTableTableManager
                 Value<int> status = const Value.absent(),
                 Value<String?> description = const Value.absent(),
                 Value<int?> durationMinutes = const Value.absent(),
+                Value<String?> ingredientsJson = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DiaryEntriesCompanion.insert(
                 updatedAt: updatedAt,
@@ -3237,6 +3313,7 @@ class $$DiaryEntriesTableTableManager
                 status: status,
                 description: description,
                 durationMinutes: durationMinutes,
+                ingredientsJson: ingredientsJson,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

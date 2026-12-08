@@ -44,7 +44,8 @@ class DriveSnapshot {
   /// Bump whenever the on-disk JSON shape changes.
   /// v4 added the optional `nutritionistInstructions` and
   /// `trainerInstructions` fields to appSettings.
-  static const int version = 4;
+  /// v5 added the optional `ingredientsJson` field to diary entry rows.
+  static const int version = 5;
 
   final Map<String, SyncedDiaryEntry> diaryEntries; // id -> row + metrics
   final SyncedUserProfile? userProfile; // id == 1

@@ -26,6 +26,7 @@ class DiaryEntries extends Table with AuditColumns {
       integer().withDefault(const Constant(0))(); // FoodEntryStatus.index
   TextColumn get description => text().nullable()();
   IntColumn get durationMinutes => integer().nullable()();
+  TextColumn get ingredientsJson => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -74,8 +75,7 @@ class AppSettings extends Table with AuditColumns {
   TextColumn get aiModel =>
       text().withDefault(const Constant('google/gemini-3-flash-preview'))();
   TextColumn get fallbackModel => text().nullable()();
-  TextColumn get provider =>
-      text().withDefault(const Constant('openrouter'))();
+  TextColumn get provider => text().withDefault(const Constant('openrouter'))();
   TextColumn get customBaseUrl => text().nullable()();
 
   /// UI language override ('en', 'pt'). Null means follow the system locale.
@@ -133,7 +133,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -154,6 +154,9 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 5) {
         await m.addColumn(appSettings, appSettings.language);
+      }
+      if (from < 6) {
+        await m.addColumn(diaryEntries, diaryEntries.ingredientsJson);
       }
     },
   );

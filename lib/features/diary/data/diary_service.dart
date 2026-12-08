@@ -40,6 +40,9 @@ class DiaryService {
       status: Value(entry.status.index),
       description: Value(entry.description),
       durationMinutes: Value(entry.durationMinutes),
+      ingredientsJson: Value(
+        entry.ingredients.isEmpty ? null : encodeIngredients(entry.ingredients),
+      ),
       updatedAt: Value(now),
       updatedBy: Value(deviceId),
       deletedAt: const Value(null),
@@ -225,7 +228,11 @@ class DiaryService {
     );
 
     final totals = <DateTime, Map<String, double>>{};
-    for (var d = start; !d.isAfter(end); d = DateTime(d.year, d.month, d.day + 1)) {
+    for (
+      var d = start;
+      !d.isAfter(end);
+      d = DateTime(d.year, d.month, d.day + 1)
+    ) {
       totals[d] = <String, double>{
         for (final metric in NutritionMetricType.values) metric.key: 0,
         'caloriesBurned': 0,
@@ -233,9 +240,7 @@ class DiaryService {
     }
 
     for (final row in rows) {
-      final entryTimestamp = DateTime.fromMillisecondsSinceEpoch(
-        row.timestamp,
-      );
+      final entryTimestamp = DateTime.fromMillisecondsSinceEpoch(row.timestamp);
       final day = DateTime(
         entryTimestamp.year,
         entryTimestamp.month,
@@ -365,6 +370,7 @@ LIMIT 200
       status: FoodEntryStatus.values[row.status],
       description: row.description,
       durationMinutes: row.durationMinutes,
+      ingredients: decodeIngredients(row.ingredientsJson),
     );
   }
 
