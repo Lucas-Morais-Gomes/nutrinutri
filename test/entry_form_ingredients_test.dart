@@ -74,6 +74,15 @@ void main() {
       for (final type in NutritionMetricType.values)
         type: TextEditingController(),
     };
+    final drafts = [
+      IngredientDraft(
+        IngredientEstimate(
+          name: 'Arroz',
+          grams: 120,
+          metrics: const {NutritionMetricType.calories: 156},
+        ),
+      ),
+    ];
 
     await tester.pumpWidget(
       MaterialApp(
@@ -85,6 +94,7 @@ void main() {
             child: EntryForm(
               nameController: name,
               metricControllers: metrics,
+              ingredientDrafts: drafts,
               isExercise: true,
               selectedIcon: 'directions_run',
               selectedDate: DateTime(2026, 12, 7),
@@ -99,10 +109,14 @@ void main() {
     );
 
     expect(find.text('Ingredientes'), findsNothing);
+    expect(find.text('Arroz (g)'), findsNothing);
 
     name.dispose();
     for (final controller in metrics.values) {
       controller.dispose();
+    }
+    for (final draft in drafts) {
+      draft.dispose();
     }
   });
 }

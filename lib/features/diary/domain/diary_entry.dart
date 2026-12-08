@@ -92,6 +92,9 @@ class IngredientEstimate {
     final rawMetrics = json['metrics'];
     final source = rawMetrics is Map ? rawMetrics : json;
     final metrics = metricsFrom(source);
+    // A breakdown item without calories is treated as the provider returning a
+    // partial entry; the whole list then falls back to the flat totals.
+    if (!metrics.containsKey(NutritionMetricType.calories)) return null;
     if (!metrics.values.any((value) => value > 0)) return null;
 
     return IngredientEstimate(name: name, grams: grams, metrics: metrics);
@@ -156,7 +159,19 @@ String encodeIngredients(List<IngredientEstimate> ingredients) {
 List<IngredientEstimate> decodeIngredients(String? raw) {
   if (raw == null || raw.trim().isEmpty) return const [];
   try {
-    return parseIngredientEstimates(jsonDecode(raw));
+    final decoded = jsonDecode(raw);
+    if (decoded is! List) return const [];
+    // Data already stored by us is decoded leniently: one unusable item must
+    // not erase the rest of the meal. The AI reply stays all-or-nothing.
+    final parsed = <IngredientEstimate>[];
+    for (final item in decoded) {
+      if (item is! Map) continue;
+      final estimate = IngredientEstimate.tryParse(
+        Map<String, dynamic>.from(item),
+      );
+      if (estimate != null) parsed.add(estimate);
+    }
+    return parsed;
   } on FormatException {
     return const [];
   }

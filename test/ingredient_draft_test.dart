@@ -53,4 +53,56 @@ void main() {
 
     draft.dispose();
   });
+
+  test('campo vazio volta a usar a grama original', () {
+    final draft = IngredientDraft(
+      IngredientEstimate(
+        name: 'Arroz',
+        grams: 100,
+        metrics: const {NutritionMetricType.calories: 130},
+      ),
+    );
+
+    draft.gramsController.text = '';
+    final totals = totalsForDrafts([draft]);
+
+    expect(totals[NutritionMetricType.calories], 130);
+
+    draft.dispose();
+  });
+
+  test('grama zero zera o ingrediente', () {
+    final draft = IngredientDraft(
+      IngredientEstimate(
+        name: 'Arroz',
+        grams: 100,
+        metrics: const {NutritionMetricType.calories: 130},
+      ),
+    );
+
+    draft.gramsController.text = '0';
+    final totals = totalsForDrafts([draft]);
+
+    expect(draft.parsedGrams, 0);
+    expect(totals[NutritionMetricType.calories], 0);
+
+    draft.dispose();
+  });
+
+  test('rejeita valores não finitos', () {
+    final draft = IngredientDraft(
+      IngredientEstimate(
+        name: 'Arroz',
+        grams: 100,
+        metrics: const {NutritionMetricType.calories: 130},
+      ),
+    );
+
+    draft.gramsController.text = 'NaN';
+    expect(draft.parsedGrams, isNull);
+    draft.gramsController.text = 'Infinity';
+    expect(draft.parsedGrams, isNull);
+
+    draft.dispose();
+  });
 }

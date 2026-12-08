@@ -35,6 +35,27 @@ void main() {
     expect(analysis.metrics[NutritionMetricType.protein], 30);
   });
 
+  test('cai para os totais quando um ingrediente não traz calorias', () {
+    final analysis = resolveFoodAnalysis({
+      'metrics': {'calories': 400.0},
+      'ingredients': [
+        {
+          'name': 'Arroz',
+          'grams': 100,
+          'metrics': {'calories': 130, 'protein': 2.7},
+        },
+        {
+          'name': 'Feijão',
+          'grams': 80,
+          'metrics': {'protein': 5},
+        },
+      ],
+    });
+
+    expect(analysis.ingredients, isEmpty);
+    expect(analysis.metrics[NutritionMetricType.calories], 400);
+  });
+
   test('cai para os totais quando algum ingrediente é inválido', () {
     final analysis = resolveFoodAnalysis({
       'metrics': {'calories': 400.0},

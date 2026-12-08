@@ -96,8 +96,9 @@ class AddEntryFormManager {
 
   void _recalculateFromIngredients() {
     if (ingredientDrafts.isEmpty) return;
-    if (ingredientDrafts.any((draft) => draft.parsedGrams == null)) return;
 
+    // An empty or invalid field falls back to the original grams inside
+    // currentEstimate, so the totals always match what will be saved.
     final totals = totalsForDrafts(ingredientDrafts);
     for (final metric in NutritionMetricType.values) {
       metricControllers[metric]!.text = _formatMetric(totals[metric] ?? 0);
@@ -137,9 +138,10 @@ class AddEntryFormManager {
               entry.key: entry.value.text,
           },
           durationMinutes: durationController.text,
-          ingredients: ingredientDrafts
-              .map((draft) => draft.currentEstimate)
-              .toList(growable: false),
+          ingredients: [
+            for (final draft in ingredientDrafts)
+              if (draft.currentEstimate.grams > 0) draft.currentEstimate,
+          ],
         );
   }
 

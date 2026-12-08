@@ -281,6 +281,7 @@ class DiaryService {
     final nameCol = t.name.$name;
     final iconCol = t.icon.$name;
     final descriptionCol = t.description.$name;
+    final ingredientsJsonCol = t.ingredientsJson.$name;
     final normalizedNameCol = t.normalizedName.$name;
     final deletedAtCol = t.deletedAt.$name;
     final typeCol = t.type.$name;
@@ -295,6 +296,7 @@ SELECT
   $nameCol AS name,
   $descriptionCol AS description,
   $iconCol AS icon,
+  $ingredientsJsonCol AS ingredientsJson,
   $normalizedNameCol AS normalizedName
 FROM $table
 WHERE $deletedAtCol IS NULL
@@ -345,6 +347,9 @@ LIMIT 200
             type: type,
             icon: row.readNullable<String>('icon'),
             description: description,
+            ingredients: decodeIngredients(
+              row.readNullable<String>('ingredientsJson'),
+            ),
           ),
         );
       }

@@ -104,4 +104,32 @@ void main() {
     final loaded = (await diaryService.getEntriesForDate(day)).single;
     expect(loaded.ingredients, isEmpty);
   });
+
+  test('sugestões do histórico trazem os ingredientes', () async {
+    final day = DateTime(2026, 3, 13);
+    await diaryService.addEntry(
+      DiaryEntry(
+        id: 'sugestao',
+        name: 'Strogonoff de frango',
+        timestamp: day.add(const Duration(hours: 12)),
+        metrics: const {NutritionMetricType.calories: 350},
+        ingredients: [
+          IngredientEstimate(
+            name: 'Arroz',
+            grams: 120,
+            metrics: const {NutritionMetricType.calories: 156},
+          ),
+        ],
+      ),
+    );
+
+    final suggestions = await diaryService.searchEntrySuggestions(
+      'Strogonoff',
+      type: EntryType.food,
+    );
+
+    expect(suggestions, isNotEmpty);
+    expect(suggestions.first.ingredients, hasLength(1));
+    expect(suggestions.first.ingredients.single.name, 'Arroz');
+  });
 }

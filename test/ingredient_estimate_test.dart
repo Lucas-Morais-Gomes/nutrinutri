@@ -104,6 +104,26 @@ void main() {
       expect(decodeIngredients(''), isEmpty);
       expect(decodeIngredients('não é json'), isEmpty);
     });
+
+    test('pula item persistido com gramas zero sem perder os demais', () {
+      final raw = encodeIngredients([
+        IngredientEstimate(
+          name: 'Arroz',
+          grams: 0,
+          metrics: const {NutritionMetricType.calories: 0},
+        ),
+        IngredientEstimate(
+          name: 'Feijão',
+          grams: 80,
+          metrics: const {NutritionMetricType.calories: 90},
+        ),
+      ]);
+
+      final decoded = decodeIngredients(raw);
+
+      expect(decoded, hasLength(1));
+      expect(decoded.single.name, 'Feijão');
+    });
   });
 
   test('sumIngredientMetrics soma tudo e garante calories', () {
