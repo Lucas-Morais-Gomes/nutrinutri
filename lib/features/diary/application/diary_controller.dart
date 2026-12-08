@@ -10,6 +10,7 @@ import 'package:nutrinutri/core/services/ai_service.dart';
 import 'package:nutrinutri/core/utils/icon_utils.dart';
 import 'package:nutrinutri/features/dashboard/presentation/dashboard_providers.dart';
 import 'package:nutrinutri/features/diary/domain/diary_entry.dart';
+import 'package:nutrinutri/features/diary/domain/food_analysis.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
 
@@ -39,8 +40,7 @@ class DiaryController extends _$DiaryController {
       StreamController<AnalysisFailure>.broadcast();
 
   /// Broadcast stream of analysis failures (see [analysisFailuresProvider]).
-  Stream<AnalysisFailure> get analysisErrors =>
-      _analysisErrorController.stream;
+  Stream<AnalysisFailure> get analysisErrors => _analysisErrorController.stream;
 
   @override
   FutureOr<void> build() {
@@ -197,14 +197,15 @@ class DiaryController extends _$DiaryController {
     DiaryEntry entry,
     Map<String, dynamic> result,
   ) async {
+    final analysis = entry.type == EntryType.exercise
+        ? null
+        : resolveFoodAnalysis(result);
     final metrics = entry.type == EntryType.exercise
         ? {
-            NutritionMetricType.calories: _metricValue(
-              result,
-              NutritionMetricType.calories,
-            ),
+            NutritionMetricType.calories:
+                extractFoodMetrics(result)[NutritionMetricType.calories] ?? 0,
           }
-        : _extractFoodMetrics(result);
+        : analysis!.metrics;
 
     final updatedEntry = DiaryEntry(
       id: entry.id,
@@ -219,6 +220,7 @@ class DiaryController extends _$DiaryController {
       durationMinutes: entry.type == EntryType.exercise
           ? _toInt(result['durationMinutes'])
           : null,
+      ingredients: analysis?.ingredients ?? const [],
     );
 
     await ref.read(diaryServiceProvider).updateEntry(updatedEntry);
@@ -311,53 +313,6 @@ class DiaryController extends _$DiaryController {
     if (val is double) return val.round();
     if (val is String) return int.tryParse(val) ?? 0;
     return 0;
-  }
-
-  double _toDouble(dynamic val) {
-    if (val is double) return val;
-    if (val is int) return val.toDouble();
-    if (val is String) return double.tryParse(val) ?? 0.0;
-    return 0.0;
-  }
-
-  Map<NutritionMetricType, double> _extractFoodMetrics(
-    Map<String, dynamic> result,
-  ) {
-    final metrics = <NutritionMetricType, double>{};
-    for (final type in NutritionMetricType.values) {
-      final value = _metricValue(result, type);
-      if (value > 0 || type == NutritionMetricType.calories) {
-        metrics[type] = value;
-      }
-    }
-    return metrics;
-  }
-
-  double _metricValue(Map<String, dynamic> result, NutritionMetricType type) {
-    final metrics = result['metrics'];
-    final source = metrics is Map<String, dynamic>
-        ? metrics
-        : metrics is Map
-        ? Map<String, dynamic>.from(metrics)
-        : result;
-
-    final value = switch (type) {
-      NutritionMetricType.calories => source['calories'] ?? source['kcal'],
-      NutritionMetricType.carbs => source['carbs'] ?? source['carb'],
-      NutritionMetricType.sugars => source['sugars'] ?? source['sugar'],
-      NutritionMetricType.fats => source['fats'] ?? source['fat'],
-      NutritionMetricType.saturatedFats =>
-        source['saturated_fats'] ??
-            source['saturatedFats'] ??
-            source['saturated_fat'] ??
-            source['sat_fat'],
-      NutritionMetricType.protein => source['protein'],
-      NutritionMetricType.fiber => source['fiber'] ?? source['fibre'],
-      NutritionMetricType.sodium => source['sodium'],
-      NutritionMetricType.caffeine => source['caffeine'],
-      NutritionMetricType.water => source['water'],
-    };
-    return _toDouble(value);
   }
 
   String _validateIcon(dynamic icon, EntryType type) {

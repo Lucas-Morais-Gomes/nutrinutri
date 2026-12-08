@@ -97,11 +97,32 @@ Structure:
     "caffeine": 0.0,
     "water": 50.0
   },
+  "ingredients": [
+    {
+      "name": "Ingredient name",
+      "grams": 120.0,
+      "metrics": {
+        "calories": 156.0,
+        "carbs": 34.0,
+        "sugars": 0.1,
+        "fats": 0.3,
+        "saturated_fats": 0.1,
+        "protein": 3.2,
+        "fiber": 0.5,
+        "sodium": 1.0,
+        "caffeine": 0.0,
+        "water": 80.0
+      }
+    }
+  ],
   "icon": "fastfood",
   "confidence": 0.9
 }
 Use one decimal place for every metric value.
 Always include all metric keys shown above.
+Always include the "ingredients" array for food, with one entry per visible or described component.
+Use grams for each ingredient's portion.
+The top-level "metrics" must equal the sum of all ingredient metrics.
 If unclear, provide best guess with lower confidence.
 ''',
       },

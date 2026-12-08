@@ -177,6 +177,7 @@ extension NutritionMetricTypeX on NutritionMetricType {
       case 'saturatedfat':
       case 'saturated_fat':
       case 'saturatedfats':
+      case 'sat_fat':
         return NutritionMetricType.saturatedFats;
       case 'protein':
         return NutritionMetricType.protein;
