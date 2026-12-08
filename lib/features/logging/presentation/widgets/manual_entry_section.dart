@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:nutrinutri/core/domain/nutrition_metric.dart';
+import 'package:nutrinutri/features/logging/presentation/models/ingredient_draft.dart';
 import 'package:nutrinutri/features/logging/presentation/widgets/entry_action_buttons.dart';
 import 'package:nutrinutri/features/logging/presentation/widgets/entry_form.dart';
 import 'package:nutrinutri/l10n/generated/app_localizations.dart';
@@ -13,6 +14,7 @@ class ManualEntrySection extends StatelessWidget {
     required this.nameController,
     required this.metricControllers,
     this.durationController,
+    required this.ingredientDrafts,
     required this.selectedIcon,
     required this.selectedDate,
     required this.selectedTime,
@@ -28,6 +30,7 @@ class ManualEntrySection extends StatelessWidget {
   final TextEditingController nameController;
   final Map<NutritionMetricType, TextEditingController> metricControllers;
   final TextEditingController? durationController;
+  final List<IngredientDraft> ingredientDrafts;
   final String selectedIcon;
   final DateTime selectedDate;
   final TimeOfDay selectedTime;
@@ -56,6 +59,7 @@ class ManualEntrySection extends StatelessWidget {
           nameController: nameController,
           metricControllers: metricControllers,
           durationController: durationController,
+          ingredientDrafts: ingredientDrafts,
           selectedIcon: selectedIcon,
           selectedDate: selectedDate,
           selectedTime: selectedTime,

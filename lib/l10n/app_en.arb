@@ -41,6 +41,15 @@
   "loggingTapToAddPhoto": "Tap to add photo",
   "loggingCamera": "Camera",
   "loggingGallery": "Gallery",
+  "loggingIngredients": "Ingredients",
+  "loggingIngredientGrams": "{name} (g)",
+  "@loggingIngredientGrams": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "loggingSelectIcon": "Select Icon",
   "loggingBackToAiWizard": "Back to AI Wizard",
   "loggingDeleteEntry": "Delete Entry",

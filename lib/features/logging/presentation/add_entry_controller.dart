@@ -145,6 +145,7 @@ class AddEntryController extends _$AddEntryController {
     required String name,
     required Map<NutritionMetricType, String> metricValues,
     String? durationMinutes,
+    required List<IngredientEstimate> ingredients,
   }) async {
     final diaryService = ref.read(diaryServiceProvider);
 
@@ -168,6 +169,9 @@ class AddEntryController extends _$AddEntryController {
     final finalDuration = durationMinutes != null
         ? int.tryParse(durationMinutes)
         : null;
+    final finalIngredients = state.type == EntryType.exercise
+        ? const <IngredientEstimate>[]
+        : ingredients;
 
     final timestamp = DateTime(
       state.selectedDate.year,
@@ -189,6 +193,7 @@ class AddEntryController extends _$AddEntryController {
         status: existingEntry.status,
         description: existingEntry.description,
         durationMinutes: finalDuration,
+        ingredients: finalIngredients,
       );
       await diaryService.updateEntry(updatedEntry);
     } else {
@@ -201,6 +206,7 @@ class AddEntryController extends _$AddEntryController {
         imagePath: state.image?.path,
         icon: state.selectedIcon,
         durationMinutes: finalDuration,
+        ingredients: finalIngredients,
       );
       await diaryService.addEntry(entry);
     }

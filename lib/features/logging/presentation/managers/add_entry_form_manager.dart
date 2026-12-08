@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nutrinutri/core/domain/nutrition_metric.dart';
 import 'package:nutrinutri/features/diary/domain/diary_entry.dart';
 import 'package:nutrinutri/features/logging/presentation/add_entry_controller.dart';
+import 'package:nutrinutri/features/logging/presentation/models/ingredient_draft.dart';
 
 class AddEntryFormManager {
   AddEntryFormManager({required this.ref, required this.onStateChanged}) {
@@ -19,6 +20,7 @@ class AddEntryFormManager {
       metric: TextEditingController(),
   };
   final durationController = TextEditingController();
+  final List<IngredientDraft> ingredientDrafts = [];
   int _calorieRequestToken = 0;
 
   TextEditingController get caloriesController =>
@@ -48,6 +50,9 @@ class AddEntryFormManager {
     for (final controller in metricControllers.values) {
       controller.dispose();
     }
+    for (final draft in ingredientDrafts) {
+      draft.dispose();
+    }
     durationController.dispose();
   }
 
@@ -55,6 +60,7 @@ class AddEntryFormManager {
     ref.read(addEntryControllerProvider.notifier).initializeWithEntry(entry);
     nameController.text = entry.name;
     _applyMetrics(entry);
+    _setIngredients(entry.ingredients);
     durationController.text = entry.durationMinutes?.toString() ?? '';
     onStateChanged();
   }
@@ -69,10 +75,34 @@ class AddEntryFormManager {
   void autofill(DiaryEntry entry) {
     nameController.text = entry.name;
     _applyMetrics(entry);
+    _setIngredients(entry.ingredients);
     durationController.text = entry.durationMinutes?.toString() ?? '';
     if (entry.icon != null) {
       ref.read(addEntryControllerProvider.notifier).updateIcon(entry.icon!);
     }
+  }
+
+  void _setIngredients(List<IngredientEstimate> ingredients) {
+    for (final draft in ingredientDrafts) {
+      draft.dispose();
+    }
+    ingredientDrafts
+      ..clear()
+      ..addAll(ingredients.map(IngredientDraft.new));
+    for (final draft in ingredientDrafts) {
+      draft.gramsController.addListener(_recalculateFromIngredients);
+    }
+  }
+
+  void _recalculateFromIngredients() {
+    if (ingredientDrafts.isEmpty) return;
+    if (ingredientDrafts.any((draft) => draft.parsedGrams == null)) return;
+
+    final totals = totalsForDrafts(ingredientDrafts);
+    for (final metric in NutritionMetricType.values) {
+      metricControllers[metric]!.text = _formatMetric(totals[metric] ?? 0);
+    }
+    onStateChanged();
   }
 
   void _applyMetrics(DiaryEntry entry) {
@@ -107,6 +137,9 @@ class AddEntryFormManager {
               entry.key: entry.value.text,
           },
           durationMinutes: durationController.text,
+          ingredients: ingredientDrafts
+              .map((draft) => draft.currentEstimate)
+              .toList(growable: false),
         );
   }
 

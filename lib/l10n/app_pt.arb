@@ -41,6 +41,8 @@
   "loggingTapToAddPhoto": "Toque para adicionar foto",
   "loggingCamera": "Câmera",
   "loggingGallery": "Galeria",
+  "loggingIngredients": "Ingredientes",
+  "loggingIngredientGrams": "{name} (g)",
   "loggingSelectIcon": "Selecionar ícone",
   "loggingBackToAiWizard": "Voltar ao assistente de IA",
   "loggingDeleteEntry": "Excluir entrada",

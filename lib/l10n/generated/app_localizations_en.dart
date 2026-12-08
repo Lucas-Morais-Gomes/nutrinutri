@@ -139,6 +139,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loggingGallery => 'Gallery';
 
   @override
+  String get loggingIngredients => 'Ingredients';
+
+  @override
+  String loggingIngredientGrams(String name) {
+    return '$name (g)';
+  }
+
+  @override
   String get loggingSelectIcon => 'Select Icon';
 
   @override

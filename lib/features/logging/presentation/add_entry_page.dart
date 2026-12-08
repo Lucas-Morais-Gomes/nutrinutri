@@ -198,6 +198,7 @@ class _AddEntryPageState extends ConsumerState<AddEntryPage> {
                   nameController: _formManager.nameController,
                   metricControllers: _formManager.metricControllers,
                   durationController: _formManager.durationController,
+                  ingredientDrafts: _formManager.ingredientDrafts,
                   selectedIcon: state.selectedIcon,
                   selectedDate: state.selectedDate,
                   selectedTime: state.selectedTime,

@@ -140,6 +140,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get loggingGallery => 'Galeria';
 
   @override
+  String get loggingIngredients => 'Ingredientes';
+
+  @override
+  String loggingIngredientGrams(String name) {
+    return '$name (g)';
+  }
+
+  @override
   String get loggingSelectIcon => 'Selecionar ícone';
 
   @override

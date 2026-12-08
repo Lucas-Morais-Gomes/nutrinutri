@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:nutrinutri/core/domain/nutrition_metric.dart';
 import 'package:nutrinutri/core/utils/icon_utils.dart';
 import 'package:nutrinutri/core/utils/met_values.dart';
+import 'package:nutrinutri/features/logging/presentation/models/ingredient_draft.dart';
 import 'package:nutrinutri/features/logging/presentation/widgets/icon_picker_button.dart';
 import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 import 'package:nutrinutri/l10n/metric_labels.dart';
@@ -21,6 +22,7 @@ class EntryForm extends StatelessWidget {
     required this.onPickDate,
     required this.onPickTime,
     this.isExercise = false,
+    this.ingredientDrafts = const [],
   });
   final TextEditingController nameController;
   final Map<NutritionMetricType, TextEditingController> metricControllers;
@@ -32,6 +34,7 @@ class EntryForm extends StatelessWidget {
   final VoidCallback onPickDate;
   final VoidCallback onPickTime;
   final bool isExercise;
+  final List<IngredientDraft> ingredientDrafts;
 
   TextEditingController _controllerFor(NutritionMetricType metric) {
     return metricControllers[metric]!;
@@ -152,6 +155,28 @@ class EntryForm extends StatelessWidget {
             ),
           ],
         ),
+        if (!isExercise && ingredientDrafts.isNotEmpty) ...[
+          const Gap(16),
+          Text(
+            l10n.loggingIngredients,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
+          const Gap(8),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              for (final draft in ingredientDrafts)
+                SizedBox(
+                  width: 190,
+                  child: _buildNumericField(
+                    controller: draft.gramsController,
+                    labelText: l10n.loggingIngredientGrams(draft.name),
+                  ),
+                ),
+            ],
+          ),
+        ],
         const Gap(16),
         Row(
           children: [

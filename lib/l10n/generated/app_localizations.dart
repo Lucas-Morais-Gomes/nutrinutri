@@ -341,6 +341,18 @@ abstract class AppLocalizations {
   /// **'Gallery'**
   String get loggingGallery;
 
+  /// No description provided for @loggingIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients'**
+  String get loggingIngredients;
+
+  /// No description provided for @loggingIngredientGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (g)'**
+  String loggingIngredientGrams(String name);
+
   /// No description provided for @loggingSelectIcon.
   ///
   /// In en, this message translates to:
