@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
+import 'package:nutrinutri/features/settings/presentation/widgets/notification_settings_tile.dart';
 import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 /// Workout preferences: default rest, vibration and sound at the end of rest.
@@ -135,6 +136,8 @@ class WorkoutSettingsSection extends StatelessWidget {
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ),
+        const Gap(16),
+        const NotificationSettingsTile(),
       ],
     );
   }

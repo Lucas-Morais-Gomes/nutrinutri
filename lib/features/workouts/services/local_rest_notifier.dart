@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:nutrinutri/features/workouts/services/rest_notifier.dart';
@@ -13,11 +14,16 @@ class LocalRestNotifier implements RestNotifier {
     : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
 
   static const notificationId = 42001;
+  static const _settingsChannel = MethodChannel(
+    'sk.popelis.nutrinutri/notifications',
+  );
 
   final FlutterLocalNotificationsPlugin _plugin;
   bool _initialized = false;
 
-  Future<void> initialize() async {
+  /// Prepares timezones and the plugin without asking for any permission.
+  /// Status checks use this so merely opening Settings does not pop a dialog.
+  Future<void> _ensureInitialized() async {
     if (_initialized || kIsWeb) return;
     // Tenta uma única vez: se o aparelho recusar, o treino continua sem
     // notificação em vez de repetir o erro a cada série.
@@ -40,11 +46,76 @@ class LocalRestNotifier implements RestNotifier {
     } catch (error) {
       debugPrint('NutriNutri: notificações indisponíveis: $error');
     }
+  }
+
+  Future<void> initialize() async {
+    if (kIsWeb) return;
+    await _ensureInitialized();
 
     try {
       await _android()?.requestNotificationsPermission();
     } catch (error) {
       debugPrint('NutriNutri: permissão de notificação recusada: $error');
+    }
+  }
+
+  @override
+  Future<bool> areNotificationsEnabled() async {
+    if (kIsWeb) return false;
+    try {
+      await _ensureInitialized();
+      return await _android()?.areNotificationsEnabled() ?? false;
+    } catch (error) {
+      debugPrint('NutriNutri: não consegui ler a permissão: $error');
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> requestPermission() async {
+    if (kIsWeb) return false;
+    try {
+      await _ensureInitialized();
+      final granted = await _android()?.requestNotificationsPermission();
+      return granted ?? await areNotificationsEnabled();
+    } catch (error) {
+      debugPrint('NutriNutri: não consegui pedir a permissão: $error');
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> canScheduleExactAlarms() async {
+    if (kIsWeb) return false;
+    try {
+      await _ensureInitialized();
+      return await _android()?.canScheduleExactNotifications() ?? false;
+    } catch (error) {
+      debugPrint('NutriNutri: não consegui ler os alarmes exatos: $error');
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> requestExactAlarms() async {
+    if (kIsWeb) return false;
+    try {
+      await _ensureInitialized();
+      await _android()?.requestExactAlarmsPermission();
+      return await canScheduleExactAlarms();
+    } catch (error) {
+      debugPrint('NutriNutri: não consegui pedir alarmes exatos: $error');
+      return false;
+    }
+  }
+
+  @override
+  Future<void> openNotificationSettings() async {
+    if (kIsWeb) return;
+    try {
+      await _settingsChannel.invokeMethod<void>('openNotificationSettings');
+    } catch (error) {
+      debugPrint('NutriNutri: não consegui abrir as configurações: $error');
     }
   }
 
@@ -57,7 +128,7 @@ class LocalRestNotifier implements RestNotifier {
     required String body,
   }) async {
     if (kIsWeb) return;
-    await initialize();
+    await _ensureInitialized();
 
     try {
       final android = _android();
@@ -114,7 +185,7 @@ class LocalRestNotifier implements RestNotifier {
   Future<void> cancel() async {
     if (kIsWeb) return;
     try {
-      await initialize();
+      await _ensureInitialized();
       await _plugin.cancel(id: notificationId);
     } catch (error) {
       debugPrint('NutriNutri: não consegui cancelar o aviso: $error');

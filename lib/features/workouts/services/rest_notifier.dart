@@ -14,4 +14,22 @@ abstract class RestNotifier {
   });
 
   Future<void> cancel();
+
+  /// Whether the system currently lets this app post notifications.
+  Future<bool> areNotificationsEnabled() async => true;
+
+  /// Asks the system for notification permission (Android 13+). Returns the
+  /// resulting state, which can still be false if the user refused.
+  Future<bool> requestPermission() async => areNotificationsEnabled();
+
+  /// Whether exact alarms are allowed. Without them the rest alert still
+  /// fires, but the system may delay it while the phone is idle.
+  Future<bool> canScheduleExactAlarms() async => true;
+
+  /// Opens the system screen where the user allows exact alarms.
+  Future<bool> requestExactAlarms() async => canScheduleExactAlarms();
+
+  /// Opens this app's notification settings in the system, so a blocked
+  /// permission can be turned back on after it was denied.
+  Future<void> openNotificationSettings() async {}
 }

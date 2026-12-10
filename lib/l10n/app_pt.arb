@@ -228,5 +228,20 @@
   "settingsRestSoundBell": "Sino",
   "settingsRestSoundSystem": "Som do sistema",
   "settingsRestBackgroundHint": "O descanso avisa mesmo com o app fechado. Permitir notificações e alarmes exatos evita atrasos.",
-  "settingsRestSecondsDialogTitle": "Tempo de descanso (segundos)"
+  "settingsRestSecondsDialogTitle": "Tempo de descanso (segundos)",
+  "settingsNotifications": "Notificações do treino",
+  "settingsNotificationsChecking": "Verificando permissão…",
+  "settingsNotificationsEnabled": "Permitidas pelo sistema",
+  "settingsNotificationsDisabled": "Bloqueadas pelo sistema",
+  "settingsNotificationsAllow": "Permitir",
+  "settingsNotificationsOpenSettings": "Abrir configurações",
+  "settingsNotificationsHint": "Se o pedido não aparecer, abra as configurações do app e ative as notificações.",
+  "settingsNotificationsExactAlarmsOff": "Alarmes exatos desativados: o aviso pode atrasar alguns minutos.",
+  "settingsNotificationsExactAlarmsAllow": "Ativar",
+  "settingsNotificationsTest": "Testar aviso",
+  "settingsNotificationsTestTitle": "Teste do aviso de descanso",
+  "settingsNotificationsTestBody": "Se você está vendo isto, as notificações estão funcionando.",
+  "settingsNotificationsTestSent": "Aviso de teste em 5 segundos.",
+  "settingsNotificationsDeniedTitle": "Notificações bloqueadas",
+  "settingsNotificationsDeniedBody": "O sistema não mostrou o pedido de permissão. Abra as configurações do app e permita as notificações."
 }

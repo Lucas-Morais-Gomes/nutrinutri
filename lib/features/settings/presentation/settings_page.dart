@@ -213,8 +213,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           unawaited(controller.setRestSeconds(seconds)),
       onRestVibrationChanged: (enabled) =>
           unawaited(controller.setRestVibration(enabled)),
-      onRestSoundChanged: (sound) =>
-          unawaited(controller.setRestSound(sound)),
+      onRestSoundChanged: (sound) => unawaited(controller.setRestSound(sound)),
     );
 
     return PopScope(

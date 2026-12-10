@@ -795,4 +795,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsRestSecondsDialogTitle => 'Rest time (seconds)';
+
+  @override
+  String get settingsNotifications => 'Workout notifications';
+
+  @override
+  String get settingsNotificationsChecking => 'Checking permission…';
+
+  @override
+  String get settingsNotificationsEnabled => 'Allowed by the system';
+
+  @override
+  String get settingsNotificationsDisabled => 'Blocked by the system';
+
+  @override
+  String get settingsNotificationsAllow => 'Allow';
+
+  @override
+  String get settingsNotificationsOpenSettings => 'Open settings';
+
+  @override
+  String get settingsNotificationsHint =>
+      'If the request does not appear, open the app settings and allow notifications.';
+
+  @override
+  String get settingsNotificationsExactAlarmsOff =>
+      'Exact alarms are off: the alert may be delayed a few minutes.';
+
+  @override
+  String get settingsNotificationsExactAlarmsAllow => 'Turn on';
+
+  @override
+  String get settingsNotificationsTest => 'Test alert';
+
+  @override
+  String get settingsNotificationsTestTitle => 'Rest alert test';
+
+  @override
+  String get settingsNotificationsTestBody =>
+      'If you can see this, notifications are working.';
+
+  @override
+  String get settingsNotificationsTestSent => 'Test alert in 5 seconds.';
+
+  @override
+  String get settingsNotificationsDeniedTitle => 'Notifications blocked';
+
+  @override
+  String get settingsNotificationsDeniedBody =>
+      'The system did not show the permission request. Open the app settings and allow notifications.';
 }

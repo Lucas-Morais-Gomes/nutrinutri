@@ -4,6 +4,10 @@
     <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <!-- Sideloaded app: grants exact alarms on Android 13+ without sending the
+         user to the special-access screen, so the rest alert is on time even
+         with the app closed. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
     <application
         android:label="NutriNutri"
         android:name="${applicationName}"

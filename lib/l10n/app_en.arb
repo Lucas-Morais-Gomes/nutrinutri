@@ -455,5 +455,20 @@
   "settingsRestSoundBell": "Bell",
   "settingsRestSoundSystem": "System sound",
   "settingsRestBackgroundHint": "The rest timer notifies you even with the app closed. Allow notifications and exact alarms so it is not delayed.",
-  "settingsRestSecondsDialogTitle": "Rest time (seconds)"
+  "settingsRestSecondsDialogTitle": "Rest time (seconds)",
+  "settingsNotifications": "Workout notifications",
+  "settingsNotificationsChecking": "Checking permission…",
+  "settingsNotificationsEnabled": "Allowed by the system",
+  "settingsNotificationsDisabled": "Blocked by the system",
+  "settingsNotificationsAllow": "Allow",
+  "settingsNotificationsOpenSettings": "Open settings",
+  "settingsNotificationsHint": "If the request does not appear, open the app settings and allow notifications.",
+  "settingsNotificationsExactAlarmsOff": "Exact alarms are off: the alert may be delayed a few minutes.",
+  "settingsNotificationsExactAlarmsAllow": "Turn on",
+  "settingsNotificationsTest": "Test alert",
+  "settingsNotificationsTestTitle": "Rest alert test",
+  "settingsNotificationsTestBody": "If you can see this, notifications are working.",
+  "settingsNotificationsTestSent": "Test alert in 5 seconds.",
+  "settingsNotificationsDeniedTitle": "Notifications blocked",
+  "settingsNotificationsDeniedBody": "The system did not show the permission request. Open the app settings and allow notifications."
 }

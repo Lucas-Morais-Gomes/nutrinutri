@@ -800,4 +800,53 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsRestSecondsDialogTitle => 'Tempo de descanso (segundos)';
+
+  @override
+  String get settingsNotifications => 'Notificações do treino';
+
+  @override
+  String get settingsNotificationsChecking => 'Verificando permissão…';
+
+  @override
+  String get settingsNotificationsEnabled => 'Permitidas pelo sistema';
+
+  @override
+  String get settingsNotificationsDisabled => 'Bloqueadas pelo sistema';
+
+  @override
+  String get settingsNotificationsAllow => 'Permitir';
+
+  @override
+  String get settingsNotificationsOpenSettings => 'Abrir configurações';
+
+  @override
+  String get settingsNotificationsHint =>
+      'Se o pedido não aparecer, abra as configurações do app e ative as notificações.';
+
+  @override
+  String get settingsNotificationsExactAlarmsOff =>
+      'Alarmes exatos desativados: o aviso pode atrasar alguns minutos.';
+
+  @override
+  String get settingsNotificationsExactAlarmsAllow => 'Ativar';
+
+  @override
+  String get settingsNotificationsTest => 'Testar aviso';
+
+  @override
+  String get settingsNotificationsTestTitle => 'Teste do aviso de descanso';
+
+  @override
+  String get settingsNotificationsTestBody =>
+      'Se você está vendo isto, as notificações estão funcionando.';
+
+  @override
+  String get settingsNotificationsTestSent => 'Aviso de teste em 5 segundos.';
+
+  @override
+  String get settingsNotificationsDeniedTitle => 'Notificações bloqueadas';
+
+  @override
+  String get settingsNotificationsDeniedBody =>
+      'O sistema não mostrou o pedido de permissão. Abra as configurações do app e permita as notificações.';
 }

@@ -17,7 +17,7 @@ class ScheduledRest {
 }
 
 /// Records calls instead of touching the platform.
-class FakeRestNotifier implements RestNotifier {
+class FakeRestNotifier extends RestNotifier {
   final List<ScheduledRest> scheduled = [];
   bool cancelled = false;
   bool failSchedule = false;

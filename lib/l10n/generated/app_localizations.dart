@@ -1473,6 +1473,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rest time (seconds)'**
   String get settingsRestSecondsDialogTitle;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout notifications'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsNotificationsChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking permission…'**
+  String get settingsNotificationsChecking;
+
+  /// No description provided for @settingsNotificationsEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed by the system'**
+  String get settingsNotificationsEnabled;
+
+  /// No description provided for @settingsNotificationsDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked by the system'**
+  String get settingsNotificationsDisabled;
+
+  /// No description provided for @settingsNotificationsAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get settingsNotificationsAllow;
+
+  /// No description provided for @settingsNotificationsOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get settingsNotificationsOpenSettings;
+
+  /// No description provided for @settingsNotificationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If the request does not appear, open the app settings and allow notifications.'**
+  String get settingsNotificationsHint;
+
+  /// No description provided for @settingsNotificationsExactAlarmsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact alarms are off: the alert may be delayed a few minutes.'**
+  String get settingsNotificationsExactAlarmsOff;
+
+  /// No description provided for @settingsNotificationsExactAlarmsAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get settingsNotificationsExactAlarmsAllow;
+
+  /// No description provided for @settingsNotificationsTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test alert'**
+  String get settingsNotificationsTest;
+
+  /// No description provided for @settingsNotificationsTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest alert test'**
+  String get settingsNotificationsTestTitle;
+
+  /// No description provided for @settingsNotificationsTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you can see this, notifications are working.'**
+  String get settingsNotificationsTestBody;
+
+  /// No description provided for @settingsNotificationsTestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Test alert in 5 seconds.'**
+  String get settingsNotificationsTestSent;
+
+  /// No description provided for @settingsNotificationsDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications blocked'**
+  String get settingsNotificationsDeniedTitle;
+
+  /// No description provided for @settingsNotificationsDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The system did not show the permission request. Open the app settings and allow notifications.'**
+  String get settingsNotificationsDeniedBody;
 }
 
 class _AppLocalizationsDelegate
