@@ -27,6 +27,9 @@ class SettingsState {
     this.activityLevel = 'sedentary',
     this.homeMetricTypes = defaultHomeMetricTypes,
     this.languageCode,
+    this.restSeconds = 60,
+    this.restVibration = true,
+    this.restSound = 'beep',
   });
 
   final bool isLoading;
@@ -42,6 +45,15 @@ class SettingsState {
   /// UI language override ('en', 'pt'); null means follow the system locale.
   final String? languageCode;
 
+  /// Default rest between workout sets, in seconds.
+  final int restSeconds;
+
+  /// Whether the rest-finished notification vibrates.
+  final bool restVibration;
+
+  /// Rest-finished notification sound key (none/beep/bell/system).
+  final String restSound;
+
   /// Whether the currently selected provider uses OpenRouter's rich preset
   /// model list (true) versus a free-text model id field (false).
   bool get usesModelPresets => selectedProvider == kDefaultProviderId;
@@ -56,6 +68,9 @@ class SettingsState {
     String? activityLevel,
     List<NutritionMetricType>? homeMetricTypes,
     Object? languageCode = _kUnset,
+    int? restSeconds,
+    bool? restVibration,
+    String? restSound,
   }) {
     return SettingsState(
       isLoading: isLoading ?? this.isLoading,
@@ -71,6 +86,9 @@ class SettingsState {
       languageCode: identical(languageCode, _kUnset)
           ? this.languageCode
           : languageCode as String?,
+      restSeconds: restSeconds ?? this.restSeconds,
+      restVibration: restVibration ?? this.restVibration,
+      restSound: restSound ?? this.restSound,
     );
   }
 }
@@ -100,6 +118,11 @@ class SettingsController extends _$SettingsController {
     }
 
     state = state.copyWith(languageCode: await settings.getLanguage());
+    state = state.copyWith(
+      restSeconds: await settings.getRestSeconds(),
+      restVibration: await settings.getRestVibration(),
+      restSound: await settings.getRestSound(),
+    );
 
     final provider = await settings.getProvider();
     state = state.copyWith(selectedProvider: provider);
@@ -169,6 +192,21 @@ class SettingsController extends _$SettingsController {
     await ref.read(settingsServiceProvider).saveLanguage(code);
     state = state.copyWith(languageCode: code);
     ref.invalidate(languageCodeProvider);
+  }
+
+  Future<void> setRestSeconds(int seconds) async {
+    await ref.read(settingsServiceProvider).saveRestSeconds(seconds);
+    state = state.copyWith(restSeconds: seconds);
+  }
+
+  Future<void> setRestVibration(bool enabled) async {
+    await ref.read(settingsServiceProvider).saveRestVibration(enabled);
+    state = state.copyWith(restVibration: enabled);
+  }
+
+  Future<void> setRestSound(String sound) async {
+    await ref.read(settingsServiceProvider).saveRestSound(sound);
+    state = state.copyWith(restSound: sound);
   }
 
   void updateModel(String modelId) {

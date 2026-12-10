@@ -638,4 +638,158 @@ class AppLocalizationsPt extends AppLocalizations {
   String dashboardWaterEntry(String amount) {
     return 'Água ($amount)';
   }
+
+  @override
+  String get navWorkouts => 'Treinos';
+
+  @override
+  String get workoutsTitle => 'Treinos';
+
+  @override
+  String get workoutsToday => 'Treino de hoje';
+
+  @override
+  String get workoutsAll => 'Todas as fichas';
+
+  @override
+  String get workoutsStart => 'Iniciar treino';
+
+  @override
+  String get workoutsResume => 'Retomar treino';
+
+  @override
+  String get workoutsDiscard => 'Descartar treino';
+
+  @override
+  String get workoutsActiveTitle => 'Treino ativo';
+
+  @override
+  String workoutsLastDone(Object date) {
+    return 'Última execução $date';
+  }
+
+  @override
+  String get workoutsNeverDone => 'Nunca executada';
+
+  @override
+  String workoutsExerciseCount(Object count) {
+    return '$count exercícios';
+  }
+
+  @override
+  String get workoutsFinish => 'Finalizar treino';
+
+  @override
+  String get workoutsAbandon => 'Descartar treino';
+
+  @override
+  String get workoutsAbandonConfirm =>
+      'Descartar este treino? As séries concluídas não serão registradas no diário.';
+
+  @override
+  String workoutsSet(Object number) {
+    return 'Série $number';
+  }
+
+  @override
+  String get workoutsReps => 'Repetições';
+
+  @override
+  String get workoutsWeight => 'Carga (kg)';
+
+  @override
+  String get workoutsRest => 'Descanso';
+
+  @override
+  String get workoutsRestDone => 'Descanso concluído';
+
+  @override
+  String get workoutsSkipRest => 'Pular';
+
+  @override
+  String get workoutsEditSet => 'Editar série';
+
+  @override
+  String get workoutsApplyAll => 'Aplicar a todas';
+
+  @override
+  String get workoutsUndoEdit => 'Desfazer';
+
+  @override
+  String get workoutsSave => 'Salvar';
+
+  @override
+  String get workoutsCompleteAll => 'Concluir todos';
+
+  @override
+  String workoutsSetDone(Object done, Object total) {
+    return '$done de $total séries';
+  }
+
+  @override
+  String get workoutsFinishSummary => 'Resumo do treino';
+
+  @override
+  String get workoutsElapsed => 'Tempo total';
+
+  @override
+  String get workoutsCalories => 'Calorias estimadas';
+
+  @override
+  String get workoutsSetsDone => 'Séries concluídas';
+
+  @override
+  String get workoutsConfirmFinish => 'Confirmar';
+
+  @override
+  String workoutsCardioNote(Object minutes) {
+    return 'Cardio: $minutes min após o treino';
+  }
+
+  @override
+  String get workoutsFocus => 'Foco';
+
+  @override
+  String workoutsExerciseTime(Object seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get settingsWorkouts => 'Treinos';
+
+  @override
+  String get settingsRestSeconds => 'Descanso padrão entre séries';
+
+  @override
+  String get settingsRestSecondsCustom => 'Personalizado…';
+
+  @override
+  String settingsRestSecondsValue(Object seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get settingsRestVibration => 'Vibrar ao fim do descanso';
+
+  @override
+  String get settingsRestSound => 'Som ao fim do descanso';
+
+  @override
+  String get settingsRestSoundNone => 'Nenhum';
+
+  @override
+  String get settingsRestSoundBeep => 'Beep';
+
+  @override
+  String get settingsRestSoundBell => 'Sino';
+
+  @override
+  String get settingsRestSoundSystem => 'Som do sistema';
+
+  @override
+  String get settingsRestBackgroundHint =>
+      'O descanso avisa mesmo com o app fechado. Permitir notificações e alarmes exatos evita atrasos.';
+
+  @override
+  String get settingsRestSecondsDialogTitle => 'Tempo de descanso (segundos)';
 }

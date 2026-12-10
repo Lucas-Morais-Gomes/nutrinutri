@@ -93,6 +93,30 @@ class SettingsService {
     return (await _settings())?.language;
   }
 
+  Future<void> saveRestSeconds(int seconds) async {
+    await _updateSettings(restSeconds: Value(seconds));
+  }
+
+  Future<int> getRestSeconds() async {
+    return (await _settings())?.restSeconds ?? 60;
+  }
+
+  Future<void> saveRestVibration(bool enabled) async {
+    await _updateSettings(restVibration: Value(enabled));
+  }
+
+  Future<bool> getRestVibration() async {
+    return (await _settings())?.restVibration ?? true;
+  }
+
+  Future<void> saveRestSound(String sound) async {
+    await _updateSettings(restSound: Value(sound));
+  }
+
+  Future<String> getRestSound() async {
+    return (await _settings())?.restSound ?? 'beep';
+  }
+
   Future<void> saveNutritionistInstructions(String? instructions) async {
     await _updateSettings(
       nutritionistInstructions: Value(
@@ -233,6 +257,9 @@ class SettingsService {
     Value<String> provider = const Value.absent(),
     Value<String?> customBaseUrl = const Value.absent(),
     Value<String?> language = const Value.absent(),
+    Value<int> restSeconds = const Value.absent(),
+    Value<bool> restVibration = const Value.absent(),
+    Value<String> restSound = const Value.absent(),
     Value<String?> nutritionistInstructions = const Value.absent(),
     Value<String?> trainerInstructions = const Value.absent(),
   }) async {
@@ -255,6 +282,15 @@ class SettingsService {
     final nextLanguage = language.present
         ? language.value
         : existing?.language;
+    final nextRestSeconds = restSeconds.present
+        ? restSeconds.value
+        : (existing?.restSeconds ?? 60);
+    final nextRestVibration = restVibration.present
+        ? restVibration.value
+        : (existing?.restVibration ?? true);
+    final nextRestSound = restSound.present
+        ? restSound.value
+        : (existing?.restSound ?? 'beep');
     final nextNutritionistInstructions = nutritionistInstructions.present
         ? nutritionistInstructions.value
         : existing?.nutritionistInstructions;
@@ -273,6 +309,9 @@ class SettingsService {
             provider: Value(nextProvider),
             customBaseUrl: Value(nextCustomBaseUrl),
             language: Value(nextLanguage),
+            restSeconds: Value(nextRestSeconds),
+            restVibration: Value(nextRestVibration),
+            restSound: Value(nextRestSound),
             nutritionistInstructions: Value(nextNutritionistInstructions),
             trainerInstructions: Value(nextTrainerInstructions),
             updatedAt: Value(audit.now),

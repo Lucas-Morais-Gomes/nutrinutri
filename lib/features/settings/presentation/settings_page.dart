@@ -15,6 +15,7 @@ import 'package:nutrinutri/features/settings/presentation/widgets/ai_configurati
 import 'package:nutrinutri/features/settings/presentation/widgets/language_section.dart';
 import 'package:nutrinutri/features/settings/presentation/widgets/profile_section.dart';
 import 'package:nutrinutri/features/settings/presentation/widgets/sync_section.dart';
+import 'package:nutrinutri/features/settings/presentation/widgets/workout_settings_section.dart';
 import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
@@ -208,6 +209,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       onSync: () => unawaited(_handleSync()),
       onOpenLicenses: () => unawaited(_openLicenses()),
       onLanguageChanged: (code) => unawaited(controller.setLanguage(code)),
+      onRestSecondsChanged: (seconds) =>
+          unawaited(controller.setRestSeconds(seconds)),
+      onRestVibrationChanged: (enabled) =>
+          unawaited(controller.setRestVibration(enabled)),
+      onRestSoundChanged: (sound) =>
+          unawaited(controller.setRestSound(sound)),
     );
 
     return PopScope(
@@ -307,6 +314,9 @@ class _SettingsSections extends StatelessWidget {
     required this.onSync,
     required this.onOpenLicenses,
     required this.onLanguageChanged,
+    required this.onRestSecondsChanged,
+    required this.onRestVibrationChanged,
+    required this.onRestSoundChanged,
   });
 
   final SettingsState state;
@@ -321,6 +331,9 @@ class _SettingsSections extends StatelessWidget {
   final VoidCallback onSync;
   final VoidCallback onOpenLicenses;
   final ValueChanged<String?> onLanguageChanged;
+  final ValueChanged<int> onRestSecondsChanged;
+  final ValueChanged<bool> onRestVibrationChanged;
+  final ValueChanged<String> onRestSoundChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -369,6 +382,15 @@ class _SettingsSections extends StatelessWidget {
           activityLevel: state.activityLevel,
           onGenderChanged: onGenderChanged,
           onActivityLevelChanged: onActivityLevelChanged,
+        ),
+        const _SettingsSectionBreak(),
+        WorkoutSettingsSection(
+          restSeconds: state.restSeconds,
+          restVibration: state.restVibration,
+          restSound: state.restSound,
+          onRestSecondsChanged: onRestSecondsChanged,
+          onVibrationChanged: onRestVibrationChanged,
+          onSoundChanged: onRestSoundChanged,
         ),
         const _SettingsSectionBreak(),
         _AboutSection(onOpenLicenses: onOpenLicenses),

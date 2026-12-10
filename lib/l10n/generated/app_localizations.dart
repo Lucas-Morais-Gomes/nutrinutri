@@ -1185,6 +1185,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Water ({amount})'**
   String dashboardWaterEntry(String amount);
+
+  /// No description provided for @navWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get navWorkouts;
+
+  /// No description provided for @workoutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get workoutsTitle;
+
+  /// No description provided for @workoutsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s workout'**
+  String get workoutsToday;
+
+  /// No description provided for @workoutsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All workout sheets'**
+  String get workoutsAll;
+
+  /// No description provided for @workoutsStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start workout'**
+  String get workoutsStart;
+
+  /// No description provided for @workoutsResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume workout'**
+  String get workoutsResume;
+
+  /// No description provided for @workoutsDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard workout'**
+  String get workoutsDiscard;
+
+  /// No description provided for @workoutsActiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Active workout'**
+  String get workoutsActiveTitle;
+
+  /// No description provided for @workoutsLastDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Last done {date}'**
+  String workoutsLastDone(Object date);
+
+  /// No description provided for @workoutsNeverDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Never done'**
+  String get workoutsNeverDone;
+
+  /// No description provided for @workoutsExerciseCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} exercises'**
+  String workoutsExerciseCount(Object count);
+
+  /// No description provided for @workoutsFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish workout'**
+  String get workoutsFinish;
+
+  /// No description provided for @workoutsAbandon.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard workout'**
+  String get workoutsAbandon;
+
+  /// No description provided for @workoutsAbandonConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this workout? Completed sets will not be saved to the diary.'**
+  String get workoutsAbandonConfirm;
+
+  /// No description provided for @workoutsSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {number}'**
+  String workoutsSet(Object number);
+
+  /// No description provided for @workoutsReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps'**
+  String get workoutsReps;
+
+  /// No description provided for @workoutsWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg)'**
+  String get workoutsWeight;
+
+  /// No description provided for @workoutsRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get workoutsRest;
+
+  /// No description provided for @workoutsRestDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest finished'**
+  String get workoutsRestDone;
+
+  /// No description provided for @workoutsSkipRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get workoutsSkipRest;
+
+  /// No description provided for @workoutsEditSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit set'**
+  String get workoutsEditSet;
+
+  /// No description provided for @workoutsApplyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to all sets'**
+  String get workoutsApplyAll;
+
+  /// No description provided for @workoutsUndoEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get workoutsUndoEdit;
+
+  /// No description provided for @workoutsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get workoutsSave;
+
+  /// No description provided for @workoutsCompleteAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete all'**
+  String get workoutsCompleteAll;
+
+  /// No description provided for @workoutsSetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} sets'**
+  String workoutsSetDone(Object done, Object total);
+
+  /// No description provided for @workoutsFinishSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout summary'**
+  String get workoutsFinishSummary;
+
+  /// No description provided for @workoutsElapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Total time'**
+  String get workoutsElapsed;
+
+  /// No description provided for @workoutsCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated calories'**
+  String get workoutsCalories;
+
+  /// No description provided for @workoutsSetsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets completed'**
+  String get workoutsSetsDone;
+
+  /// No description provided for @workoutsConfirmFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get workoutsConfirmFinish;
+
+  /// No description provided for @workoutsCardioNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cardio: {minutes} min after training'**
+  String workoutsCardioNote(Object minutes);
+
+  /// No description provided for @workoutsFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get workoutsFocus;
+
+  /// No description provided for @workoutsExerciseTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String workoutsExerciseTime(Object seconds);
+
+  /// No description provided for @settingsWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get settingsWorkouts;
+
+  /// No description provided for @settingsRestSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Default rest between sets'**
+  String get settingsRestSeconds;
+
+  /// No description provided for @settingsRestSecondsCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom…'**
+  String get settingsRestSecondsCustom;
+
+  /// No description provided for @settingsRestSecondsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String settingsRestSecondsValue(Object seconds);
+
+  /// No description provided for @settingsRestVibration.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate when rest ends'**
+  String get settingsRestVibration;
+
+  /// No description provided for @settingsRestSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound when rest ends'**
+  String get settingsRestSound;
+
+  /// No description provided for @settingsRestSoundNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get settingsRestSoundNone;
+
+  /// No description provided for @settingsRestSoundBeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Beep'**
+  String get settingsRestSoundBeep;
+
+  /// No description provided for @settingsRestSoundBell.
+  ///
+  /// In en, this message translates to:
+  /// **'Bell'**
+  String get settingsRestSoundBell;
+
+  /// No description provided for @settingsRestSoundSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System sound'**
+  String get settingsRestSoundSystem;
+
+  /// No description provided for @settingsRestBackgroundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The rest timer notifies you even with the app closed. Allow notifications and exact alarms so it is not delayed.'**
+  String get settingsRestBackgroundHint;
+
+  /// No description provided for @settingsRestSecondsDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest time (seconds)'**
+  String get settingsRestSecondsDialogTitle;
 }
 
 class _AppLocalizationsDelegate

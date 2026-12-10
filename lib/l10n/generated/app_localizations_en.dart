@@ -633,4 +633,158 @@ class AppLocalizationsEn extends AppLocalizations {
   String dashboardWaterEntry(String amount) {
     return 'Water ($amount)';
   }
+
+  @override
+  String get navWorkouts => 'Workouts';
+
+  @override
+  String get workoutsTitle => 'Workouts';
+
+  @override
+  String get workoutsToday => 'Today\'s workout';
+
+  @override
+  String get workoutsAll => 'All workout sheets';
+
+  @override
+  String get workoutsStart => 'Start workout';
+
+  @override
+  String get workoutsResume => 'Resume workout';
+
+  @override
+  String get workoutsDiscard => 'Discard workout';
+
+  @override
+  String get workoutsActiveTitle => 'Active workout';
+
+  @override
+  String workoutsLastDone(Object date) {
+    return 'Last done $date';
+  }
+
+  @override
+  String get workoutsNeverDone => 'Never done';
+
+  @override
+  String workoutsExerciseCount(Object count) {
+    return '$count exercises';
+  }
+
+  @override
+  String get workoutsFinish => 'Finish workout';
+
+  @override
+  String get workoutsAbandon => 'Discard workout';
+
+  @override
+  String get workoutsAbandonConfirm =>
+      'Discard this workout? Completed sets will not be saved to the diary.';
+
+  @override
+  String workoutsSet(Object number) {
+    return 'Set $number';
+  }
+
+  @override
+  String get workoutsReps => 'Reps';
+
+  @override
+  String get workoutsWeight => 'Weight (kg)';
+
+  @override
+  String get workoutsRest => 'Rest';
+
+  @override
+  String get workoutsRestDone => 'Rest finished';
+
+  @override
+  String get workoutsSkipRest => 'Skip';
+
+  @override
+  String get workoutsEditSet => 'Edit set';
+
+  @override
+  String get workoutsApplyAll => 'Apply to all sets';
+
+  @override
+  String get workoutsUndoEdit => 'Undo';
+
+  @override
+  String get workoutsSave => 'Save';
+
+  @override
+  String get workoutsCompleteAll => 'Complete all';
+
+  @override
+  String workoutsSetDone(Object done, Object total) {
+    return '$done of $total sets';
+  }
+
+  @override
+  String get workoutsFinishSummary => 'Workout summary';
+
+  @override
+  String get workoutsElapsed => 'Total time';
+
+  @override
+  String get workoutsCalories => 'Estimated calories';
+
+  @override
+  String get workoutsSetsDone => 'Sets completed';
+
+  @override
+  String get workoutsConfirmFinish => 'Confirm';
+
+  @override
+  String workoutsCardioNote(Object minutes) {
+    return 'Cardio: $minutes min after training';
+  }
+
+  @override
+  String get workoutsFocus => 'Focus';
+
+  @override
+  String workoutsExerciseTime(Object seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get settingsWorkouts => 'Workouts';
+
+  @override
+  String get settingsRestSeconds => 'Default rest between sets';
+
+  @override
+  String get settingsRestSecondsCustom => 'Custom…';
+
+  @override
+  String settingsRestSecondsValue(Object seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get settingsRestVibration => 'Vibrate when rest ends';
+
+  @override
+  String get settingsRestSound => 'Sound when rest ends';
+
+  @override
+  String get settingsRestSoundNone => 'None';
+
+  @override
+  String get settingsRestSoundBeep => 'Beep';
+
+  @override
+  String get settingsRestSoundBell => 'Bell';
+
+  @override
+  String get settingsRestSoundSystem => 'System sound';
+
+  @override
+  String get settingsRestBackgroundHint =>
+      'The rest timer notifies you even with the app closed. Allow notifications and exact alarms so it is not delayed.';
+
+  @override
+  String get settingsRestSecondsDialogTitle => 'Rest time (seconds)';
 }
