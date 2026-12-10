@@ -81,6 +81,15 @@ class AppSettings extends Table with AuditColumns {
   /// UI language override ('en', 'pt'). Null means follow the system locale.
   TextColumn get language => text().nullable()();
 
+  /// Default rest between workout sets, in seconds.
+  IntColumn get restSeconds => integer().withDefault(const Constant(60))();
+
+  /// Whether the rest-finished notification vibrates.
+  BoolColumn get restVibration => boolean().withDefault(const Constant(true))();
+
+  /// Rest-finished notification sound key (none/beep/bell/system).
+  TextColumn get restSound => text().withDefault(const Constant('beep'))();
+
   /// Optional user-supplied guidance appended on top of the built-in
   /// nutritionist (food analysis) instructions.  The default behaviour and the
   /// strict-JSON response contract stay hardcoded; this only adds extra
@@ -105,6 +114,97 @@ class LocalPrefs extends Table {
   Set<Column> get primaryKey => {key};
 }
 
+@DataClassName('WorkoutPlanRow')
+class WorkoutPlans extends Table with AuditColumns {
+  TextColumn get id => text()();
+  TextColumn get title => text()();
+  TextColumn get instructor => text().nullable()();
+
+  /// Comma-separated weekdays, 1 = Monday ... 7 = Sunday.
+  TextColumn get weekdays => text()();
+  TextColumn get coverAsset => text().nullable()();
+  IntColumn get seedVersion => integer().withDefault(const Constant(1))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('WorkoutExerciseRow')
+class WorkoutExercises extends Table with AuditColumns {
+  TextColumn get id => text()();
+  TextColumn get planId => text()();
+  IntColumn get position => integer()();
+  TextColumn get name => text()();
+  TextColumn get muscleGroup => text().nullable()();
+  TextColumn get photoAsset => text().nullable()();
+  TextColumn get previewAsset => text().nullable()();
+
+  /// Null means "use the default from settings".
+  IntColumn get restSeconds => integer().nullable()();
+  RealColumn get met => real().nullable()();
+  TextColumn get notes => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('WorkoutExerciseSetRow')
+class WorkoutExerciseSets extends Table {
+  TextColumn get id => text()();
+  TextColumn get exerciseId => text()();
+  IntColumn get position => integer()();
+  IntColumn get seedReps => integer()();
+  RealColumn get seedWeightKg => real()();
+  IntColumn get lastReps => integer()();
+  RealColumn get lastWeightKg => real()();
+  IntColumn get durationSeconds => integer().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('WorkoutSessionRow')
+class WorkoutSessions extends Table with AuditColumns {
+  TextColumn get id => text()();
+  TextColumn get planId => text()();
+  IntColumn get startedAt => integer()();
+  IntColumn get finishedAt => integer().nullable()();
+
+  /// WorkoutSessionStatus.index
+  IntColumn get status => integer()();
+  TextColumn get diaryEntryId => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('WorkoutSetRecordRow')
+class WorkoutSetRecords extends Table {
+  TextColumn get id => text()();
+  TextColumn get sessionId => text()();
+  TextColumn get exerciseId => text()();
+  IntColumn get setPosition => integer()();
+  IntColumn get reps => integer()();
+  RealColumn get weightKg => real()();
+  IntColumn get completedAt => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('WorkoutRestStateRow')
+class WorkoutRestStates extends Table {
+  TextColumn get sessionId => text()();
+  TextColumn get exerciseId => text()();
+  IntColumn get setPosition => integer()();
+  IntColumn get endsAt => integer()();
+  TextColumn get channelId => text()();
+
+  @override
+  Set<Column> get primaryKey => {sessionId};
+}
+
+
 @DriftDatabase(
   tables: [
     DiaryEntries,
@@ -113,6 +213,12 @@ class LocalPrefs extends Table {
     MetricGoals,
     AppSettings,
     LocalPrefs,
+    WorkoutPlans,
+    WorkoutExercises,
+    WorkoutExerciseSets,
+    WorkoutSessions,
+    WorkoutSetRecords,
+    WorkoutRestStates,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -133,7 +239,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -157,6 +263,17 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 6) {
         await m.addColumn(diaryEntries, diaryEntries.ingredientsJson);
+      }
+      if (from < 7) {
+        await m.addColumn(appSettings, appSettings.restSeconds);
+        await m.addColumn(appSettings, appSettings.restVibration);
+        await m.addColumn(appSettings, appSettings.restSound);
+        await m.createTable(workoutPlans);
+        await m.createTable(workoutExercises);
+        await m.createTable(workoutExerciseSets);
+        await m.createTable(workoutSessions);
+        await m.createTable(workoutSetRecords);
+        await m.createTable(workoutRestStates);
       }
     },
   );

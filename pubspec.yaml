@@ -71,10 +71,8 @@ flutter:
   generate: true
 
   assets:
-    - assets/images/nutrinutri.svg
-    - assets/images/nutrinutri.png
-    - assets/images/nutrinutri-frame.svg
-    - assets/images/nutrinutri-frame.png
+    - assets/images/
     # Outfit font, bundled so the screenshot harness renders text offline
     # (google_fonts loads these instead of fetching over the network).
     - assets/google_fonts/
+    - assets/workouts/

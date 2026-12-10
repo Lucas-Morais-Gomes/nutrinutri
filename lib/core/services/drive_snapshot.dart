@@ -45,7 +45,8 @@ class DriveSnapshot {
   /// v4 added the optional `nutritionistInstructions` and
   /// `trainerInstructions` fields to appSettings.
   /// v5 added the optional `ingredientsJson` field to diary entry rows.
-  static const int version = 5;
+  /// v6 added the workout rest settings to appSettings.
+  static const int version = 6;
 
   final Map<String, SyncedDiaryEntry> diaryEntries; // id -> row + metrics
   final SyncedUserProfile? userProfile; // id == 1
