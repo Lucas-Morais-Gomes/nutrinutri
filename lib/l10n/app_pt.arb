@@ -192,6 +192,7 @@
   "workoutsLastDone": "Última execução {date}",
   "workoutsNeverDone": "Nunca executada",
   "workoutsExerciseCount": "{count} exercícios",
+  "workoutsSetsCount": "{count} séries",
   "workoutsFinish": "Finalizar treino",
   "workoutsAbandon": "Descartar treino",
   "workoutsAbandonConfirm": "Descartar este treino? As séries concluídas não serão registradas no diário.",

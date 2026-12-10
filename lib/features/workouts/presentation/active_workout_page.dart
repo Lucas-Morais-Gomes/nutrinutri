@@ -289,15 +289,23 @@ class _ExerciseCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Container(
-                width: 56,
-                height: 56,
-                decoration: BoxDecoration(
-                  color: colors.surface,
-                  borderRadius: BorderRadius.circular(14),
+              GestureDetector(
+                key: ValueKey('exercise-media-${exercise.id}'),
+                onTap: () => showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  builder: (context) => _ExerciseMediaSheet(exercise: exercise),
                 ),
-                clipBehavior: Clip.antiAlias,
-                child: _ExerciseThumbnail(exercise: exercise),
+                child: Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    color: colors.surface,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: _ExerciseThumbnail(exercise: exercise),
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -365,10 +373,12 @@ class _ExerciseThumbnail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    if (exercise.photoAsset != null) {
+    final asset = exercise.previewAsset ?? exercise.photoAsset;
+    if (asset != null) {
       return Image.asset(
-        exercise.photoAsset!,
+        asset,
         fit: BoxFit.cover,
+        gaplessPlayback: true,
         errorBuilder: (_, _, _) => _icon(colors),
       );
     }
@@ -380,6 +390,96 @@ class _ExerciseThumbnail extends StatelessWidget {
       muscleIcon(exercise.muscleGroup),
       color: colors.primary,
       size: 28,
+    );
+  }
+}
+
+/// Larger animated preview of the exercise, opened from the thumbnail.
+class _ExerciseMediaSheet extends StatelessWidget {
+  const _ExerciseMediaSheet({required this.exercise});
+
+  final WorkoutExercise exercise;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final l10n = AppLocalizations.of(context);
+    final asset = exercise.previewAsset ?? exercise.photoAsset;
+
+    return SafeArea(
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                exercise.name,
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const Gap(4),
+              Text(
+                l10n.workoutsSetsCount(exercise.sets.length),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
+              ),
+              const Gap(16),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxHeight: 320),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: asset == null
+                        ? Container(
+                            color: colors.surfaceContainerHighest,
+                            child: Icon(
+                              muscleIcon(exercise.muscleGroup),
+                              size: 64,
+                              color: colors.primary,
+                            ),
+                          )
+                        : Image.asset(
+                            asset,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, _, _) => Container(
+                              color: colors.surfaceContainerHighest,
+                              child: Icon(
+                                muscleIcon(exercise.muscleGroup),
+                                size: 64,
+                                color: colors.primary,
+                              ),
+                            ),
+                          ),
+                  ),
+                ),
+              ),
+              if (exercise.notes != null) ...[
+                const Gap(12),
+                Text(
+                  exercise.notes!,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+              const Gap(16),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: Text(l10n.close),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -1252,6 +1252,12 @@ abstract class AppLocalizations {
   /// **'{count} exercises'**
   String workoutsExerciseCount(Object count);
 
+  /// No description provided for @workoutsSetsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sets'**
+  String workoutsSetsCount(Object count);
+
   /// No description provided for @workoutsFinish.
   ///
   /// In en, this message translates to:

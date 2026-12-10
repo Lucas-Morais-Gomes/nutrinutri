@@ -672,6 +672,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String workoutsSetsCount(Object count) {
+    return '$count sets';
+  }
+
+  @override
   String get workoutsFinish => 'Finish workout';
 
   @override

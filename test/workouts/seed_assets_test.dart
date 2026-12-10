@@ -31,8 +31,8 @@ void main() {
           );
         }
         for (final asset in [exercise.photoAsset, exercise.previewAsset]) {
-          if (asset == null) continue;
-          final bytes = await rootBundle.load(asset);
+          expect(asset, isNotNull, reason: '${exercise.name} sem mídia');
+          final bytes = await rootBundle.load(asset!);
           expect(bytes.lengthInBytes, greaterThan(0), reason: asset);
         }
       }

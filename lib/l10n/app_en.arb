@@ -419,6 +419,7 @@
   "workoutsLastDone": "Last done {date}",
   "workoutsNeverDone": "Never done",
   "workoutsExerciseCount": "{count} exercises",
+  "workoutsSetsCount": "{count} sets",
   "workoutsFinish": "Finish workout",
   "workoutsAbandon": "Discard workout",
   "workoutsAbandonConfirm": "Discard this workout? Completed sets will not be saved to the diary.",

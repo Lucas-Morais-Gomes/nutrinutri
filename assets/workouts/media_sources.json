@@ -1,0 +1,302 @@
+{
+  "abdominal-maquina": {
+    "bytes": 35966,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Abdominal na máquina",
+    "slug": "abdominal-maquina",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Ab_Crunch_Machine",
+    "title": "Ab Crunch Machine"
+  },
+  "agachamento-smith": {
+    "bytes": 35100,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Agachamento no Smith",
+    "slug": "agachamento-smith",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Smith_Machine_Squat",
+    "title": "Smith Machine Squat"
+  },
+  "cadeira-extensora-a": {
+    "bytes": 36530,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Cadeira extensora",
+    "slug": "cadeira-extensora-a",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Leg_Extensions",
+    "title": "Leg Extensions"
+  },
+  "cadeira-extensora-b": {
+    "bytes": 36530,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Cadeira extensora",
+    "slug": "cadeira-extensora-b",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Leg_Extensions",
+    "title": "Leg Extensions"
+  },
+  "cadeira-flexora-a": {
+    "bytes": 46572,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Cadeira flexora",
+    "slug": "cadeira-flexora-a",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Seated_Leg_Curl",
+    "title": "Seated Leg Curl"
+  },
+  "cadeira-flexora-b": {
+    "bytes": 46572,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Cadeira flexora",
+    "slug": "cadeira-flexora-b",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Seated_Leg_Curl",
+    "title": "Seated Leg Curl"
+  },
+  "crucifixo-inverso-maquina": {
+    "bytes": 35200,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Crucifixo inverso na máquina",
+    "slug": "crucifixo-inverso-maquina",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Reverse_Machine_Flyes",
+    "title": "Reverse Machine Flyes"
+  },
+  "crucifixo-maquina": {
+    "bytes": 41718,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Crucifixo na máquina",
+    "slug": "crucifixo-maquina",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Butterfly",
+    "title": "Butterfly (pec deck)"
+  },
+  "desenvolvimento-maquina": {
+    "bytes": 31956,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Desenvolvimento na máquina",
+    "slug": "desenvolvimento-maquina",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Machine_Shoulder_Military_Press",
+    "title": "Machine Shoulder (Military) Press"
+  },
+  "elevacao-lateral-a": {
+    "bytes": 21736,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Elevação lateral",
+    "slug": "elevacao-lateral-a",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Side_Lateral_Raise",
+    "title": "Side Lateral Raise"
+  },
+  "elevacao-lateral-b": {
+    "bytes": 21736,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Elevação lateral",
+    "slug": "elevacao-lateral-b",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Side_Lateral_Raise",
+    "title": "Side Lateral Raise"
+  },
+  "leg-press-45": {
+    "bytes": 38808,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Leg press 45°",
+    "slug": "leg-press-45",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Leg_Press",
+    "title": "Leg Press"
+  },
+  "mesa-flexora": {
+    "bytes": 33778,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Mesa flexora",
+    "slug": "mesa-flexora",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Lying_Leg_Curls",
+    "title": "Lying Leg Curls"
+  },
+  "panturrilha-em-pe": {
+    "bytes": 22468,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Panturrilha em pé",
+    "slug": "panturrilha-em-pe",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Standing_Calf_Raises",
+    "title": "Standing Calf Raises"
+  },
+  "panturrilha-sentada": {
+    "bytes": 20172,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Panturrilha sentada",
+    "slug": "panturrilha-sentada",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Seated_Calf_Raise",
+    "title": "Seated Calf Raise"
+  },
+  "prancha": {
+    "bytes": 18902,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Prancha",
+    "slug": "prancha",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Plank",
+    "title": "Plank"
+  },
+  "pulldown-bracos-estendidos": {
+    "bytes": 23592,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Pulldown com braços estendidos",
+    "slug": "pulldown-bracos-estendidos",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Straight-Arm_Pulldown",
+    "title": "Straight-Arm Pulldown"
+  },
+  "puxada-frontal-aberta": {
+    "bytes": 31786,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Puxada frontal pegada aberta confortável",
+    "slug": "puxada-frontal-aberta",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Wide-Grip_Lat_Pulldown",
+    "title": "Wide-Grip Lat Pulldown"
+  },
+  "puxada-frontal-neutra": {
+    "bytes": 25440,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Puxada frontal neutra",
+    "slug": "puxada-frontal-neutra",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Close-Grip_Front_Lat_Pulldown",
+    "title": "Close-Grip Front Lat Pulldown"
+  },
+  "remada-articulada": {
+    "bytes": 30170,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Remada articulada",
+    "slug": "remada-articulada",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Smith_Machine_Bent_Over_Row",
+    "title": "Smith Machine Bent Over Row"
+  },
+  "remada-baixa": {
+    "bytes": 25662,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Remada baixa",
+    "slug": "remada-baixa",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Seated_Cable_Rows",
+    "title": "Seated Cable Rows"
+  },
+  "remada-unilateral": {
+    "bytes": 31794,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Remada unilateral",
+    "slug": "remada-unilateral",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/One-Arm_Dumbbell_Row",
+    "title": "One-Arm Dumbbell Row"
+  },
+  "rosca-alternada": {
+    "bytes": 21836,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Rosca alternada",
+    "slug": "rosca-alternada",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Dumbbell_Alternate_Bicep_Curl",
+    "title": "Dumbbell Alternate Bicep Curl"
+  },
+  "rosca-direta": {
+    "bytes": 22072,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Rosca direta",
+    "slug": "rosca-direta",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Barbell_Curl",
+    "title": "Barbell Curl"
+  },
+  "rosca-martelo": {
+    "bytes": 19206,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Rosca martelo",
+    "slug": "rosca-martelo",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Hammer_Curls",
+    "title": "Hammer Curls"
+  },
+  "supino-inclinado-halteres": {
+    "bytes": 23410,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Supino inclinado com halteres",
+    "slug": "supino-inclinado-halteres",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Incline_Dumbbell_Press",
+    "title": "Incline Dumbbell Press"
+  },
+  "supino-inclinado-maquina": {
+    "bytes": 36986,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Supino inclinado máquina",
+    "slug": "supino-inclinado-maquina",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Smith_Machine_Incline_Bench_Press",
+    "title": "Smith Machine Incline Bench Press"
+  },
+  "supino-reto-maquina": {
+    "bytes": 36644,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Supino reto máquina",
+    "slug": "supino-reto-maquina",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Machine_Bench_Press",
+    "title": "Machine Bench Press"
+  },
+  "triceps-corda": {
+    "bytes": 36168,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Tríceps corda",
+    "slug": "triceps-corda",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Triceps_Pushdown_-_Rope_Attachment",
+    "title": "Triceps Pushdown - Rope Attachment"
+  },
+  "triceps-polia": {
+    "bytes": 31334,
+    "creator": "free-exercise-db (Unlicense / domínio público)",
+    "license": "Unlicense",
+    "license_url": "https://unlicense.org",
+    "name": "Tríceps na polia",
+    "slug": "triceps-polia",
+    "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Triceps_Pushdown",
+    "title": "Triceps Pushdown"
+  }
+}

@@ -4,7 +4,9 @@
     {
       "id": "ficha-a",
       "title": "Ficha A — Peito, ombros e tríceps",
-      "weekdays": [1],
+      "weekdays": [
+        1
+      ],
       "focus": "Desenvolver peitoral e largura dos ombros.",
       "cardio": "20 min de esteira ou bicicleta após a musculação.",
       "exercises": [
@@ -13,63 +15,119 @@
           "name": "Supino reto máquina",
           "muscleGroup": "peito",
           "sets": [
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 }
-          ]
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/supino-reto-maquina-photo.webp",
+          "previewAsset": "assets/workouts/supino-reto-maquina-preview.webp"
         },
         {
           "id": "supino-inclinado-halteres",
           "name": "Supino inclinado com halteres",
           "muscleGroup": "peito",
           "sets": [
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 }
-          ]
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/supino-inclinado-halteres-photo.webp",
+          "previewAsset": "assets/workouts/supino-inclinado-halteres-preview.webp"
         },
         {
           "id": "crucifixo-maquina",
           "name": "Crucifixo na máquina",
           "muscleGroup": "peito",
           "sets": [
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 }
-          ]
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/crucifixo-maquina-photo.webp",
+          "previewAsset": "assets/workouts/crucifixo-maquina-preview.webp"
         },
         {
           "id": "desenvolvimento-maquina",
           "name": "Desenvolvimento na máquina",
           "muscleGroup": "ombros",
           "sets": [
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 }
-          ]
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/desenvolvimento-maquina-photo.webp",
+          "previewAsset": "assets/workouts/desenvolvimento-maquina-preview.webp"
         },
         {
           "id": "elevacao-lateral-a",
           "name": "Elevação lateral",
           "muscleGroup": "ombros",
           "sets": [
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 }
-          ]
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/elevacao-lateral-a-photo.webp",
+          "previewAsset": "assets/workouts/elevacao-lateral-a-preview.webp"
         },
         {
           "id": "triceps-corda",
           "name": "Tríceps corda",
           "muscleGroup": "triceps",
           "sets": [
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 }
-          ]
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/triceps-corda-photo.webp",
+          "previewAsset": "assets/workouts/triceps-corda-preview.webp"
         }
       ]
     },
     {
       "id": "ficha-b",
       "title": "Ficha B — Pernas A",
-      "weekdays": [2],
+      "weekdays": [
+        2
+      ],
       "focus": "Desenvolver quadríceps, posteriores e panturrilhas.",
       "exercises": [
         {
@@ -77,55 +135,106 @@
           "name": "Leg press 45°",
           "muscleGroup": "pernas",
           "sets": [
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 }
-          ]
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/leg-press-45-photo.webp",
+          "previewAsset": "assets/workouts/leg-press-45-preview.webp"
         },
         {
           "id": "cadeira-extensora-a",
           "name": "Cadeira extensora",
           "muscleGroup": "pernas",
           "sets": [
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 }
-          ]
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/cadeira-extensora-a-photo.webp",
+          "previewAsset": "assets/workouts/cadeira-extensora-a-preview.webp"
         },
         {
           "id": "mesa-flexora",
           "name": "Mesa flexora",
           "muscleGroup": "pernas",
           "sets": [
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 }
-          ]
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/mesa-flexora-photo.webp",
+          "previewAsset": "assets/workouts/mesa-flexora-preview.webp"
         },
         {
           "id": "cadeira-flexora-a",
           "name": "Cadeira flexora",
           "muscleGroup": "pernas",
           "sets": [
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 }
-          ]
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/cadeira-flexora-a-photo.webp",
+          "previewAsset": "assets/workouts/cadeira-flexora-a-preview.webp"
         },
         {
           "id": "panturrilha-sentada",
           "name": "Panturrilha sentada",
           "muscleGroup": "panturrilha",
           "sets": [
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 }
-          ]
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/panturrilha-sentada-photo.webp",
+          "previewAsset": "assets/workouts/panturrilha-sentada-preview.webp"
         }
       ]
     },
     {
       "id": "ficha-c",
       "title": "Ficha C — Costas e bíceps",
-      "weekdays": [3],
+      "weekdays": [
+        3
+      ],
       "focus": "Desenvolver a largura das costas, melhorar a postura e aumentar o volume dos bíceps.",
       "cardio": "20–25 min de caminhada rápida ou bicicleta após o treino.",
       "exercises": [
@@ -134,72 +243,136 @@
           "name": "Puxada frontal pegada aberta confortável",
           "muscleGroup": "costas",
           "sets": [
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 }
-          ]
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/puxada-frontal-aberta-photo.webp",
+          "previewAsset": "assets/workouts/puxada-frontal-aberta-preview.webp"
         },
         {
           "id": "remada-baixa",
           "name": "Remada baixa",
           "muscleGroup": "costas",
           "sets": [
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 }
-          ]
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/remada-baixa-photo.webp",
+          "previewAsset": "assets/workouts/remada-baixa-preview.webp"
         },
         {
           "id": "remada-articulada",
           "name": "Remada articulada",
           "muscleGroup": "costas",
           "sets": [
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 }
-          ]
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/remada-articulada-photo.webp",
+          "previewAsset": "assets/workouts/remada-articulada-preview.webp"
         },
         {
           "id": "pulldown-bracos-estendidos",
           "name": "Pulldown com braços estendidos",
           "muscleGroup": "costas",
           "sets": [
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 }
-          ]
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/pulldown-bracos-estendidos-photo.webp",
+          "previewAsset": "assets/workouts/pulldown-bracos-estendidos-preview.webp"
         },
         {
           "id": "crucifixo-inverso-maquina",
           "name": "Crucifixo inverso na máquina",
           "muscleGroup": "ombros",
           "sets": [
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 }
-          ]
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/crucifixo-inverso-maquina-photo.webp",
+          "previewAsset": "assets/workouts/crucifixo-inverso-maquina-preview.webp"
         },
         {
           "id": "rosca-direta",
           "name": "Rosca direta",
           "muscleGroup": "biceps",
           "sets": [
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 }
-          ]
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/rosca-direta-photo.webp",
+          "previewAsset": "assets/workouts/rosca-direta-preview.webp"
         },
         {
           "id": "rosca-martelo",
           "name": "Rosca martelo",
           "muscleGroup": "biceps",
           "sets": [
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 }
-          ]
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/rosca-martelo-photo.webp",
+          "previewAsset": "assets/workouts/rosca-martelo-preview.webp"
         }
       ]
     },
     {
       "id": "ficha-d",
       "title": "Ficha D — Pernas B + abdômen",
-      "weekdays": [4],
+      "weekdays": [
+        4
+      ],
       "focus": "Manter o desenvolvimento das pernas e fortalecer o abdômen.",
       "exercises": [
         {
@@ -207,64 +380,123 @@
           "name": "Agachamento no Smith",
           "muscleGroup": "pernas",
           "sets": [
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 }
-          ]
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/agachamento-smith-photo.webp",
+          "previewAsset": "assets/workouts/agachamento-smith-preview.webp"
         },
         {
           "id": "cadeira-extensora-b",
           "name": "Cadeira extensora",
           "muscleGroup": "pernas",
           "sets": [
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 }
-          ]
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/cadeira-extensora-b-photo.webp",
+          "previewAsset": "assets/workouts/cadeira-extensora-b-preview.webp"
         },
         {
           "id": "cadeira-flexora-b",
           "name": "Cadeira flexora",
           "muscleGroup": "pernas",
           "sets": [
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 }
-          ]
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/cadeira-flexora-b-photo.webp",
+          "previewAsset": "assets/workouts/cadeira-flexora-b-preview.webp"
         },
         {
           "id": "panturrilha-em-pe",
           "name": "Panturrilha em pé",
           "muscleGroup": "panturrilha",
           "sets": [
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 }
-          ]
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/panturrilha-em-pe-photo.webp",
+          "previewAsset": "assets/workouts/panturrilha-em-pe-preview.webp"
         },
         {
           "id": "abdominal-maquina",
           "name": "Abdominal na máquina",
           "muscleGroup": "abdomen",
           "sets": [
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 }
-          ]
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/abdominal-maquina-photo.webp",
+          "previewAsset": "assets/workouts/abdominal-maquina-preview.webp"
         },
         {
           "id": "prancha",
           "name": "Prancha",
           "muscleGroup": "abdomen",
           "sets": [
-            { "durationSeconds": 30, "weightKg": 0 },
-            { "durationSeconds": 30, "weightKg": 0 }
-          ]
+            {
+              "durationSeconds": 30,
+              "weightKg": 0
+            },
+            {
+              "durationSeconds": 30,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/prancha-photo.webp",
+          "previewAsset": "assets/workouts/prancha-preview.webp"
         }
       ]
     },
     {
       "id": "ficha-e",
       "title": "Ficha E — Superior B",
-      "weekdays": [5],
+      "weekdays": [
+        5
+      ],
       "focus": "Dar um segundo estímulo para peito e costas e reforçar ombros e braços.",
       "cardio": "20 min de esteira com caminhada rápida após a musculação.",
       "exercises": [
@@ -273,57 +505,114 @@
           "name": "Supino inclinado máquina",
           "muscleGroup": "peito",
           "sets": [
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 }
-          ]
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/supino-inclinado-maquina-photo.webp",
+          "previewAsset": "assets/workouts/supino-inclinado-maquina-preview.webp"
         },
         {
           "id": "puxada-frontal-neutra",
           "name": "Puxada frontal neutra",
           "muscleGroup": "costas",
           "sets": [
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 }
-          ]
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/puxada-frontal-neutra-photo.webp",
+          "previewAsset": "assets/workouts/puxada-frontal-neutra-preview.webp"
         },
         {
           "id": "remada-unilateral",
           "name": "Remada unilateral",
           "muscleGroup": "costas",
           "sets": [
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 }
-          ]
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/remada-unilateral-photo.webp",
+          "previewAsset": "assets/workouts/remada-unilateral-preview.webp"
         },
         {
           "id": "elevacao-lateral-b",
           "name": "Elevação lateral",
           "muscleGroup": "ombros",
           "sets": [
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 }
-          ]
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/elevacao-lateral-b-photo.webp",
+          "previewAsset": "assets/workouts/elevacao-lateral-b-preview.webp"
         },
         {
           "id": "triceps-polia",
           "name": "Tríceps na polia",
           "muscleGroup": "triceps",
           "sets": [
-            { "reps": 15, "weightKg": 0 },
-            { "reps": 15, "weightKg": 0 }
-          ]
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/triceps-polia-photo.webp",
+          "previewAsset": "assets/workouts/triceps-polia-preview.webp"
         },
         {
           "id": "rosca-alternada",
           "name": "Rosca alternada",
           "muscleGroup": "biceps",
           "sets": [
-            { "reps": 12, "weightKg": 0 },
-            { "reps": 12, "weightKg": 0 }
-          ]
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "photoAsset": "assets/workouts/rosca-alternada-photo.webp",
+          "previewAsset": "assets/workouts/rosca-alternada-preview.webp"
         }
       ]
     }

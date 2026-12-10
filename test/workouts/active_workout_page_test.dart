@@ -119,6 +119,18 @@ void main() {
     expect(find.textContaining('20 kg'), findsWidgets);
   });
 
+  testWidgets('toque na miniatura abre a prévia do exercício', (tester) async {
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('exercise-media-ficha-b::remada')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Remada alta'), findsNWidgets(2));
+    expect(find.text('2 séries'), findsOneWidget);
+    expect(find.text('Fechar'), findsOneWidget);
+  });
+
   testWidgets('finalizar mostra o resumo do treino', (tester) async {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
