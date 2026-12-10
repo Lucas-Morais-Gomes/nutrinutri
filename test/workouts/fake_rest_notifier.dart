@@ -20,6 +20,8 @@ class ScheduledRest {
 class FakeRestNotifier implements RestNotifier {
   final List<ScheduledRest> scheduled = [];
   bool cancelled = false;
+  bool failSchedule = false;
+  bool failCancel = false;
 
   @override
   Future<void> schedule({
@@ -29,6 +31,7 @@ class FakeRestNotifier implements RestNotifier {
     required String title,
     required String body,
   }) async {
+    if (failSchedule) throw StateError('sem permissão de notificação');
     cancelled = false;
     scheduled.add(
       ScheduledRest(
@@ -43,6 +46,7 @@ class FakeRestNotifier implements RestNotifier {
 
   @override
   Future<void> cancel() async {
+    if (failCancel) throw StateError('sem permissão de notificação');
     cancelled = true;
   }
 }

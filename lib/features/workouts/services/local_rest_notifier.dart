@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:nutrinutri/features/workouts/services/rest_notifier.dart';
@@ -16,29 +16,36 @@ class LocalRestNotifier implements RestNotifier {
 
   final FlutterLocalNotificationsPlugin _plugin;
   bool _initialized = false;
-  bool _askedForExactAlarms = false;
 
   Future<void> initialize() async {
     if (_initialized || kIsWeb) return;
+    // Tenta uma única vez: se o aparelho recusar, o treino continua sem
+    // notificação em vez de repetir o erro a cada série.
+    _initialized = true;
 
-    tzdata.initializeTimeZones();
     try {
+      tzdata.initializeTimeZones();
       final zone = await FlutterTimezone.getLocalTimezone();
       tz.setLocalLocation(tz.getLocation(zone.identifier));
-    } catch (_) {
-      // Keep the default UTC location; the notification still fires, only the
-      // wall-clock conversion can be off in exotic zones.
+    } catch (error) {
+      debugPrint('NutriNutri: fuso horário indisponível: $error');
     }
 
-    await _plugin.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-      ),
-    );
+    try {
+      await _plugin.initialize(
+        settings: const InitializationSettings(
+          android: AndroidInitializationSettings('ic_stat_rest'),
+        ),
+      );
+    } catch (error) {
+      debugPrint('NutriNutri: notificações indisponíveis: $error');
+    }
 
-    final android = _android();
-    await android?.requestNotificationsPermission();
-    _initialized = true;
+    try {
+      await _android()?.requestNotificationsPermission();
+    } catch (error) {
+      debugPrint('NutriNutri: permissão de notificação recusada: $error');
+    }
   }
 
   @override
@@ -52,56 +59,53 @@ class LocalRestNotifier implements RestNotifier {
     if (kIsWeb) return;
     await initialize();
 
-    final android = _android();
-    if (!_askedForExactAlarms) {
-      _askedForExactAlarms = true;
-      try {
-        await android?.requestExactAlarmsPermission();
-      } catch (_) {
-        // Fall back to inexact scheduling below.
-      }
-    }
-
-    final channel = _channel(sound, vibration);
-    await android?.createNotificationChannel(channel);
-
-    final details = NotificationDetails(
-      android: AndroidNotificationDetails(
-        channel.id,
-        channel.name,
-        channelDescription: channel.description,
-        importance: Importance.high,
-        priority: Priority.high,
-        playSound: sound != 'none',
-        sound: _sound(sound),
-        enableVibration: vibration,
-        vibrationPattern: vibration
-            ? Int64List.fromList([0, 400, 200, 400])
-            : null,
-        category: AndroidNotificationCategory.alarm,
-      ),
-    );
-
-    final scheduledDate = tz.TZDateTime.from(endsAt, tz.local);
     try {
-      await _plugin.zonedSchedule(
-        id: notificationId,
-        title: title,
-        body: body,
-        scheduledDate: scheduledDate,
-        notificationDetails: details,
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      final android = _android();
+      final channel = _channel(sound, vibration);
+      await android?.createNotificationChannel(channel);
+
+      final details = NotificationDetails(
+        android: AndroidNotificationDetails(
+          channel.id,
+          channel.name,
+          channelDescription: channel.description,
+          importance: Importance.high,
+          priority: Priority.high,
+          playSound: sound != 'none',
+          sound: _sound(sound),
+          enableVibration: vibration,
+          vibrationPattern: vibration
+              ? Int64List.fromList([0, 400, 200, 400])
+              : null,
+          category: AndroidNotificationCategory.alarm,
+        ),
       );
-    } catch (_) {
-      // Exact alarms can be denied on Android 12+. An inexact alarm still
-      // notifies the user, possibly a little late.
-      await _plugin.zonedSchedule(
-        id: notificationId,
-        title: title,
-        body: body,
-        scheduledDate: scheduledDate,
-        notificationDetails: details,
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+
+      final scheduledDate = tz.TZDateTime.from(endsAt, tz.local);
+      try {
+        await _plugin.zonedSchedule(
+          id: notificationId,
+          title: title,
+          body: body,
+          scheduledDate: scheduledDate,
+          notificationDetails: details,
+          androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        );
+      } catch (_) {
+        // Exact alarms can be denied on Android 12+. An inexact alarm still
+        // notifies the user, possibly a little late.
+        await _plugin.zonedSchedule(
+          id: notificationId,
+          title: title,
+          body: body,
+          scheduledDate: scheduledDate,
+          notificationDetails: details,
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        );
+      }
+    } catch (error) {
+      debugPrint(
+        'NutriNutri: não consegui agendar o aviso de descanso: $error',
       );
     }
   }
@@ -109,8 +113,12 @@ class LocalRestNotifier implements RestNotifier {
   @override
   Future<void> cancel() async {
     if (kIsWeb) return;
-    await initialize();
-    await _plugin.cancel(id: notificationId);
+    try {
+      await initialize();
+      await _plugin.cancel(id: notificationId);
+    } catch (error) {
+      debugPrint('NutriNutri: não consegui cancelar o aviso: $error');
+    }
   }
 
   AndroidFlutterLocalNotificationsPlugin? _android() {

@@ -101,6 +101,36 @@ void main() {
     },
   );
 
+  test('marcar série funciona mesmo sem permissão de notificação', () async {
+    rest.failSchedule = true;
+    await controller().load('ficha-b');
+
+    await controller().checkSet('ficha-b::remada', 0);
+
+    expect(state().records, hasLength(1));
+    expect(state().isSetDone('ficha-b::remada', 0), isTrue);
+    expect(state().restEndsAt, DateTime(2026, 12, 10, 10, 1));
+    expect(rest.scheduled, isEmpty);
+  });
+
+  test(
+    'descartar treino funciona mesmo sem permissão de notificação',
+    () async {
+      await controller().load('ficha-b');
+      await controller().checkSet('ficha-b::remada', 0);
+      rest.failCancel = true;
+
+      await controller().abandon();
+
+      expect(
+        await container
+            .read(workoutSessionRepositoryProvider)
+            .active(now: clock.value),
+        isNull,
+      );
+    },
+  );
+
   test('pular descanso cancela e limpa o estado', () async {
     await controller().load('ficha-b');
     await controller().checkSet('ficha-b::remada', 0);
@@ -116,6 +146,7 @@ void main() {
 
     clock.value = DateTime(2026, 12, 10, 10, 1, 1);
     controller().tick(clock.value);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
 
     expect(state().restEndsAt, isNull);
     expect(state().restRemaining, Duration.zero);

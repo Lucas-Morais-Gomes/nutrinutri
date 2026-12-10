@@ -23,16 +23,30 @@ class ActiveWorkoutPage extends ConsumerStatefulWidget {
 
 class _ActiveWorkoutPageState extends ConsumerState<ActiveWorkoutPage> {
   Timer? _timer;
+  bool _hadRest = false;
 
   @override
   void initState() {
     super.initState();
     Future.microtask(() => _load());
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      ref
-          .read(workoutSessionControllerProvider.notifier)
-          .tick(ref.read(clockProvider).now());
-    });
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+  }
+
+  void _tick() {
+    final controller = ref.read(workoutSessionControllerProvider.notifier);
+    final before = ref.read(workoutSessionControllerProvider).restEndsAt;
+    controller.tick(ref.read(clockProvider).now());
+    final resting = ref.read(workoutSessionControllerProvider).restEndsAt;
+
+    // Aviso local quando o descanso termina com o app aberto. A notificação
+    // agendada cobre o caso do app em segundo plano; se o aparelho bloquear
+    // notificações, este aqui garante vibração e som.
+    if (before != null && resting == null && _hadRest) {
+      HapticFeedback.heavyImpact();
+      SystemSound.play(SystemSoundType.alert);
+      _hadRest = false;
+    }
+    _hadRest = resting != null;
   }
 
   Future<void> _load() async {
@@ -648,9 +662,13 @@ class _EditSetSheetState extends State<_EditSetSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final insets = MediaQuery.viewInsetsOf(context);
+    // Teclado aberto cobre os botões; sem teclado, quem cobre é a barra de
+    // navegação do sistema. Reservamos sempre o maior dos dois.
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
+    final systemBar = MediaQuery.paddingOf(context).bottom;
+    final bottom = (keyboard > systemBar ? keyboard : systemBar) + 20;
     return Padding(
-      padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + insets.bottom),
+      padding: EdgeInsets.fromLTRB(20, 20, 20, bottom),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

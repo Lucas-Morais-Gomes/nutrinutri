@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:nutrinutri/core/providers.dart';
 import 'package:nutrinutri/core/router.dart';
+import 'package:nutrinutri/features/workouts/application/workout_session_controller.dart';
+import 'package:nutrinutri/features/workouts/services/local_rest_notifier.dart';
 import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 Future<void> main() async {
@@ -45,6 +47,19 @@ class _NutriNutriAppWrapperState extends State<NutriNutriAppWrapper> {
       onResume: _onResume,
       onInactive: _onInactive,
     );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(_initNotifications());
+    });
+  }
+
+  /// Pede a permissão de notificações logo na abertura, para o descanso do
+  /// treino poder avisar com o app em segundo plano.
+  Future<void> _initNotifications() async {
+    final container = ProviderScope.containerOf(context, listen: false);
+    final notifier = container.read(restNotifierProvider);
+    if (notifier is LocalRestNotifier) {
+      await notifier.initialize();
+    }
   }
 
   @override

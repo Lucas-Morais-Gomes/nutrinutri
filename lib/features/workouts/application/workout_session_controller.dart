@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nutrinutri/core/domain/nutrition_metric.dart';
 import 'package:nutrinutri/core/providers.dart';
@@ -217,37 +218,50 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
       now: now,
     );
 
-    final settings = ref.read(settingsServiceProvider);
-    final restSeconds = exercise.restSeconds ?? await settings.getRestSeconds();
-    final sound = await settings.getRestSound();
-    final vibration = await settings.getRestVibration();
-    final endsAt = now.add(Duration(seconds: restSeconds));
-
-    await sessions.saveRest(
-      sessionId: session.id,
-      exerciseId: exerciseId,
-      setPosition: setPosition,
-      endsAt: endsAt,
-      channelId: restChannelId(sound, vibration),
-    );
-    await ref
-        .read(restNotifierProvider)
-        .schedule(
-          endsAt: endsAt,
-          sound: sound,
-          vibration: vibration,
-          title: 'Descanso concluído',
-          body: exercise.name,
-        );
-
+    // Atualiza a UI antes de mexer em notificação/som: se o aparelho recusar a
+    // notificação, a série marcada e o descanso na tela precisam funcionar.
     state = state.copyWith(
       records: await sessions.records(session.id),
-      restEndsAt: endsAt,
-      restExerciseId: exerciseId,
-      restSetPosition: setPosition,
-      restRemaining: restRemaining(now, endsAt),
-      restTotalSeconds: restSeconds,
+      elapsed: elapsedFor(now, session.startedAt),
     );
+
+    try {
+      final settings = ref.read(settingsServiceProvider);
+      final restSeconds =
+          exercise.restSeconds ?? await settings.getRestSeconds();
+      final sound = await settings.getRestSound();
+      final vibration = await settings.getRestVibration();
+      final endsAt = now.add(Duration(seconds: restSeconds));
+
+      await sessions.saveRest(
+        sessionId: session.id,
+        exerciseId: exerciseId,
+        setPosition: setPosition,
+        endsAt: endsAt,
+        channelId: restChannelId(sound, vibration),
+      );
+
+      state = state.copyWith(
+        restEndsAt: endsAt,
+        restExerciseId: exerciseId,
+        restSetPosition: setPosition,
+        restRemaining: restRemaining(now, endsAt),
+        restTotalSeconds: restSeconds,
+      );
+
+      await ref
+          .read(restNotifierProvider)
+          .schedule(
+            endsAt: endsAt,
+            sound: sound,
+            vibration: vibration,
+            title: 'Descanso concluído',
+            body: exercise.name,
+          );
+    } catch (error, stack) {
+      // Sem notificação o descanso continua contando na tela.
+      debugPrint('NutriNutri: falha ao agendar o descanso: $error\n$stack');
+    }
   }
 
   Future<void> uncheckSet(String exerciseId, int setPosition) async {
@@ -261,7 +275,7 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
 
     await sessions.uncompleteSet(session.id, exerciseId, setPosition);
     if (wasActiveRest) {
-      await ref.read(restNotifierProvider).cancel();
+      await sessions.clearRest(session.id);
     }
 
     state = state.copyWith(
@@ -270,6 +284,10 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
       restTotalSeconds: 0,
       clearRest: wasActiveRest,
     );
+
+    if (wasActiveRest) {
+      await _cancelRestNotification();
+    }
   }
 
   /// Marks every remaining set of [exerciseId] as done without starting rest.
@@ -303,13 +321,13 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
     final session = state.session;
     if (session == null) return;
 
-    await ref.read(restNotifierProvider).cancel();
     await ref.read(workoutSessionRepositoryProvider).clearRest(session.id);
     state = state.copyWith(
       restRemaining: Duration.zero,
       restTotalSeconds: 0,
       clearRest: true,
     );
+    await _cancelRestNotification();
   }
 
   void tick(DateTime now) {
@@ -318,7 +336,9 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
 
     final endsAt = state.restEndsAt;
     if (endsAt != null && !endsAt.isAfter(now)) {
-      unawaited(_finishRest(session.id));
+      final sessions = ref.read(workoutSessionRepositoryProvider);
+      final notifier = ref.read(restNotifierProvider);
+      unawaited(_finishRest(sessions, notifier, session.id));
       state = state.copyWith(
         elapsed: elapsedFor(now, session.startedAt),
         restRemaining: Duration.zero,
@@ -336,9 +356,26 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
     );
   }
 
-  Future<void> _finishRest(String sessionId) async {
-    await ref.read(restNotifierProvider).cancel();
-    await ref.read(workoutSessionRepositoryProvider).clearRest(sessionId);
+  Future<void> _finishRest(
+    WorkoutSessionRepository sessions,
+    RestNotifier notifier,
+    String sessionId,
+  ) async {
+    await sessions.clearRest(sessionId);
+    try {
+      await notifier.cancel();
+    } catch (error, stack) {
+      debugPrint('NutriNutri: falha ao cancelar o descanso: $error\n$stack');
+    }
+  }
+
+  /// Notificação é opcional: no aparelho ela pode estar bloqueada.
+  Future<void> _cancelRestNotification() async {
+    try {
+      await ref.read(restNotifierProvider).cancel();
+    } catch (error, stack) {
+      debugPrint('NutriNutri: falha ao cancelar o descanso: $error\n$stack');
+    }
   }
 
   /// Finishes the workout and writes it to the diary exactly once.
@@ -368,7 +405,6 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
 
     final sessions = ref.read(workoutSessionRepositoryProvider);
     await sessions.finish(session.id, now, diaryEntryId: entry.id);
-    await ref.read(restNotifierProvider).cancel();
     await sessions.clearRest(session.id);
 
     state = state.copyWith(
@@ -385,19 +421,20 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
       restTotalSeconds: 0,
       clearRest: true,
     );
+    await _cancelRestNotification();
   }
 
   Future<void> abandon() async {
     final session = state.session;
     if (session == null) return;
 
-    await ref.read(restNotifierProvider).cancel();
     await ref.read(workoutSessionRepositoryProvider).abandon(session.id);
     state = state.copyWith(
       restRemaining: Duration.zero,
       restTotalSeconds: 0,
       clearRest: true,
     );
+    await _cancelRestNotification();
   }
 
   double estimateCalories(double weightKg) {

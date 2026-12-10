@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Os sons são referenciados por nome no Dart, então o encolhimento de
-     recursos não consegue enxergá-los. Mantemos os dois explicitamente. -->
+<!-- Os sons e o ícone são referenciados por nome no Dart, então o
+     encolhimento de recursos não consegue enxergá-los. Mantemos explicitamente. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@raw/rest_beep,@raw/rest_bell" />
+    tools:keep="@raw/rest_beep,@raw/rest_bell,@drawable/ic_stat_rest" />

@@ -123,7 +123,9 @@ void main() {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const ValueKey('exercise-media-ficha-b::remada')));
+    await tester.tap(
+      find.byKey(const ValueKey('exercise-media-ficha-b::remada')),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Remada alta'), findsNWidgets(2));
