@@ -42,7 +42,7 @@ final class AddEntryControllerProvider
 }
 
 String _$addEntryControllerHash() =>
-    r'3b3bd3e4fdb58b4c0510ff4314f92dce8e79785c';
+    r'39e1d23363f024f6299ac8d619776465f2f2219e';
 
 abstract class _$AddEntryController extends $Notifier<AddEntryState> {
   AddEntryState build();

@@ -750,6 +750,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get workoutsSeconds => 'Seconds';
+
+  @override
   String get settingsWorkouts => 'Workouts';
 
   @override

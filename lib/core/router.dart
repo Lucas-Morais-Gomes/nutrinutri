@@ -11,6 +11,8 @@ import 'package:nutrinutri/features/diary/domain/diary_entry.dart';
 import 'package:nutrinutri/features/logging/presentation/add_entry_page.dart';
 import 'package:nutrinutri/features/onboarding/presentation/onboarding_page.dart';
 import 'package:nutrinutri/features/settings/presentation/settings_page.dart';
+import 'package:nutrinutri/features/workouts/presentation/active_workout_page.dart';
+import 'package:nutrinutri/features/workouts/presentation/workout_list_page.dart';
 
 /// Notifies GoRouter to re-run its redirect whenever [stream] emits.
 class _StreamListenable extends ChangeNotifier {
@@ -69,6 +71,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const DashboardPage(),
           ),
           GoRoute(
+            path: '/workouts',
+            builder: (context, state) => const WorkoutListPage(),
+          ),
+          GoRoute(
             path: '/charts',
             builder: (context, state) => const ChartsPage(),
           ),
@@ -79,6 +85,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       // Routes outside the shell (full-screen)
+      GoRoute(
+        path: '/workout-session',
+        builder: (context, state) {
+          final planId = state.uri.queryParameters['plan'] ?? '';
+          return ActiveWorkoutPage(planId: planId);
+        },
+      ),
       GoRoute(
         path: '/onboarding',
         builder: (context, state) => const OnboardingPage(),

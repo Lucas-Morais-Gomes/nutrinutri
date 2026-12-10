@@ -215,6 +215,7 @@
   "workoutsCardioNote": "Cardio: {minutes} min após o treino",
   "workoutsFocus": "Foco",
   "workoutsExerciseTime": "{seconds} s",
+  "workoutsSeconds": "Segundos",
   "settingsWorkouts": "Treinos",
   "settingsRestSeconds": "Descanso padrão entre séries",
   "settingsRestSecondsCustom": "Personalizado…",

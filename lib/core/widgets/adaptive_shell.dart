@@ -24,6 +24,8 @@ String _destinationLabel(
   DesktopNavDestination destination,
 ) {
   switch (destination.path) {
+    case '/workouts':
+      return l10n.navWorkouts;
     case '/charts':
       return l10n.navCharts;
     case '/settings':
@@ -39,6 +41,11 @@ const _destinations = [
     path: '/',
     icon: Icons.dashboard_outlined,
     selectedIcon: Icons.dashboard,
+  ),
+  DesktopNavDestination(
+    path: '/workouts',
+    icon: Icons.fitness_center_outlined,
+    selectedIcon: Icons.fitness_center,
   ),
   DesktopNavDestination(
     path: '/charts',

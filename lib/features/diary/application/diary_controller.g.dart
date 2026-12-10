@@ -79,7 +79,7 @@ final class DiaryControllerProvider
   DiaryController create() => DiaryController();
 }
 
-String _$diaryControllerHash() => r'5a3b3a0da00690d034d732d5aebc857e75d92cd9';
+String _$diaryControllerHash() => r'6874f62145c943a90601598a1ed06e81830b6e68';
 
 abstract class _$DiaryController extends $AsyncNotifier<void> {
   FutureOr<void> build();

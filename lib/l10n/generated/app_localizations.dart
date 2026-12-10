@@ -1390,6 +1390,12 @@ abstract class AppLocalizations {
   /// **'{seconds} s'**
   String workoutsExerciseTime(Object seconds);
 
+  /// No description provided for @workoutsSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Seconds'**
+  String get workoutsSeconds;
+
   /// No description provided for @settingsWorkouts.
   ///
   /// In en, this message translates to:

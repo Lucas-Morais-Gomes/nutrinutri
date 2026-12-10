@@ -42,7 +42,7 @@ final class SettingsControllerProvider
 }
 
 String _$settingsControllerHash() =>
-    r'd5b3de09edd840b99d1ee869411bd9addb9cc0b6';
+    r'd980277f5558eee53fdc93e37f4cef633e6ddf40';
 
 abstract class _$SettingsController extends $Notifier<SettingsState> {
   SettingsState build();

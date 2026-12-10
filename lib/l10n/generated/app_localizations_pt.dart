@@ -755,6 +755,9 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get workoutsSeconds => 'Segundos';
+
+  @override
   String get settingsWorkouts => 'Treinos';
 
   @override
