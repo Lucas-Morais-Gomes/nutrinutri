@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nutrinutri/core/db/app_database.dart';
 
 void main() {
-  test('banco v5 ganha a coluna de ingredientes ao migrar para v6', () async {
+  test('banco v5 ganha ingredientes e treinos ao migrar para v7', () async {
     final dir = Directory.systemTemp.createTempSync('nutrinutri_migration');
     addTearDown(() {
       if (dir.existsSync()) dir.deleteSync(recursive: true);
@@ -16,6 +16,19 @@ void main() {
     await v6.customStatement(
       'ALTER TABLE diary_entries DROP COLUMN ingredients_json',
     );
+    for (final table in [
+      'workout_rest_states',
+      'workout_set_records',
+      'workout_sessions',
+      'workout_exercise_sets',
+      'workout_exercises',
+      'workout_plans',
+    ]) {
+      await v6.customStatement('DROP TABLE IF EXISTS $table');
+    }
+    for (final column in ['rest_seconds', 'rest_vibration', 'rest_sound']) {
+      await v6.customStatement('ALTER TABLE app_settings DROP COLUMN $column');
+    }
     await v6.customStatement('PRAGMA user_version = 5');
     await v6.close();
 

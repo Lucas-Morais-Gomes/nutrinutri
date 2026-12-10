@@ -124,6 +124,8 @@ class WorkoutPlans extends Table with AuditColumns {
   TextColumn get weekdays => text()();
   TextColumn get coverAsset => text().nullable()();
   IntColumn get seedVersion => integer().withDefault(const Constant(1))();
+  TextColumn get focus => text().nullable()();
+  TextColumn get cardio => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};

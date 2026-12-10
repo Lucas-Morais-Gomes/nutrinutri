@@ -68,7 +68,7 @@ void main() {
       final exerciseId = (await repo.getPlan(
         'ficha-b',
       ))!.plan.exercises.single.id;
-      await repo.saveLastSetValues('ficha-b', 'remada', 0, reps: 15, kg: 20);
+      await repo.saveLastSetValues('ficha-b::remada', 0, reps: 15, kg: 20);
 
       await repo.importSeed([plan(reps: 12, kg: 12.5)]);
 

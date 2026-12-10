@@ -3200,6 +3200,24 @@ class $WorkoutPlansTable extends WorkoutPlans
     requiredDuringInsert: false,
     defaultValue: const Constant(1),
   );
+  static const VerificationMeta _focusMeta = const VerificationMeta('focus');
+  @override
+  late final GeneratedColumn<String> focus = GeneratedColumn<String>(
+    'focus',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cardioMeta = const VerificationMeta('cardio');
+  @override
+  late final GeneratedColumn<String> cardio = GeneratedColumn<String>(
+    'cardio',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     updatedAt,
@@ -3211,6 +3229,8 @@ class $WorkoutPlansTable extends WorkoutPlans
     weekdays,
     coverAsset,
     seedVersion,
+    focus,
+    cardio,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3284,6 +3304,18 @@ class $WorkoutPlansTable extends WorkoutPlans
         ),
       );
     }
+    if (data.containsKey('focus')) {
+      context.handle(
+        _focusMeta,
+        focus.isAcceptableOrUnknown(data['focus']!, _focusMeta),
+      );
+    }
+    if (data.containsKey('cardio')) {
+      context.handle(
+        _cardioMeta,
+        cardio.isAcceptableOrUnknown(data['cardio']!, _cardioMeta),
+      );
+    }
     return context;
   }
 
@@ -3329,6 +3361,14 @@ class $WorkoutPlansTable extends WorkoutPlans
         DriftSqlType.int,
         data['${effectivePrefix}seed_version'],
       )!,
+      focus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}focus'],
+      ),
+      cardio: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cardio'],
+      ),
     );
   }
 
@@ -3350,6 +3390,8 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
   final String weekdays;
   final String? coverAsset;
   final int seedVersion;
+  final String? focus;
+  final String? cardio;
   const WorkoutPlanRow({
     required this.updatedAt,
     required this.updatedBy,
@@ -3360,6 +3402,8 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
     required this.weekdays,
     this.coverAsset,
     required this.seedVersion,
+    this.focus,
+    this.cardio,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3379,6 +3423,12 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
       map['cover_asset'] = Variable<String>(coverAsset);
     }
     map['seed_version'] = Variable<int>(seedVersion);
+    if (!nullToAbsent || focus != null) {
+      map['focus'] = Variable<String>(focus);
+    }
+    if (!nullToAbsent || cardio != null) {
+      map['cardio'] = Variable<String>(cardio);
+    }
     return map;
   }
 
@@ -3399,6 +3449,12 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
           ? const Value.absent()
           : Value(coverAsset),
       seedVersion: Value(seedVersion),
+      focus: focus == null && nullToAbsent
+          ? const Value.absent()
+          : Value(focus),
+      cardio: cardio == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cardio),
     );
   }
 
@@ -3417,6 +3473,8 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
       weekdays: serializer.fromJson<String>(json['weekdays']),
       coverAsset: serializer.fromJson<String?>(json['coverAsset']),
       seedVersion: serializer.fromJson<int>(json['seedVersion']),
+      focus: serializer.fromJson<String?>(json['focus']),
+      cardio: serializer.fromJson<String?>(json['cardio']),
     );
   }
   @override
@@ -3432,6 +3490,8 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
       'weekdays': serializer.toJson<String>(weekdays),
       'coverAsset': serializer.toJson<String?>(coverAsset),
       'seedVersion': serializer.toJson<int>(seedVersion),
+      'focus': serializer.toJson<String?>(focus),
+      'cardio': serializer.toJson<String?>(cardio),
     };
   }
 
@@ -3445,6 +3505,8 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
     String? weekdays,
     Value<String?> coverAsset = const Value.absent(),
     int? seedVersion,
+    Value<String?> focus = const Value.absent(),
+    Value<String?> cardio = const Value.absent(),
   }) => WorkoutPlanRow(
     updatedAt: updatedAt ?? this.updatedAt,
     updatedBy: updatedBy ?? this.updatedBy,
@@ -3455,6 +3517,8 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
     weekdays: weekdays ?? this.weekdays,
     coverAsset: coverAsset.present ? coverAsset.value : this.coverAsset,
     seedVersion: seedVersion ?? this.seedVersion,
+    focus: focus.present ? focus.value : this.focus,
+    cardio: cardio.present ? cardio.value : this.cardio,
   );
   WorkoutPlanRow copyWithCompanion(WorkoutPlansCompanion data) {
     return WorkoutPlanRow(
@@ -3473,6 +3537,8 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
       seedVersion: data.seedVersion.present
           ? data.seedVersion.value
           : this.seedVersion,
+      focus: data.focus.present ? data.focus.value : this.focus,
+      cardio: data.cardio.present ? data.cardio.value : this.cardio,
     );
   }
 
@@ -3487,7 +3553,9 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
           ..write('instructor: $instructor, ')
           ..write('weekdays: $weekdays, ')
           ..write('coverAsset: $coverAsset, ')
-          ..write('seedVersion: $seedVersion')
+          ..write('seedVersion: $seedVersion, ')
+          ..write('focus: $focus, ')
+          ..write('cardio: $cardio')
           ..write(')'))
         .toString();
   }
@@ -3503,6 +3571,8 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
     weekdays,
     coverAsset,
     seedVersion,
+    focus,
+    cardio,
   );
   @override
   bool operator ==(Object other) =>
@@ -3516,7 +3586,9 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
           other.instructor == this.instructor &&
           other.weekdays == this.weekdays &&
           other.coverAsset == this.coverAsset &&
-          other.seedVersion == this.seedVersion);
+          other.seedVersion == this.seedVersion &&
+          other.focus == this.focus &&
+          other.cardio == this.cardio);
 }
 
 class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
@@ -3529,6 +3601,8 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
   final Value<String> weekdays;
   final Value<String?> coverAsset;
   final Value<int> seedVersion;
+  final Value<String?> focus;
+  final Value<String?> cardio;
   final Value<int> rowid;
   const WorkoutPlansCompanion({
     this.updatedAt = const Value.absent(),
@@ -3540,6 +3614,8 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
     this.weekdays = const Value.absent(),
     this.coverAsset = const Value.absent(),
     this.seedVersion = const Value.absent(),
+    this.focus = const Value.absent(),
+    this.cardio = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   WorkoutPlansCompanion.insert({
@@ -3552,6 +3628,8 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
     required String weekdays,
     this.coverAsset = const Value.absent(),
     this.seedVersion = const Value.absent(),
+    this.focus = const Value.absent(),
+    this.cardio = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        title = Value(title),
@@ -3566,6 +3644,8 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
     Expression<String>? weekdays,
     Expression<String>? coverAsset,
     Expression<int>? seedVersion,
+    Expression<String>? focus,
+    Expression<String>? cardio,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -3578,6 +3658,8 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
       if (weekdays != null) 'weekdays': weekdays,
       if (coverAsset != null) 'cover_asset': coverAsset,
       if (seedVersion != null) 'seed_version': seedVersion,
+      if (focus != null) 'focus': focus,
+      if (cardio != null) 'cardio': cardio,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3592,6 +3674,8 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
     Value<String>? weekdays,
     Value<String?>? coverAsset,
     Value<int>? seedVersion,
+    Value<String?>? focus,
+    Value<String?>? cardio,
     Value<int>? rowid,
   }) {
     return WorkoutPlansCompanion(
@@ -3604,6 +3688,8 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
       weekdays: weekdays ?? this.weekdays,
       coverAsset: coverAsset ?? this.coverAsset,
       seedVersion: seedVersion ?? this.seedVersion,
+      focus: focus ?? this.focus,
+      cardio: cardio ?? this.cardio,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3638,6 +3724,12 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
     if (seedVersion.present) {
       map['seed_version'] = Variable<int>(seedVersion.value);
     }
+    if (focus.present) {
+      map['focus'] = Variable<String>(focus.value);
+    }
+    if (cardio.present) {
+      map['cardio'] = Variable<String>(cardio.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3656,6 +3748,8 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
           ..write('weekdays: $weekdays, ')
           ..write('coverAsset: $coverAsset, ')
           ..write('seedVersion: $seedVersion, ')
+          ..write('focus: $focus, ')
+          ..write('cardio: $cardio, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -7980,6 +8074,8 @@ typedef $$WorkoutPlansTableCreateCompanionBuilder =
       required String weekdays,
       Value<String?> coverAsset,
       Value<int> seedVersion,
+      Value<String?> focus,
+      Value<String?> cardio,
       Value<int> rowid,
     });
 typedef $$WorkoutPlansTableUpdateCompanionBuilder =
@@ -7993,6 +8089,8 @@ typedef $$WorkoutPlansTableUpdateCompanionBuilder =
       Value<String> weekdays,
       Value<String?> coverAsset,
       Value<int> seedVersion,
+      Value<String?> focus,
+      Value<String?> cardio,
       Value<int> rowid,
     });
 
@@ -8047,6 +8145,16 @@ class $$WorkoutPlansTableFilterComposer
 
   ColumnFilters<int> get seedVersion => $composableBuilder(
     column: $table.seedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get focus => $composableBuilder(
+    column: $table.focus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cardio => $composableBuilder(
+    column: $table.cardio,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -8104,6 +8212,16 @@ class $$WorkoutPlansTableOrderingComposer
     column: $table.seedVersion,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get focus => $composableBuilder(
+    column: $table.focus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cardio => $composableBuilder(
+    column: $table.cardio,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$WorkoutPlansTableAnnotationComposer
@@ -8147,6 +8265,12 @@ class $$WorkoutPlansTableAnnotationComposer
     column: $table.seedVersion,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get focus =>
+      $composableBuilder(column: $table.focus, builder: (column) => column);
+
+  GeneratedColumn<String> get cardio =>
+      $composableBuilder(column: $table.cardio, builder: (column) => column);
 }
 
 class $$WorkoutPlansTableTableManager
@@ -8189,6 +8313,8 @@ class $$WorkoutPlansTableTableManager
                 Value<String> weekdays = const Value.absent(),
                 Value<String?> coverAsset = const Value.absent(),
                 Value<int> seedVersion = const Value.absent(),
+                Value<String?> focus = const Value.absent(),
+                Value<String?> cardio = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => WorkoutPlansCompanion(
                 updatedAt: updatedAt,
@@ -8200,6 +8326,8 @@ class $$WorkoutPlansTableTableManager
                 weekdays: weekdays,
                 coverAsset: coverAsset,
                 seedVersion: seedVersion,
+                focus: focus,
+                cardio: cardio,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -8213,6 +8341,8 @@ class $$WorkoutPlansTableTableManager
                 required String weekdays,
                 Value<String?> coverAsset = const Value.absent(),
                 Value<int> seedVersion = const Value.absent(),
+                Value<String?> focus = const Value.absent(),
+                Value<String?> cardio = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => WorkoutPlansCompanion.insert(
                 updatedAt: updatedAt,
@@ -8224,6 +8354,8 @@ class $$WorkoutPlansTableTableManager
                 weekdays: weekdays,
                 coverAsset: coverAsset,
                 seedVersion: seedVersion,
+                focus: focus,
+                cardio: cardio,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

@@ -39,6 +39,8 @@ class WorkoutRepository {
                 weekdays: encodeWeekdays(plan.weekdays),
                 coverAsset: Value(plan.coverAsset),
                 seedVersion: Value(plan.seedVersion),
+                focus: Value(plan.focus),
+                cardio: Value(plan.cardio),
                 updatedAt: Value(now),
                 updatedBy: const Value('seed'),
                 deletedAt: const Value<int?>(null),
@@ -190,6 +192,8 @@ class WorkoutRepository {
             weekdays: decodeWeekdays(plan.weekdays),
             coverAsset: plan.coverAsset,
             seedVersion: plan.seedVersion,
+            focus: plan.focus,
+            cardio: plan.cardio,
             exercises: [
               for (final exercise in exercisesByPlan[plan.id] ?? const [])
                 WorkoutExercise(
@@ -228,13 +232,12 @@ class WorkoutRepository {
   }
 
   Future<void> saveLastSetValues(
-    String planId,
     String exerciseId,
     int setPosition, {
     required int reps,
     required double kg,
   }) async {
-    final id = setRowId(planId, exerciseId, setPosition);
+    final id = '$exerciseId::$setPosition';
     await (_db.update(
       _db.workoutExerciseSets,
     )..where((row) => row.id.equals(id))).write(

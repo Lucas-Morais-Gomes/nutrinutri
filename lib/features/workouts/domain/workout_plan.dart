@@ -7,6 +7,8 @@ class WorkoutPlan {
     required this.weekdays,
     this.coverAsset,
     this.seedVersion = 1,
+    this.focus,
+    this.cardio,
     required this.exercises,
   });
 
@@ -18,7 +20,37 @@ class WorkoutPlan {
   final Set<int> weekdays;
   final String? coverAsset;
   final int seedVersion;
+
+  /// Short goal shown on the sheet, e.g. "develop chest and shoulder width".
+  final String? focus;
+
+  /// Cardio recommendation after the strength work, e.g. "20 min treadmill".
+  final String? cardio;
   final List<WorkoutExercise> exercises;
+
+  WorkoutPlan copyWith({
+    String? id,
+    String? title,
+    String? instructor,
+    Set<int>? weekdays,
+    String? coverAsset,
+    int? seedVersion,
+    String? focus,
+    String? cardio,
+    List<WorkoutExercise>? exercises,
+  }) {
+    return WorkoutPlan(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      instructor: instructor ?? this.instructor,
+      weekdays: weekdays ?? this.weekdays,
+      coverAsset: coverAsset ?? this.coverAsset,
+      seedVersion: seedVersion ?? this.seedVersion,
+      focus: focus ?? this.focus,
+      cardio: cardio ?? this.cardio,
+      exercises: exercises ?? this.exercises,
+    );
+  }
 }
 
 class WorkoutExercise {
@@ -45,6 +77,30 @@ class WorkoutExercise {
   final double? met;
   final String? notes;
   final List<WorkoutSetPrescription> sets;
+
+  WorkoutExercise copyWith({
+    String? id,
+    String? name,
+    String? muscleGroup,
+    String? photoAsset,
+    String? previewAsset,
+    int? restSeconds,
+    double? met,
+    String? notes,
+    List<WorkoutSetPrescription>? sets,
+  }) {
+    return WorkoutExercise(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      muscleGroup: muscleGroup ?? this.muscleGroup,
+      photoAsset: photoAsset ?? this.photoAsset,
+      previewAsset: previewAsset ?? this.previewAsset,
+      restSeconds: restSeconds ?? this.restSeconds,
+      met: met ?? this.met,
+      notes: notes ?? this.notes,
+      sets: sets ?? this.sets,
+    );
+  }
 }
 
 class WorkoutSetPrescription {
@@ -117,6 +173,8 @@ List<WorkoutPlan> parseWorkoutPlans(Object? raw) {
         weekdays: _parseWeekdays(item['weekdays']),
         coverAsset: _nullableString(item['coverAsset']),
         seedVersion: _asInt(item['seedVersion']) ?? 1,
+        focus: _nullableString(item['focus']),
+        cardio: _nullableString(item['cardio']),
         exercises: exercises,
       ),
     );
