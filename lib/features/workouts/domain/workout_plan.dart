@@ -52,13 +52,39 @@ class WorkoutSetPrescription {
     required this.reps,
     required this.weightKg,
     this.durationSeconds,
+    this.lastReps,
+    this.lastWeightKg,
   });
 
   final int reps;
   final double weightKg;
   final int? durationSeconds;
 
+  /// Last values saved by the user; null falls back to the seed prescription.
+  final int? lastReps;
+  final double? lastWeightKg;
+
   bool get isTimeBased => (durationSeconds ?? 0) > 0;
+
+  int get effectiveReps => lastReps ?? reps;
+
+  double get effectiveWeightKg => lastWeightKg ?? weightKg;
+
+  WorkoutSetPrescription copyWith({
+    int? reps,
+    double? weightKg,
+    int? durationSeconds,
+    int? lastReps,
+    double? lastWeightKg,
+  }) {
+    return WorkoutSetPrescription(
+      reps: reps ?? this.reps,
+      weightKg: weightKg ?? this.weightKg,
+      durationSeconds: durationSeconds ?? this.durationSeconds,
+      lastReps: lastReps ?? this.lastReps,
+      lastWeightKg: lastWeightKg ?? this.lastWeightKg,
+    );
+  }
 }
 
 /// Reads the seed JSON. Accepts `{ "plans": [...] }` or a bare list.
