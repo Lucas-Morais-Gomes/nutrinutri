@@ -29,6 +29,14 @@ abstract class RestNotifier {
   /// Opens the system screen where the user allows exact alarms.
   Future<bool> requestExactAlarms() async => canScheduleExactAlarms();
 
+  /// Whether the system lets this app run outside battery optimizations.
+  /// When false, some phones delay or drop alarms while the app is closed.
+  Future<bool> isIgnoringBatteryOptimizations() async => true;
+
+  /// Opens the system prompt to run without battery optimization.
+  Future<bool> requestIgnoreBatteryOptimizations() async =>
+      isIgnoringBatteryOptimizations();
+
   /// Opens this app's notification settings in the system, so a blocked
   /// permission can be turned back on after it was denied.
   Future<void> openNotificationSettings() async {}

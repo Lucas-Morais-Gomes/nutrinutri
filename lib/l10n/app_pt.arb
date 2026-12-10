@@ -238,6 +238,8 @@
   "settingsNotificationsHint": "Se o pedido não aparecer, abra as configurações do app e ative as notificações.",
   "settingsNotificationsExactAlarmsOff": "Alarmes exatos desativados: o aviso pode atrasar alguns minutos.",
   "settingsNotificationsExactAlarmsAllow": "Ativar",
+  "settingsNotificationsBackgroundOff": "Otimização de bateria ativa: pode bloquear o aviso com o app fechado.",
+  "settingsNotificationsBackgroundAllow": "Desativar",
   "settingsNotificationsTest": "Testar aviso",
   "settingsNotificationsTestTitle": "Teste do aviso de descanso",
   "settingsNotificationsTestBody": "Se você está vendo isto, as notificações estão funcionando.",

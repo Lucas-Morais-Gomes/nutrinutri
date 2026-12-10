@@ -120,6 +120,38 @@ class LocalRestNotifier implements RestNotifier {
   }
 
   @override
+  Future<bool> isIgnoringBatteryOptimizations() async {
+    if (kIsWeb) return true;
+    try {
+      return await _settingsChannel.invokeMethod<bool>(
+            'isIgnoringBatteryOptimizations',
+          ) ??
+          true;
+    } catch (error) {
+      debugPrint(
+        'NutriNutri: não consegui ler a otimização de bateria: $error',
+      );
+      return true;
+    }
+  }
+
+  @override
+  Future<bool> requestIgnoreBatteryOptimizations() async {
+    if (kIsWeb) return true;
+    try {
+      await _settingsChannel.invokeMethod<void>(
+        'requestIgnoreBatteryOptimizations',
+      );
+      // The system screen takes the user away; the real state is read again
+      // when the app resumes.
+      return await isIgnoringBatteryOptimizations();
+    } catch (error) {
+      debugPrint('NutriNutri: não consegui pedir isenção de bateria: $error');
+      return false;
+    }
+  }
+
+  @override
   Future<void> schedule({
     required DateTime endsAt,
     required String sound,

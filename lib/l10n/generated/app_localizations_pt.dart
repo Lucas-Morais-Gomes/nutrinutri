@@ -831,6 +831,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsNotificationsExactAlarmsAllow => 'Ativar';
 
   @override
+  String get settingsNotificationsBackgroundOff =>
+      'Otimização de bateria ativa: pode bloquear o aviso com o app fechado.';
+
+  @override
+  String get settingsNotificationsBackgroundAllow => 'Desativar';
+
+  @override
   String get settingsNotificationsTest => 'Testar aviso';
 
   @override

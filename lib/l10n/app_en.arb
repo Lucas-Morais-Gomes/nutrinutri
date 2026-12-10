@@ -465,6 +465,8 @@
   "settingsNotificationsHint": "If the request does not appear, open the app settings and allow notifications.",
   "settingsNotificationsExactAlarmsOff": "Exact alarms are off: the alert may be delayed a few minutes.",
   "settingsNotificationsExactAlarmsAllow": "Turn on",
+  "settingsNotificationsBackgroundOff": "Battery optimization is on: it may block the alert while the app is closed.",
+  "settingsNotificationsBackgroundAllow": "Turn off",
   "settingsNotificationsTest": "Test alert",
   "settingsNotificationsTestTitle": "Rest alert test",
   "settingsNotificationsTestBody": "If you can see this, notifications are working.",

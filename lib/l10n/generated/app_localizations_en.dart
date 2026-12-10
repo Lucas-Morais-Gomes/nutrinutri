@@ -826,6 +826,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsNotificationsExactAlarmsAllow => 'Turn on';
 
   @override
+  String get settingsNotificationsBackgroundOff =>
+      'Battery optimization is on: it may block the alert while the app is closed.';
+
+  @override
+  String get settingsNotificationsBackgroundAllow => 'Turn off';
+
+  @override
   String get settingsNotificationsTest => 'Test alert';
 
   @override

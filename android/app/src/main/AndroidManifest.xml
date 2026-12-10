@@ -8,6 +8,9 @@
          user to the special-access screen, so the rest alert is on time even
          with the app closed. -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+    <!-- Allows asking the user to let the app run without battery
+         optimization, so the rest alarm is not delayed while closed. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
     <application
         android:label="NutriNutri"
         android:name="${applicationName}"

@@ -24,6 +24,7 @@ class _NotificationSettingsTileState
     with WidgetsBindingObserver {
   bool? _enabled;
   bool? _exactAlarms;
+  bool? _ignoringBattery;
   bool _busy = false;
 
   @override
@@ -52,10 +53,12 @@ class _NotificationSettingsTileState
     final notifier = ref.read(restNotifierProvider);
     final enabled = await notifier.areNotificationsEnabled();
     final exact = await notifier.canScheduleExactAlarms();
+    final battery = await notifier.isIgnoringBatteryOptimizations();
     if (!mounted) return;
     setState(() {
       _enabled = enabled;
       _exactAlarms = exact;
+      _ignoringBattery = battery;
     });
   }
 
@@ -83,6 +86,12 @@ class _NotificationSettingsTileState
   Future<void> _allowExactAlarms() async {
     await _run(() async {
       await ref.read(restNotifierProvider).requestExactAlarms();
+    });
+  }
+
+  Future<void> _allowBackground() async {
+    await _run(() async {
+      await ref.read(restNotifierProvider).requestIgnoreBatteryOptimizations();
     });
   }
 
@@ -212,6 +221,25 @@ class _NotificationSettingsTileState
                   TextButton(
                     onPressed: _busy ? null : _allowExactAlarms,
                     child: Text(l10n.settingsNotificationsExactAlarmsAllow),
+                  ),
+                ],
+              ),
+            ],
+            if (_ignoringBattery == false) ...[
+              const Gap(4),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.settingsNotificationsBackgroundOff,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: _busy ? null : _allowBackground,
+                    child: Text(l10n.settingsNotificationsBackgroundAllow),
                   ),
                 ],
               ),

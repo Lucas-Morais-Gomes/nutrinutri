@@ -1528,6 +1528,18 @@ abstract class AppLocalizations {
   /// **'Turn on'**
   String get settingsNotificationsExactAlarmsAllow;
 
+  /// No description provided for @settingsNotificationsBackgroundOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery optimization is on: it may block the alert while the app is closed.'**
+  String get settingsNotificationsBackgroundOff;
+
+  /// No description provided for @settingsNotificationsBackgroundAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get settingsNotificationsBackgroundAllow;
+
   /// No description provided for @settingsNotificationsTest.
   ///
   /// In en, this message translates to:
