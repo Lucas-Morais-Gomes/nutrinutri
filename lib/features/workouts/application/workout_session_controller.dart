@@ -66,6 +66,7 @@ class WorkoutSessionState {
     this.restSetPosition,
     this.elapsed = Duration.zero,
     this.restRemaining = Duration.zero,
+    this.restTotalSeconds = 0,
     this.isLoading = true,
   });
 
@@ -77,6 +78,7 @@ class WorkoutSessionState {
   final int? restSetPosition;
   final Duration elapsed;
   final Duration restRemaining;
+  final int restTotalSeconds;
   final bool isLoading;
 
   bool get isReady => plan != null && session != null;
@@ -101,6 +103,7 @@ class WorkoutSessionState {
     Object? restSetPosition = _unset,
     Duration? elapsed,
     Duration? restRemaining,
+    int? restTotalSeconds,
     bool? isLoading,
     bool clearRest = false,
   }) {
@@ -125,6 +128,7 @@ class WorkoutSessionState {
           : restSetPosition as int?,
       elapsed: elapsed ?? this.elapsed,
       restRemaining: restRemaining ?? this.restRemaining,
+      restTotalSeconds: restTotalSeconds ?? this.restTotalSeconds,
       isLoading: isLoading ?? this.isLoading,
     );
   }
@@ -182,6 +186,9 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
       restRemaining: restEndsAt == null
           ? Duration.zero
           : restRemaining(now, restEndsAt),
+      restTotalSeconds: restEndsAt == null
+          ? 0
+          : restRemaining(now, restEndsAt).inSeconds,
       isLoading: false,
     );
   }
@@ -239,6 +246,7 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
       restExerciseId: exerciseId,
       restSetPosition: setPosition,
       restRemaining: restRemaining(now, endsAt),
+      restTotalSeconds: restSeconds,
     );
   }
 
@@ -259,6 +267,7 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
     state = state.copyWith(
       records: await sessions.records(session.id),
       restRemaining: Duration.zero,
+      restTotalSeconds: 0,
       clearRest: wasActiveRest,
     );
   }
@@ -296,7 +305,11 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
 
     await ref.read(restNotifierProvider).cancel();
     await ref.read(workoutSessionRepositoryProvider).clearRest(session.id);
-    state = state.copyWith(restRemaining: Duration.zero, clearRest: true);
+    state = state.copyWith(
+      restRemaining: Duration.zero,
+      restTotalSeconds: 0,
+      clearRest: true,
+    );
   }
 
   void tick(DateTime now) {
@@ -309,6 +322,7 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
       state = state.copyWith(
         elapsed: elapsedFor(now, session.startedAt),
         restRemaining: Duration.zero,
+        restTotalSeconds: 0,
         clearRest: true,
       );
       return;
@@ -367,6 +381,8 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
         diaryEntryId: entry.id,
       ),
       elapsed: duration,
+      restRemaining: Duration.zero,
+      restTotalSeconds: 0,
       clearRest: true,
     );
   }
@@ -377,7 +393,68 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
 
     await ref.read(restNotifierProvider).cancel();
     await ref.read(workoutSessionRepositoryProvider).abandon(session.id);
-    state = state.copyWith(clearRest: true);
+    state = state.copyWith(
+      restRemaining: Duration.zero,
+      restTotalSeconds: 0,
+      clearRest: true,
+    );
+  }
+
+  double estimateCalories(double weightKg) {
+    final plan = state.plan;
+    if (plan == null) return 0;
+    return estimateWorkoutCalories(
+      met: _planMet(plan),
+      weightKg: weightKg,
+      duration: state.elapsed,
+    );
+  }
+
+  /// Persists the user's values for the next sessions and updates the plan in
+  /// memory. With [applyToAll], every set of the exercise gets the same values.
+  Future<void> updateSetValues(
+    String exerciseId,
+    int setPosition, {
+    required int reps,
+    required double kg,
+    int? durationSeconds,
+    bool applyToAll = false,
+  }) async {
+    final plan = state.plan;
+    if (plan == null) return;
+    final exercise = _exercise(plan, exerciseId);
+    if (exercise == null) return;
+
+    final positions = applyToAll
+        ? [for (var i = 0; i < exercise.sets.length; i++) i]
+        : [setPosition];
+    final repository = ref.read(workoutRepositoryProvider);
+
+    for (final position in positions) {
+      if (position < 0 || position >= exercise.sets.length) continue;
+      await repository.saveLastSetValues(
+        exerciseId,
+        position,
+        reps: reps,
+        kg: kg,
+      );
+    }
+
+    final updatedSets = [...exercise.sets];
+    for (final position in positions) {
+      if (position < 0 || position >= updatedSets.length) continue;
+      updatedSets[position] = updatedSets[position].copyWith(
+        durationSeconds: durationSeconds,
+        lastReps: reps,
+        lastWeightKg: kg,
+      );
+    }
+    final updatedExercise = exercise.copyWith(sets: updatedSets);
+    final updatedExercises = [
+      for (final item in plan.exercises)
+        item.id == exerciseId ? updatedExercise : item,
+    ];
+    state = state.copyWith(plan: plan.copyWith(exercises: updatedExercises));
   }
 
   WorkoutExercise? _exercise(WorkoutPlan plan, String exerciseId) {

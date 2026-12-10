@@ -11,22 +11,7 @@ import 'package:nutrinutri/features/workouts/data/workout_repository.dart';
 import 'package:nutrinutri/features/workouts/domain/workout_plan.dart';
 
 import 'fake_rest_notifier.dart';
-
-class FakeClock extends Clock {
-  DateTime value = DateTime(2026, 12, 10, 10);
-
-  @override
-  DateTime now() => value;
-}
-
-class FakeDiaryWriter implements WorkoutDiaryWriter {
-  final List<DiaryEntry> entries = [];
-
-  @override
-  Future<void> add(DiaryEntry entry) async {
-    entries.add(entry);
-  }
-}
+import 'fakes.dart';
 
 const seedPlan = WorkoutPlan(
   id: 'ficha-b',
