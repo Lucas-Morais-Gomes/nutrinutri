@@ -181,6 +181,10 @@ class LocalRestNotifier implements RestNotifier {
               ? Int64List.fromList([0, 400, 200, 400])
               : null,
           category: AndroidNotificationCategory.alarm,
+          // Keep the alert in the shade until the user swipes it away.
+          autoCancel: false,
+          ongoing: false,
+          onlyAlertOnce: false,
         ),
       );
 

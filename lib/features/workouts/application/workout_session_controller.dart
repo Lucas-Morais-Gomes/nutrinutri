@@ -337,8 +337,7 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
     final endsAt = state.restEndsAt;
     if (endsAt != null && !endsAt.isAfter(now)) {
       final sessions = ref.read(workoutSessionRepositoryProvider);
-      final notifier = ref.read(restNotifierProvider);
-      unawaited(_finishRest(sessions, notifier, session.id));
+      unawaited(_finishRest(sessions, session.id));
       state = state.copyWith(
         elapsed: elapsedFor(now, session.startedAt),
         restRemaining: Duration.zero,
@@ -356,17 +355,14 @@ class WorkoutSessionController extends Notifier<WorkoutSessionState> {
     );
   }
 
+  /// Clears the persisted rest when its time is up. The notification that
+  /// already fired is deliberately left on screen: the user dismisses it when
+  /// they are ready, instead of it vanishing after a second.
   Future<void> _finishRest(
     WorkoutSessionRepository sessions,
-    RestNotifier notifier,
     String sessionId,
   ) async {
     await sessions.clearRest(sessionId);
-    try {
-      await notifier.cancel();
-    } catch (error, stack) {
-      debugPrint('NutriNutri: falha ao cancelar o descanso: $error\n$stack');
-    }
   }
 
   /// Notificação é opcional: no aparelho ela pode estar bloqueada.

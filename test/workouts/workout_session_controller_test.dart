@@ -140,7 +140,7 @@ void main() {
     expect(rest.cancelled, isTrue);
   });
 
-  test('tick limpa o descanso quando o tempo acaba', () async {
+  test('tick limpa o descanso e mantém o aviso na tela', () async {
     await controller().load('ficha-b');
     await controller().checkSet('ficha-b::remada', 0);
 
@@ -150,7 +150,8 @@ void main() {
 
     expect(state().restEndsAt, isNull);
     expect(state().restRemaining, Duration.zero);
-    expect(rest.cancelled, isTrue);
+    // O aviso já disparou e fica até o usuário dispensar.
+    expect(rest.cancelled, isFalse);
   });
 
   test('concluir exercício marca apenas as séries pendentes', () async {
