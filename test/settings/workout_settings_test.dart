@@ -24,6 +24,16 @@ void main() {
     expect(await service.getRestSound(), 'bell');
   });
 
+  test('salva categoria da rotina selecionada', () async {
+    final db = AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(db.close);
+    final service = SettingsService(db, DeviceIdService(db));
+
+    expect(await service.getWorkoutCategory(), 'gym');
+    await service.saveWorkoutCategory('calisthenics');
+    expect(await service.getWorkoutCategory(), 'calisthenics');
+  });
+
   test('estado preserva os campos em copyWith', () {
     final state = SettingsState(
       restSeconds: 45,

@@ -26,7 +26,12 @@ void main() {
     ]) {
       await v6.customStatement('DROP TABLE IF EXISTS $table');
     }
-    for (final column in ['rest_seconds', 'rest_vibration', 'rest_sound']) {
+    for (final column in [
+      'rest_seconds',
+      'rest_vibration',
+      'rest_sound',
+      'workout_category',
+    ]) {
       await v6.customStatement('ALTER TABLE app_settings DROP COLUMN $column');
     }
     await v6.customStatement('PRAGMA user_version = 5');

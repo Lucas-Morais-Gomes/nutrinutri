@@ -84,10 +84,34 @@ DATASET = {
         "Dumbbell_Alternate_Bicep_Curl",
         "Dumbbell Alternate Bicep Curl",
     ),
+    # Calistenia
+    "flexao-tradicional": ("Push-Up_Wide", "Push-Up Wide"),
+    "pike-push-up": ("Decline_Push-Up", "Decline Push-Up"),
+    "flexao-diamante": (
+        "Push-Ups_-_Close_Triceps_Position",
+        "Push-Ups - Close Triceps Position",
+    ),
+    "hollow-body-hold": ("Plank", "Plank"),
+    "agachamento-calistenia": ("Bodyweight_Squat", "Bodyweight Squat"),
+    "afundo-atras": ("Crossover_Reverse_Lunge", "Reverse Lunge with Torso Rotation"),
+    "elevacao-pelvica": ("Butt_Lift_Bridge", "Butt Lift (Bridge)"),
+    "hamstring-slides": (
+        "Platform_Hamstring_Slides",
+        "Platform Hamstring Slides",
+    ),
+    "reverse-crunch": ("Reverse_Crunch", "Reverse Crunch"),
+    "remada-curvada-mochila": ("Bent_Over_Barbell_Row", "Bent Over Barbell Row"),
+    "remada-toalha": ("Inverted_Row", "Inverted Row"),
+    "rosca-biceps-mochila": ("Dumbbell_Bicep_Curl", "Dumbbell Bicep Curl"),
+    "extensao-punho": (
+        "Seated_Dumbbell_Palms-Up_Wrist_Curl",
+        "Seated Dumbbell Palms-Up Wrist Curl",
+    ),
+    "seated-leg-lifts": ("Seated_Leg_Tucks", "Seated Leg Tucks"),
 }
 
 # Exercícios em que o primeiro quadro não é a posição de trabalho.
-PHOTO_FRAME = {"prancha": 1}
+PHOTO_FRAME = {"prancha": 1, "hollow-body-hold": 1}
 
 
 def fetch_frame(folder, index):

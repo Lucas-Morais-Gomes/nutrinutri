@@ -117,6 +117,14 @@ class SettingsService {
     return (await _settings())?.restSound ?? 'beep';
   }
 
+  Future<void> saveWorkoutCategory(String category) async {
+    await _updateSettings(workoutCategory: Value(category));
+  }
+
+  Future<String> getWorkoutCategory() async {
+    return (await _settings())?.workoutCategory ?? 'gym';
+  }
+
   Future<void> saveNutritionistInstructions(String? instructions) async {
     await _updateSettings(
       nutritionistInstructions: Value(
@@ -260,6 +268,7 @@ class SettingsService {
     Value<int> restSeconds = const Value.absent(),
     Value<bool> restVibration = const Value.absent(),
     Value<String> restSound = const Value.absent(),
+    Value<String> workoutCategory = const Value.absent(),
     Value<String?> nutritionistInstructions = const Value.absent(),
     Value<String?> trainerInstructions = const Value.absent(),
   }) async {
@@ -279,9 +288,7 @@ class SettingsService {
     final nextCustomBaseUrl = customBaseUrl.present
         ? customBaseUrl.value
         : existing?.customBaseUrl;
-    final nextLanguage = language.present
-        ? language.value
-        : existing?.language;
+    final nextLanguage = language.present ? language.value : existing?.language;
     final nextRestSeconds = restSeconds.present
         ? restSeconds.value
         : (existing?.restSeconds ?? 60);
@@ -291,6 +298,9 @@ class SettingsService {
     final nextRestSound = restSound.present
         ? restSound.value
         : (existing?.restSound ?? 'beep');
+    final nextWorkoutCategory = workoutCategory.present
+        ? workoutCategory.value
+        : (existing?.workoutCategory ?? 'gym');
     final nextNutritionistInstructions = nutritionistInstructions.present
         ? nutritionistInstructions.value
         : existing?.nutritionistInstructions;
@@ -312,6 +322,7 @@ class SettingsService {
             restSeconds: Value(nextRestSeconds),
             restVibration: Value(nextRestVibration),
             restSound: Value(nextRestSound),
+            workoutCategory: Value(nextWorkoutCategory),
             nutritionistInstructions: Value(nextNutritionistInstructions),
             trainerInstructions: Value(nextTrainerInstructions),
             updatedAt: Value(audit.now),

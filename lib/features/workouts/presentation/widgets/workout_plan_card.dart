@@ -173,7 +173,9 @@ class WorkoutPlanCard extends StatelessWidget {
           Row(
             children: [
               Text(
-                l10n.workoutsExerciseCount(plan.exercises.length),
+                plan.exercises.isEmpty
+                    ? l10n.workoutsFreeSession
+                    : l10n.workoutsExerciseCount(plan.exercises.length),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colors.onSurfaceVariant,
                 ),

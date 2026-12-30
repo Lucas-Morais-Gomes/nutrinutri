@@ -41,6 +41,7 @@ class WorkoutRepository {
                 seedVersion: Value(plan.seedVersion),
                 focus: Value(plan.focus),
                 cardio: Value(plan.cardio),
+                category: Value(plan.category.key),
                 updatedAt: Value(now),
                 updatedBy: const Value('seed'),
                 deletedAt: const Value<int?>(null),
@@ -194,6 +195,7 @@ class WorkoutRepository {
             seedVersion: plan.seedVersion,
             focus: plan.focus,
             cardio: plan.cardio,
+            category: WorkoutCategory.fromKey(plan.category),
             exercises: [
               for (final exercise in exercisesByPlan[plan.id] ?? const [])
                 WorkoutExercise(

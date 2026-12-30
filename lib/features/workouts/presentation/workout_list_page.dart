@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nutrinutri/features/workouts/application/workout_plans_provider.dart';
 import 'package:nutrinutri/features/workouts/application/workout_session_controller.dart';
 import 'package:nutrinutri/features/workouts/data/workout_repository.dart';
+import 'package:nutrinutri/features/workouts/domain/workout_plan.dart';
 import 'package:nutrinutri/features/workouts/presentation/widgets/workout_plan_card.dart';
 import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
@@ -36,11 +37,23 @@ class _WorkoutList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final today = DateTime.now().weekday;
-    final sorted = [...records]
+    final category =
+        ref.watch(workoutCategoryProvider).asData?.value ?? WorkoutCategory.gym;
+    final visible = records
+        .where((record) => record.plan.category == category)
+        .toList();
+    final sorted = visible
       ..sort((a, b) {
         final aToday = a.plan.weekdays.contains(today) ? 0 : 1;
         final bToday = b.plan.weekdays.contains(today) ? 0 : 1;
-        if (aToday != bToday) return aToday - bToday;
+        if (aToday != bToday) return bToday - aToday;
+        final aDay = a.plan.weekdays.isEmpty
+            ? 8
+            : a.plan.weekdays.reduce((x, y) => x < y ? x : y);
+        final bDay = b.plan.weekdays.isEmpty
+            ? 8
+            : b.plan.weekdays.reduce((x, y) => x < y ? x : y);
+        if (aDay != bDay) return aDay - bDay;
         return a.plan.title.compareTo(b.plan.title);
       });
 
@@ -53,11 +66,45 @@ class _WorkoutList extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  l10n.workoutsAll,
-                  style: Theme.of(context).textTheme.titleMedium,
+                SizedBox(
+                  width: double.infinity,
+                  child: SegmentedButton<WorkoutCategory>(
+                    expandedInsets: EdgeInsets.zero,
+                    showSelectedIcon: false,
+                    segments: [
+                      ButtonSegment(
+                        value: WorkoutCategory.gym,
+                        icon: const Icon(Icons.fitness_center),
+                        label: Text(l10n.workoutsModeGym),
+                      ),
+                      ButtonSegment(
+                        value: WorkoutCategory.calisthenics,
+                        icon: const Icon(Icons.sports_gymnastics),
+                        label: Text(l10n.workoutsModeCalisthenics),
+                      ),
+                    ],
+                    selected: {category},
+                    onSelectionChanged: (selection) {
+                      if (selection.isEmpty) return;
+                      ref
+                          .read(workoutCategoryProvider.notifier)
+                          .select(selection.first);
+                    },
+                  ),
                 ),
-                const Gap(12),
+                const Gap(16),
+                if (sorted.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 32),
+                    child: Center(
+                      child: Text(
+                        l10n.workoutsEmpty,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ),
                 for (final record in sorted) ...[
                   WorkoutPlanCard(
                     record: record,

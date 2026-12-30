@@ -149,4 +149,40 @@ void main() {
     expect(set.isTimeBased, isTrue);
     expect(set.durationSeconds, 30);
   });
+
+  test('importa categoria e mantém fichas das duas rotinas', () async {
+    await repo.importSeed([
+      plan(),
+      const WorkoutPlan(
+        id: 'calistenia-push',
+        title: 'Calistenia — Push',
+        category: WorkoutCategory.calisthenics,
+        weekdays: {2},
+        exercises: [],
+      ),
+      const WorkoutPlan(
+        id: 'boulder',
+        title: 'Boulder',
+        category: WorkoutCategory.calisthenics,
+        weekdays: {1, 3, 5},
+        exercises: [],
+      ),
+    ]);
+
+    final records = await repo.getPlans();
+    final byId = {for (final r in records) r.plan.id: r.plan};
+    expect(byId['ficha-b']!.category, WorkoutCategory.gym);
+    expect(byId['calistenia-push']!.category, WorkoutCategory.calisthenics);
+    expect(byId['boulder']!.category, WorkoutCategory.calisthenics);
+    expect(byId['boulder']!.exercises, isEmpty);
+
+    // Reimportar só as de academia não apaga as de calistenia.
+    await repo.importSeed([plan()]);
+    final after = await repo.getPlans();
+    expect(after, hasLength(3));
+    expect(
+      after.where((r) => r.plan.category == WorkoutCategory.calisthenics),
+      hasLength(2),
+    );
+  });
 }

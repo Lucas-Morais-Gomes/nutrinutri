@@ -31,6 +31,14 @@ const seedPlan = WorkoutPlan(
   ],
 );
 
+const boulderPlan = WorkoutPlan(
+  id: 'boulder',
+  title: 'Boulder',
+  category: WorkoutCategory.calisthenics,
+  weekdays: {1, 3, 5},
+  exercises: [],
+);
+
 void main() {
   late AppDatabase db;
   late ProviderContainer container;
@@ -180,6 +188,23 @@ void main() {
     await controller().finish(weightKg: 80);
     expect(diary.entries, hasLength(1));
   });
+
+  test(
+    'sessão livre sem exercícios pode ser finalizada e vai ao diário',
+    () async {
+      await WorkoutRepository(db).importSeed([boulderPlan]);
+      await controller().load('boulder');
+
+      expect(state().plan?.exercises, isEmpty);
+      clock.value = DateTime(2026, 12, 10, 10, 0, 30);
+      await controller().finish(weightKg: 80);
+
+      expect(diary.entries, hasLength(1));
+      expect(diary.entries.single.name, 'Treino: Boulder');
+      expect(diary.entries.single.type, EntryType.exercise);
+      expect(diary.entries.single.durationMinutes, 1);
+    },
+  );
 
   test('abandonar limpa o descanso e encerra a sessão', () async {
     await controller().load('ficha-b');

@@ -127,4 +127,36 @@ void main() {
 
     expect(plans.single.exercises.single.sets.single.weightKg, 12.5);
   });
+
+  test('categoria padrão é academia e calistenia é lida do JSON', () {
+    final plans = parseWorkoutPlans({
+      'plans': [
+        {
+          'id': 'ficha-a',
+          'title': 'Ficha A',
+          'weekdays': [1],
+          'exercises': [],
+        },
+        {
+          'id': 'calis-push',
+          'title': 'Calistenia — Push',
+          'category': 'calisthenics',
+          'weekdays': [2],
+          'exercises': [],
+        },
+        {
+          'id': 'boulder',
+          'title': 'Boulder',
+          'modality': 'calisthenics',
+          'weekdays': [1, 3, 5],
+          'exercises': [],
+        },
+      ],
+    });
+
+    expect(plans[0].category, WorkoutCategory.gym);
+    expect(plans[1].category, WorkoutCategory.calisthenics);
+    expect(plans[2].category, WorkoutCategory.calisthenics);
+    expect(WorkoutCategory.fromKey('desconhecida'), WorkoutCategory.gym);
+  });
 }

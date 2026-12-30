@@ -31,7 +31,12 @@ void main() {
       ]) {
         await v7.customStatement('DROP TABLE IF EXISTS $table');
       }
-      for (final column in ['rest_seconds', 'rest_vibration', 'rest_sound']) {
+      for (final column in [
+        'rest_seconds',
+        'rest_vibration',
+        'rest_sound',
+        'workout_category',
+      ]) {
         await v7.customStatement(
           'ALTER TABLE app_settings DROP COLUMN $column',
         );

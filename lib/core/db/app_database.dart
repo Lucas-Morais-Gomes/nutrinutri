@@ -90,6 +90,9 @@ class AppSettings extends Table with AuditColumns {
   /// Rest-finished notification sound key (none/beep/bell/system).
   TextColumn get restSound => text().withDefault(const Constant('beep'))();
 
+  /// Last workout category shown in the Treinos tab (gym/calisthenics).
+  TextColumn get workoutCategory => text().withDefault(const Constant('gym'))();
+
   /// Optional user-supplied guidance appended on top of the built-in
   /// nutritionist (food analysis) instructions.  The default behaviour and the
   /// strict-JSON response contract stay hardcoded; this only adds extra
@@ -126,6 +129,9 @@ class WorkoutPlans extends Table with AuditColumns {
   IntColumn get seedVersion => integer().withDefault(const Constant(1))();
   TextColumn get focus => text().nullable()();
   TextColumn get cardio => text().nullable()();
+
+  /// Routine the sheet belongs to: 'gym' or 'calisthenics'.
+  TextColumn get category => text().withDefault(const Constant('gym'))();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -206,7 +212,6 @@ class WorkoutRestStates extends Table {
   Set<Column> get primaryKey => {sessionId};
 }
 
-
 @DriftDatabase(
   tables: [
     DiaryEntries,
@@ -241,7 +246,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -276,6 +281,14 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(workoutSessions);
         await m.createTable(workoutSetRecords);
         await m.createTable(workoutRestStates);
+      }
+      if (from < 8) {
+        await m.addColumn(appSettings, appSettings.workoutCategory);
+        // Ao vir de antes da v7, a tabela de fichas acabou de ser criada já
+        // com a coluna de categoria; só falta adicioná-la quem vem da v7.
+        if (from >= 7) {
+          await m.addColumn(workoutPlans, workoutPlans.category);
+        }
       }
     },
   );

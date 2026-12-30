@@ -94,6 +94,17 @@ class _ActiveWorkoutPageState extends ConsumerState<ActiveWorkoutPage> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
+                if (plan.exercises.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 32),
+                    child: Text(
+                      l10n.workoutsFreeSession,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
                 for (final exercise in plan.exercises)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),

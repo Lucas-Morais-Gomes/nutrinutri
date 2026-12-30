@@ -2145,6 +2145,18 @@ class $AppSettingsTable extends AppSettings
     requiredDuringInsert: false,
     defaultValue: const Constant('beep'),
   );
+  static const VerificationMeta _workoutCategoryMeta = const VerificationMeta(
+    'workoutCategory',
+  );
+  @override
+  late final GeneratedColumn<String> workoutCategory = GeneratedColumn<String>(
+    'workout_category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('gym'),
+  );
   static const VerificationMeta _nutritionistInstructionsMeta =
       const VerificationMeta('nutritionistInstructions');
   @override
@@ -2182,6 +2194,7 @@ class $AppSettingsTable extends AppSettings
     restSeconds,
     restVibration,
     restSound,
+    workoutCategory,
     nutritionistInstructions,
     trainerInstructions,
   ];
@@ -2284,6 +2297,15 @@ class $AppSettingsTable extends AppSettings
         restSound.isAcceptableOrUnknown(data['rest_sound']!, _restSoundMeta),
       );
     }
+    if (data.containsKey('workout_category')) {
+      context.handle(
+        _workoutCategoryMeta,
+        workoutCategory.isAcceptableOrUnknown(
+          data['workout_category']!,
+          _workoutCategoryMeta,
+        ),
+      );
+    }
     if (data.containsKey('nutritionist_instructions')) {
       context.handle(
         _nutritionistInstructionsMeta,
@@ -2363,6 +2385,10 @@ class $AppSettingsTable extends AppSettings
         DriftSqlType.string,
         data['${effectivePrefix}rest_sound'],
       )!,
+      workoutCategory: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workout_category'],
+      )!,
       nutritionistInstructions: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}nutritionist_instructions'],
@@ -2403,6 +2429,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
   /// Rest-finished notification sound key (none/beep/bell/system).
   final String restSound;
 
+  /// Last workout category shown in the Treinos tab (gym/calisthenics).
+  final String workoutCategory;
+
   /// Optional user-supplied guidance appended on top of the built-in
   /// nutritionist (food analysis) instructions.  The default behaviour and the
   /// strict-JSON response contract stay hardcoded; this only adds extra
@@ -2428,6 +2457,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     required this.restSeconds,
     required this.restVibration,
     required this.restSound,
+    required this.workoutCategory,
     this.nutritionistInstructions,
     this.trainerInstructions,
   });
@@ -2457,6 +2487,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     map['rest_seconds'] = Variable<int>(restSeconds);
     map['rest_vibration'] = Variable<bool>(restVibration);
     map['rest_sound'] = Variable<String>(restSound);
+    map['workout_category'] = Variable<String>(workoutCategory);
     if (!nullToAbsent || nutritionistInstructions != null) {
       map['nutritionist_instructions'] = Variable<String>(
         nutritionistInstructions,
@@ -2493,6 +2524,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       restSeconds: Value(restSeconds),
       restVibration: Value(restVibration),
       restSound: Value(restSound),
+      workoutCategory: Value(workoutCategory),
       nutritionistInstructions: nutritionistInstructions == null && nullToAbsent
           ? const Value.absent()
           : Value(nutritionistInstructions),
@@ -2521,6 +2553,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       restSeconds: serializer.fromJson<int>(json['restSeconds']),
       restVibration: serializer.fromJson<bool>(json['restVibration']),
       restSound: serializer.fromJson<String>(json['restSound']),
+      workoutCategory: serializer.fromJson<String>(json['workoutCategory']),
       nutritionistInstructions: serializer.fromJson<String?>(
         json['nutritionistInstructions'],
       ),
@@ -2546,6 +2579,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       'restSeconds': serializer.toJson<int>(restSeconds),
       'restVibration': serializer.toJson<bool>(restVibration),
       'restSound': serializer.toJson<String>(restSound),
+      'workoutCategory': serializer.toJson<String>(workoutCategory),
       'nutritionistInstructions': serializer.toJson<String?>(
         nutritionistInstructions,
       ),
@@ -2567,6 +2601,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     int? restSeconds,
     bool? restVibration,
     String? restSound,
+    String? workoutCategory,
     Value<String?> nutritionistInstructions = const Value.absent(),
     Value<String?> trainerInstructions = const Value.absent(),
   }) => AppSettingsRow(
@@ -2587,6 +2622,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     restSeconds: restSeconds ?? this.restSeconds,
     restVibration: restVibration ?? this.restVibration,
     restSound: restSound ?? this.restSound,
+    workoutCategory: workoutCategory ?? this.workoutCategory,
     nutritionistInstructions: nutritionistInstructions.present
         ? nutritionistInstructions.value
         : this.nutritionistInstructions,
@@ -2617,6 +2653,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
           ? data.restVibration.value
           : this.restVibration,
       restSound: data.restSound.present ? data.restSound.value : this.restSound,
+      workoutCategory: data.workoutCategory.present
+          ? data.workoutCategory.value
+          : this.workoutCategory,
       nutritionistInstructions: data.nutritionistInstructions.present
           ? data.nutritionistInstructions.value
           : this.nutritionistInstructions,
@@ -2642,6 +2681,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
           ..write('restSeconds: $restSeconds, ')
           ..write('restVibration: $restVibration, ')
           ..write('restSound: $restSound, ')
+          ..write('workoutCategory: $workoutCategory, ')
           ..write('nutritionistInstructions: $nutritionistInstructions, ')
           ..write('trainerInstructions: $trainerInstructions')
           ..write(')'))
@@ -2663,6 +2703,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     restSeconds,
     restVibration,
     restSound,
+    workoutCategory,
     nutritionistInstructions,
     trainerInstructions,
   );
@@ -2683,6 +2724,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
           other.restSeconds == this.restSeconds &&
           other.restVibration == this.restVibration &&
           other.restSound == this.restSound &&
+          other.workoutCategory == this.workoutCategory &&
           other.nutritionistInstructions == this.nutritionistInstructions &&
           other.trainerInstructions == this.trainerInstructions);
 }
@@ -2701,6 +2743,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
   final Value<int> restSeconds;
   final Value<bool> restVibration;
   final Value<String> restSound;
+  final Value<String> workoutCategory;
   final Value<String?> nutritionistInstructions;
   final Value<String?> trainerInstructions;
   const AppSettingsCompanion({
@@ -2717,6 +2760,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     this.restSeconds = const Value.absent(),
     this.restVibration = const Value.absent(),
     this.restSound = const Value.absent(),
+    this.workoutCategory = const Value.absent(),
     this.nutritionistInstructions = const Value.absent(),
     this.trainerInstructions = const Value.absent(),
   });
@@ -2734,6 +2778,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     this.restSeconds = const Value.absent(),
     this.restVibration = const Value.absent(),
     this.restSound = const Value.absent(),
+    this.workoutCategory = const Value.absent(),
     this.nutritionistInstructions = const Value.absent(),
     this.trainerInstructions = const Value.absent(),
   });
@@ -2751,6 +2796,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     Expression<int>? restSeconds,
     Expression<bool>? restVibration,
     Expression<String>? restSound,
+    Expression<String>? workoutCategory,
     Expression<String>? nutritionistInstructions,
     Expression<String>? trainerInstructions,
   }) {
@@ -2768,6 +2814,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
       if (restSeconds != null) 'rest_seconds': restSeconds,
       if (restVibration != null) 'rest_vibration': restVibration,
       if (restSound != null) 'rest_sound': restSound,
+      if (workoutCategory != null) 'workout_category': workoutCategory,
       if (nutritionistInstructions != null)
         'nutritionist_instructions': nutritionistInstructions,
       if (trainerInstructions != null)
@@ -2789,6 +2836,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     Value<int>? restSeconds,
     Value<bool>? restVibration,
     Value<String>? restSound,
+    Value<String>? workoutCategory,
     Value<String?>? nutritionistInstructions,
     Value<String?>? trainerInstructions,
   }) {
@@ -2806,6 +2854,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
       restSeconds: restSeconds ?? this.restSeconds,
       restVibration: restVibration ?? this.restVibration,
       restSound: restSound ?? this.restSound,
+      workoutCategory: workoutCategory ?? this.workoutCategory,
       nutritionistInstructions:
           nutritionistInstructions ?? this.nutritionistInstructions,
       trainerInstructions: trainerInstructions ?? this.trainerInstructions,
@@ -2854,6 +2903,9 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     if (restSound.present) {
       map['rest_sound'] = Variable<String>(restSound.value);
     }
+    if (workoutCategory.present) {
+      map['workout_category'] = Variable<String>(workoutCategory.value);
+    }
     if (nutritionistInstructions.present) {
       map['nutritionist_instructions'] = Variable<String>(
         nutritionistInstructions.value,
@@ -2881,6 +2933,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
           ..write('restSeconds: $restSeconds, ')
           ..write('restVibration: $restVibration, ')
           ..write('restSound: $restSound, ')
+          ..write('workoutCategory: $workoutCategory, ')
           ..write('nutritionistInstructions: $nutritionistInstructions, ')
           ..write('trainerInstructions: $trainerInstructions')
           ..write(')'))
@@ -3218,6 +3271,18 @@ class $WorkoutPlansTable extends WorkoutPlans
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _categoryMeta = const VerificationMeta(
+    'category',
+  );
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('gym'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     updatedAt,
@@ -3231,6 +3296,7 @@ class $WorkoutPlansTable extends WorkoutPlans
     seedVersion,
     focus,
     cardio,
+    category,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3316,6 +3382,12 @@ class $WorkoutPlansTable extends WorkoutPlans
         cardio.isAcceptableOrUnknown(data['cardio']!, _cardioMeta),
       );
     }
+    if (data.containsKey('category')) {
+      context.handle(
+        _categoryMeta,
+        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
+      );
+    }
     return context;
   }
 
@@ -3369,6 +3441,10 @@ class $WorkoutPlansTable extends WorkoutPlans
         DriftSqlType.string,
         data['${effectivePrefix}cardio'],
       ),
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      )!,
     );
   }
 
@@ -3392,6 +3468,9 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
   final int seedVersion;
   final String? focus;
   final String? cardio;
+
+  /// Routine the sheet belongs to: 'gym' or 'calisthenics'.
+  final String category;
   const WorkoutPlanRow({
     required this.updatedAt,
     required this.updatedBy,
@@ -3404,6 +3483,7 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
     required this.seedVersion,
     this.focus,
     this.cardio,
+    required this.category,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3429,6 +3509,7 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
     if (!nullToAbsent || cardio != null) {
       map['cardio'] = Variable<String>(cardio);
     }
+    map['category'] = Variable<String>(category);
     return map;
   }
 
@@ -3455,6 +3536,7 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
       cardio: cardio == null && nullToAbsent
           ? const Value.absent()
           : Value(cardio),
+      category: Value(category),
     );
   }
 
@@ -3475,6 +3557,7 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
       seedVersion: serializer.fromJson<int>(json['seedVersion']),
       focus: serializer.fromJson<String?>(json['focus']),
       cardio: serializer.fromJson<String?>(json['cardio']),
+      category: serializer.fromJson<String>(json['category']),
     );
   }
   @override
@@ -3492,6 +3575,7 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
       'seedVersion': serializer.toJson<int>(seedVersion),
       'focus': serializer.toJson<String?>(focus),
       'cardio': serializer.toJson<String?>(cardio),
+      'category': serializer.toJson<String>(category),
     };
   }
 
@@ -3507,6 +3591,7 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
     int? seedVersion,
     Value<String?> focus = const Value.absent(),
     Value<String?> cardio = const Value.absent(),
+    String? category,
   }) => WorkoutPlanRow(
     updatedAt: updatedAt ?? this.updatedAt,
     updatedBy: updatedBy ?? this.updatedBy,
@@ -3519,6 +3604,7 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
     seedVersion: seedVersion ?? this.seedVersion,
     focus: focus.present ? focus.value : this.focus,
     cardio: cardio.present ? cardio.value : this.cardio,
+    category: category ?? this.category,
   );
   WorkoutPlanRow copyWithCompanion(WorkoutPlansCompanion data) {
     return WorkoutPlanRow(
@@ -3539,6 +3625,7 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
           : this.seedVersion,
       focus: data.focus.present ? data.focus.value : this.focus,
       cardio: data.cardio.present ? data.cardio.value : this.cardio,
+      category: data.category.present ? data.category.value : this.category,
     );
   }
 
@@ -3555,7 +3642,8 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
           ..write('coverAsset: $coverAsset, ')
           ..write('seedVersion: $seedVersion, ')
           ..write('focus: $focus, ')
-          ..write('cardio: $cardio')
+          ..write('cardio: $cardio, ')
+          ..write('category: $category')
           ..write(')'))
         .toString();
   }
@@ -3573,6 +3661,7 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
     seedVersion,
     focus,
     cardio,
+    category,
   );
   @override
   bool operator ==(Object other) =>
@@ -3588,7 +3677,8 @@ class WorkoutPlanRow extends DataClass implements Insertable<WorkoutPlanRow> {
           other.coverAsset == this.coverAsset &&
           other.seedVersion == this.seedVersion &&
           other.focus == this.focus &&
-          other.cardio == this.cardio);
+          other.cardio == this.cardio &&
+          other.category == this.category);
 }
 
 class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
@@ -3603,6 +3693,7 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
   final Value<int> seedVersion;
   final Value<String?> focus;
   final Value<String?> cardio;
+  final Value<String> category;
   final Value<int> rowid;
   const WorkoutPlansCompanion({
     this.updatedAt = const Value.absent(),
@@ -3616,6 +3707,7 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
     this.seedVersion = const Value.absent(),
     this.focus = const Value.absent(),
     this.cardio = const Value.absent(),
+    this.category = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   WorkoutPlansCompanion.insert({
@@ -3630,6 +3722,7 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
     this.seedVersion = const Value.absent(),
     this.focus = const Value.absent(),
     this.cardio = const Value.absent(),
+    this.category = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        title = Value(title),
@@ -3646,6 +3739,7 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
     Expression<int>? seedVersion,
     Expression<String>? focus,
     Expression<String>? cardio,
+    Expression<String>? category,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -3660,6 +3754,7 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
       if (seedVersion != null) 'seed_version': seedVersion,
       if (focus != null) 'focus': focus,
       if (cardio != null) 'cardio': cardio,
+      if (category != null) 'category': category,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3676,6 +3771,7 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
     Value<int>? seedVersion,
     Value<String?>? focus,
     Value<String?>? cardio,
+    Value<String>? category,
     Value<int>? rowid,
   }) {
     return WorkoutPlansCompanion(
@@ -3690,6 +3786,7 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
       seedVersion: seedVersion ?? this.seedVersion,
       focus: focus ?? this.focus,
       cardio: cardio ?? this.cardio,
+      category: category ?? this.category,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3730,6 +3827,9 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
     if (cardio.present) {
       map['cardio'] = Variable<String>(cardio.value);
     }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3750,6 +3850,7 @@ class WorkoutPlansCompanion extends UpdateCompanion<WorkoutPlanRow> {
           ..write('seedVersion: $seedVersion, ')
           ..write('focus: $focus, ')
           ..write('cardio: $cardio, ')
+          ..write('category: $category, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -7543,6 +7644,7 @@ typedef $$AppSettingsTableCreateCompanionBuilder =
       Value<int> restSeconds,
       Value<bool> restVibration,
       Value<String> restSound,
+      Value<String> workoutCategory,
       Value<String?> nutritionistInstructions,
       Value<String?> trainerInstructions,
     });
@@ -7561,6 +7663,7 @@ typedef $$AppSettingsTableUpdateCompanionBuilder =
       Value<int> restSeconds,
       Value<bool> restVibration,
       Value<String> restSound,
+      Value<String> workoutCategory,
       Value<String?> nutritionistInstructions,
       Value<String?> trainerInstructions,
     });
@@ -7636,6 +7739,11 @@ class $$AppSettingsTableFilterComposer
 
   ColumnFilters<String> get restSound => $composableBuilder(
     column: $table.restSound,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workoutCategory => $composableBuilder(
+    column: $table.workoutCategory,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7724,6 +7832,11 @@ class $$AppSettingsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get workoutCategory => $composableBuilder(
+    column: $table.workoutCategory,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get nutritionistInstructions => $composableBuilder(
     column: $table.nutritionistInstructions,
     builder: (column) => ColumnOrderings(column),
@@ -7791,6 +7904,11 @@ class $$AppSettingsTableAnnotationComposer
   GeneratedColumn<String> get restSound =>
       $composableBuilder(column: $table.restSound, builder: (column) => column);
 
+  GeneratedColumn<String> get workoutCategory => $composableBuilder(
+    column: $table.workoutCategory,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get nutritionistInstructions => $composableBuilder(
     column: $table.nutritionistInstructions,
     builder: (column) => column,
@@ -7846,6 +7964,7 @@ class $$AppSettingsTableTableManager
                 Value<int> restSeconds = const Value.absent(),
                 Value<bool> restVibration = const Value.absent(),
                 Value<String> restSound = const Value.absent(),
+                Value<String> workoutCategory = const Value.absent(),
                 Value<String?> nutritionistInstructions = const Value.absent(),
                 Value<String?> trainerInstructions = const Value.absent(),
               }) => AppSettingsCompanion(
@@ -7862,6 +7981,7 @@ class $$AppSettingsTableTableManager
                 restSeconds: restSeconds,
                 restVibration: restVibration,
                 restSound: restSound,
+                workoutCategory: workoutCategory,
                 nutritionistInstructions: nutritionistInstructions,
                 trainerInstructions: trainerInstructions,
               ),
@@ -7880,6 +8000,7 @@ class $$AppSettingsTableTableManager
                 Value<int> restSeconds = const Value.absent(),
                 Value<bool> restVibration = const Value.absent(),
                 Value<String> restSound = const Value.absent(),
+                Value<String> workoutCategory = const Value.absent(),
                 Value<String?> nutritionistInstructions = const Value.absent(),
                 Value<String?> trainerInstructions = const Value.absent(),
               }) => AppSettingsCompanion.insert(
@@ -7896,6 +8017,7 @@ class $$AppSettingsTableTableManager
                 restSeconds: restSeconds,
                 restVibration: restVibration,
                 restSound: restSound,
+                workoutCategory: workoutCategory,
                 nutritionistInstructions: nutritionistInstructions,
                 trainerInstructions: trainerInstructions,
               ),
@@ -8076,6 +8198,7 @@ typedef $$WorkoutPlansTableCreateCompanionBuilder =
       Value<int> seedVersion,
       Value<String?> focus,
       Value<String?> cardio,
+      Value<String> category,
       Value<int> rowid,
     });
 typedef $$WorkoutPlansTableUpdateCompanionBuilder =
@@ -8091,6 +8214,7 @@ typedef $$WorkoutPlansTableUpdateCompanionBuilder =
       Value<int> seedVersion,
       Value<String?> focus,
       Value<String?> cardio,
+      Value<String> category,
       Value<int> rowid,
     });
 
@@ -8155,6 +8279,11 @@ class $$WorkoutPlansTableFilterComposer
 
   ColumnFilters<String> get cardio => $composableBuilder(
     column: $table.cardio,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get category => $composableBuilder(
+    column: $table.category,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -8222,6 +8351,11 @@ class $$WorkoutPlansTableOrderingComposer
     column: $table.cardio,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$WorkoutPlansTableAnnotationComposer
@@ -8271,6 +8405,9 @@ class $$WorkoutPlansTableAnnotationComposer
 
   GeneratedColumn<String> get cardio =>
       $composableBuilder(column: $table.cardio, builder: (column) => column);
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
 }
 
 class $$WorkoutPlansTableTableManager
@@ -8315,6 +8452,7 @@ class $$WorkoutPlansTableTableManager
                 Value<int> seedVersion = const Value.absent(),
                 Value<String?> focus = const Value.absent(),
                 Value<String?> cardio = const Value.absent(),
+                Value<String> category = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => WorkoutPlansCompanion(
                 updatedAt: updatedAt,
@@ -8328,6 +8466,7 @@ class $$WorkoutPlansTableTableManager
                 seedVersion: seedVersion,
                 focus: focus,
                 cardio: cardio,
+                category: category,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -8343,6 +8482,7 @@ class $$WorkoutPlansTableTableManager
                 Value<int> seedVersion = const Value.absent(),
                 Value<String?> focus = const Value.absent(),
                 Value<String?> cardio = const Value.absent(),
+                Value<String> category = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => WorkoutPlansCompanion.insert(
                 updatedAt: updatedAt,
@@ -8356,6 +8496,7 @@ class $$WorkoutPlansTableTableManager
                 seedVersion: seedVersion,
                 focus: focus,
                 cardio: cardio,
+                category: category,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

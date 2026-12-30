@@ -652,6 +652,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get workoutsAll => 'Todas as fichas';
 
   @override
+  String get workoutsModeGym => 'Academia';
+
+  @override
+  String get workoutsModeCalisthenics => 'Calistenia';
+
+  @override
+  String get workoutsEmpty => 'Nenhuma ficha nesta rotina.';
+
+  @override
+  String get workoutsFreeSession =>
+      'Sessão livre: use o cronômetro e finalize ao terminar.';
+
+  @override
   String get workoutsStart => 'Iniciar treino';
 
   @override

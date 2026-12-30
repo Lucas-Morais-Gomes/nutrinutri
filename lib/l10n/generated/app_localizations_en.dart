@@ -647,6 +647,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workoutsAll => 'All workout sheets';
 
   @override
+  String get workoutsModeGym => 'Gym';
+
+  @override
+  String get workoutsModeCalisthenics => 'Calisthenics';
+
+  @override
+  String get workoutsEmpty => 'No sheets in this routine.';
+
+  @override
+  String get workoutsFreeSession =>
+      'Free session: use the timer and finish when done.';
+
+  @override
   String get workoutsStart => 'Start workout';
 
   @override

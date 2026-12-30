@@ -1210,6 +1210,30 @@ abstract class AppLocalizations {
   /// **'All workout sheets'**
   String get workoutsAll;
 
+  /// No description provided for @workoutsModeGym.
+  ///
+  /// In en, this message translates to:
+  /// **'Gym'**
+  String get workoutsModeGym;
+
+  /// No description provided for @workoutsModeCalisthenics.
+  ///
+  /// In en, this message translates to:
+  /// **'Calisthenics'**
+  String get workoutsModeCalisthenics;
+
+  /// No description provided for @workoutsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No sheets in this routine.'**
+  String get workoutsEmpty;
+
+  /// No description provided for @workoutsFreeSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Free session: use the timer and finish when done.'**
+  String get workoutsFreeSession;
+
   /// No description provided for @workoutsStart.
   ///
   /// In en, this message translates to:

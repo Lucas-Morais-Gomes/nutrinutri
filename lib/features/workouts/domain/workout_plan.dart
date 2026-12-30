@@ -1,3 +1,22 @@
+/// Groups sheets by training style so the user can switch between the gym
+/// routine and the calisthenics routine without losing either one.
+enum WorkoutCategory {
+  gym('gym'),
+  calisthenics('calisthenics');
+
+  const WorkoutCategory(this.key);
+
+  final String key;
+
+  static WorkoutCategory fromKey(Object? value) {
+    final text = (value ?? '').toString().trim().toLowerCase();
+    for (final category in values) {
+      if (category.key == text || category.name == text) return category;
+    }
+    return WorkoutCategory.gym;
+  }
+}
+
 /// A workout sheet (ficha) with its weekly days and exercise prescriptions.
 class WorkoutPlan {
   const WorkoutPlan({
@@ -9,6 +28,7 @@ class WorkoutPlan {
     this.seedVersion = 1,
     this.focus,
     this.cardio,
+    this.category = WorkoutCategory.gym,
     required this.exercises,
   });
 
@@ -26,6 +46,9 @@ class WorkoutPlan {
 
   /// Cardio recommendation after the strength work, e.g. "20 min treadmill".
   final String? cardio;
+
+  /// Gym or calisthenics routine.
+  final WorkoutCategory category;
   final List<WorkoutExercise> exercises;
 
   WorkoutPlan copyWith({
@@ -37,6 +60,7 @@ class WorkoutPlan {
     int? seedVersion,
     String? focus,
     String? cardio,
+    WorkoutCategory? category,
     List<WorkoutExercise>? exercises,
   }) {
     return WorkoutPlan(
@@ -48,6 +72,7 @@ class WorkoutPlan {
       seedVersion: seedVersion ?? this.seedVersion,
       focus: focus ?? this.focus,
       cardio: cardio ?? this.cardio,
+      category: category ?? this.category,
       exercises: exercises ?? this.exercises,
     );
   }
@@ -175,6 +200,7 @@ List<WorkoutPlan> parseWorkoutPlans(Object? raw) {
         seedVersion: _asInt(item['seedVersion']) ?? 1,
         focus: _nullableString(item['focus']),
         cardio: _nullableString(item['cardio']),
+        category: WorkoutCategory.fromKey(item['category'] ?? item['modality']),
         exercises: exercises,
       ),
     );

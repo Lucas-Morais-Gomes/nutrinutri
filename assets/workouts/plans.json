@@ -120,7 +120,8 @@
           "photoAsset": "assets/workouts/triceps-corda-photo.webp",
           "previewAsset": "assets/workouts/triceps-corda-preview.webp"
         }
-      ]
+      ],
+      "category": "gym"
     },
     {
       "id": "ficha-b",
@@ -227,7 +228,8 @@
           "photoAsset": "assets/workouts/panturrilha-sentada-photo.webp",
           "previewAsset": "assets/workouts/panturrilha-sentada-preview.webp"
         }
-      ]
+      ],
+      "category": "gym"
     },
     {
       "id": "ficha-c",
@@ -365,7 +367,8 @@
           "photoAsset": "assets/workouts/rosca-martelo-photo.webp",
           "previewAsset": "assets/workouts/rosca-martelo-preview.webp"
         }
-      ]
+      ],
+      "category": "gym"
     },
     {
       "id": "ficha-d",
@@ -489,7 +492,8 @@
           "photoAsset": "assets/workouts/prancha-photo.webp",
           "previewAsset": "assets/workouts/prancha-preview.webp"
         }
-      ]
+      ],
+      "category": "gym"
     },
     {
       "id": "ficha-e",
@@ -614,7 +618,340 @@
           "photoAsset": "assets/workouts/rosca-alternada-photo.webp",
           "previewAsset": "assets/workouts/rosca-alternada-preview.webp"
         }
+      ],
+      "category": "gym"
+    },
+    {
+      "id": "calistenia-push",
+      "title": "Calistenia — Push",
+      "category": "calisthenics",
+      "weekdays": [
+        2
+      ],
+      "focus": "Terça — peito, ombros e tríceps.",
+      "exercises": [
+        {
+          "id": "flexao-tradicional",
+          "name": "Flexão tradicional",
+          "muscleGroup": "peito",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 0
+            },
+            {
+              "reps": 10,
+              "weightKg": 0
+            },
+            {
+              "reps": 10,
+              "weightKg": 0
+            }
+          ],
+          "notes": "3 séries de 8 a 12 repetições. Alternativa: apoie as mãos em uma superfície elevada.",
+          "photoAsset": "assets/workouts/flexao-tradicional-photo.webp",
+          "previewAsset": "assets/workouts/flexao-tradicional-preview.webp"
+        },
+        {
+          "id": "pike-push-up",
+          "name": "Pike push-up",
+          "muscleGroup": "ombros",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 0
+            },
+            {
+              "reps": 8,
+              "weightKg": 0
+            }
+          ],
+          "notes": "2 séries de 6 a 10 repetições. Foco nos ombros.",
+          "photoAsset": "assets/workouts/pike-push-up-photo.webp",
+          "previewAsset": "assets/workouts/pike-push-up-preview.webp"
+        },
+        {
+          "id": "flexao-diamante",
+          "name": "Flexão diamante",
+          "muscleGroup": "triceps",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 0
+            },
+            {
+              "reps": 8,
+              "weightKg": 0
+            }
+          ],
+          "notes": "2 séries de 6 a 10 repetições. Alternativa: flexão tradicional com as mãos mais próximas.",
+          "photoAsset": "assets/workouts/flexao-diamante-photo.webp",
+          "previewAsset": "assets/workouts/flexao-diamante-preview.webp"
+        },
+        {
+          "id": "hollow-body-hold",
+          "name": "Hollow body hold",
+          "muscleGroup": "abdomen",
+          "sets": [
+            {
+              "reps": 0,
+              "weightKg": 0,
+              "durationSeconds": 20
+            },
+            {
+              "reps": 0,
+              "weightKg": 0,
+              "durationSeconds": 20
+            },
+            {
+              "reps": 0,
+              "weightKg": 0,
+              "durationSeconds": 20
+            }
+          ],
+          "notes": "3 séries de 15 a 25 segundos.",
+          "photoAsset": "assets/workouts/hollow-body-hold-photo.webp",
+          "previewAsset": "assets/workouts/hollow-body-hold-preview.webp"
+        }
       ]
+    },
+    {
+      "id": "calistenia-legs",
+      "title": "Calistenia — Legs",
+      "category": "calisthenics",
+      "weekdays": [
+        4
+      ],
+      "focus": "Quinta — quadríceps, posteriores, glúteos e abdômen.",
+      "exercises": [
+        {
+          "id": "agachamento-calistenia",
+          "name": "Agachamento",
+          "muscleGroup": "pernas",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "notes": "3 séries de 12 a 15 repetições.",
+          "photoAsset": "assets/workouts/agachamento-calistenia-photo.webp",
+          "previewAsset": "assets/workouts/agachamento-calistenia-preview.webp"
+        },
+        {
+          "id": "afundo-atras",
+          "name": "Afundo para trás",
+          "muscleGroup": "pernas",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 0
+            },
+            {
+              "reps": 10,
+              "weightKg": 0
+            },
+            {
+              "reps": 10,
+              "weightKg": 0
+            }
+          ],
+          "notes": "3 séries de 10 repetições por perna.",
+          "photoAsset": "assets/workouts/afundo-atras-photo.webp",
+          "previewAsset": "assets/workouts/afundo-atras-preview.webp"
+        },
+        {
+          "id": "elevacao-pelvica",
+          "name": "Elevação pélvica",
+          "muscleGroup": "pernas",
+          "sets": [
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            }
+          ],
+          "notes": "3 séries de 15 repetições.",
+          "photoAsset": "assets/workouts/elevacao-pelvica-photo.webp",
+          "previewAsset": "assets/workouts/elevacao-pelvica-preview.webp"
+        },
+        {
+          "id": "hamstring-slides",
+          "name": "Hamstring slides",
+          "muscleGroup": "pernas",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 0
+            },
+            {
+              "reps": 10,
+              "weightKg": 0
+            }
+          ],
+          "notes": "2 séries de 8 a 10 repetições. Use uma toalha em piso que permita deslizamento.",
+          "photoAsset": "assets/workouts/hamstring-slides-photo.webp",
+          "previewAsset": "assets/workouts/hamstring-slides-preview.webp"
+        },
+        {
+          "id": "reverse-crunch",
+          "name": "Reverse crunch",
+          "muscleGroup": "abdomen",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "notes": "3 séries de 12 a 15 repetições.",
+          "photoAsset": "assets/workouts/reverse-crunch-photo.webp",
+          "previewAsset": "assets/workouts/reverse-crunch-preview.webp"
+        }
+      ]
+    },
+    {
+      "id": "calistenia-pull",
+      "title": "Calistenia — Pull",
+      "category": "calisthenics",
+      "weekdays": [
+        6
+      ],
+      "focus": "Sábado — costas, bíceps, antebraços e abdômen.",
+      "exercises": [
+        {
+          "id": "remada-curvada-mochila",
+          "name": "Remada curvada com mochila",
+          "muscleGroup": "costas",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "notes": "3 séries de 12 a 15 repetições. Coloque livros na mochila.",
+          "photoAsset": "assets/workouts/remada-curvada-mochila-photo.webp",
+          "previewAsset": "assets/workouts/remada-curvada-mochila-preview.webp"
+        },
+        {
+          "id": "remada-toalha",
+          "name": "Remada com toalha",
+          "muscleGroup": "costas",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 0
+            },
+            {
+              "reps": 12,
+              "weightKg": 0
+            }
+          ],
+          "notes": "2 séries de 12 a 15 repetições. Faça resistência com as pernas.",
+          "photoAsset": "assets/workouts/remada-toalha-photo.webp",
+          "previewAsset": "assets/workouts/remada-toalha-preview.webp"
+        },
+        {
+          "id": "rosca-biceps-mochila",
+          "name": "Rosca bíceps com mochila",
+          "muscleGroup": "biceps",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 0
+            },
+            {
+              "reps": 10,
+              "weightKg": 0
+            },
+            {
+              "reps": 10,
+              "weightKg": 0
+            }
+          ],
+          "notes": "3 séries de 10 a 12 repetições. Use a mochila com livros.",
+          "photoAsset": "assets/workouts/rosca-biceps-mochila-photo.webp",
+          "previewAsset": "assets/workouts/rosca-biceps-mochila-preview.webp"
+        },
+        {
+          "id": "extensao-punho",
+          "name": "Extensão de punho",
+          "muscleGroup": "antebraco",
+          "sets": [
+            {
+              "reps": 15,
+              "weightKg": 0
+            },
+            {
+              "reps": 15,
+              "weightKg": 0
+            }
+          ],
+          "notes": "2 séries de 15 repetições. Use uma garrafa pequena com água.",
+          "photoAsset": "assets/workouts/extensao-punho-photo.webp",
+          "previewAsset": "assets/workouts/extensao-punho-preview.webp"
+        },
+        {
+          "id": "seated-leg-lifts",
+          "name": "Seated leg lifts",
+          "muscleGroup": "abdomen",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 0
+            },
+            {
+              "reps": 10,
+              "weightKg": 0
+            }
+          ],
+          "notes": "2 séries de 10 repetições.",
+          "photoAsset": "assets/workouts/seated-leg-lifts-photo.webp",
+          "previewAsset": "assets/workouts/seated-leg-lifts-preview.webp"
+        }
+      ]
+    },
+    {
+      "id": "boulder",
+      "title": "Boulder",
+      "category": "calisthenics",
+      "weekdays": [
+        1,
+        3,
+        5
+      ],
+      "focus": "Segunda, quarta e sexta — escalada em bloco.",
+      "exercises": []
     }
   ]
 }
