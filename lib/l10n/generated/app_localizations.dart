@@ -1606,6 +1606,12 @@ abstract class AppLocalizations {
   /// **'Health Connect (watch)'**
   String get healthSectionTitle;
 
+  /// No description provided for @healthConnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect'**
+  String get healthConnectTitle;
+
   /// No description provided for @healthCardTitle.
   ///
   /// In en, this message translates to:

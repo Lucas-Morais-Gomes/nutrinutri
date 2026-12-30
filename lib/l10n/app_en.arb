@@ -478,6 +478,7 @@
   "settingsNotificationsDeniedTitle": "Notifications blocked",
   "settingsNotificationsDeniedBody": "The system did not show the permission request. Open the app settings and allow notifications.",
   "healthSectionTitle": "Health Connect (watch)",
+  "healthConnectTitle": "Health Connect",
   "healthCardTitle": "Watch data",
   "healthUnavailable": "Health Connect is unavailable on this device.",
   "healthUpdateRequired": "Update Health Connect to read watch data.",

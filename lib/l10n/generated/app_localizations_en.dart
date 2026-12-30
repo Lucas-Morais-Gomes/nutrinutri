@@ -869,6 +869,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get healthSectionTitle => 'Health Connect (watch)';
 
   @override
+  String get healthConnectTitle => 'Health Connect';
+
+  @override
   String get healthCardTitle => 'Watch data';
 
   @override

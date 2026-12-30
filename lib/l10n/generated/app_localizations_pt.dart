@@ -874,6 +874,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get healthSectionTitle => 'Health Connect (relógio)';
 
   @override
+  String get healthConnectTitle => 'Health Connect';
+
+  @override
   String get healthCardTitle => 'Dados do relógio';
 
   @override

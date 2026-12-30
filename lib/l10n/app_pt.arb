@@ -251,6 +251,7 @@
   "settingsNotificationsDeniedTitle": "Notificações bloqueadas",
   "settingsNotificationsDeniedBody": "O sistema não mostrou o pedido de permissão. Abra as configurações do app e permita as notificações.",
   "healthSectionTitle": "Health Connect (relógio)",
+  "healthConnectTitle": "Health Connect",
   "healthCardTitle": "Dados do relógio",
   "healthUnavailable": "Health Connect indisponível neste aparelho.",
   "healthUpdateRequired": "Atualize o Health Connect para ler os dados do relógio.",

@@ -9,6 +9,7 @@ import 'package:nutrinutri/core/providers.dart';
 import 'package:nutrinutri/core/services/google_user_info.dart';
 import 'package:nutrinutri/core/utils/platform_helper.dart';
 import 'package:nutrinutri/core/widgets/responsive_center.dart';
+import 'package:nutrinutri/features/health/presentation/widgets/health_settings_tile.dart';
 import 'package:nutrinutri/features/settings/presentation/managers/settings_form_manager.dart';
 import 'package:nutrinutri/features/settings/presentation/settings_controller.dart';
 import 'package:nutrinutri/features/settings/presentation/widgets/ai_configuration_section.dart';
@@ -391,6 +392,8 @@ class _SettingsSections extends StatelessWidget {
           onVibrationChanged: onRestVibrationChanged,
           onSoundChanged: onRestSoundChanged,
         ),
+        const _SettingsSectionBreak(),
+        const HealthSettingsTile(),
         const _SettingsSectionBreak(),
         _AboutSection(onOpenLicenses: onOpenLicenses),
       ],
