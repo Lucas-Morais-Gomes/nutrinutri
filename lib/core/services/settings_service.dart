@@ -151,6 +151,34 @@ class SettingsService {
         kDefaultTrainerInstructions;
   }
 
+  Future<void> saveHealthSyncEnabled(bool enabled) async {
+    await _updateSettings(healthSyncEnabled: Value(enabled));
+  }
+
+  Future<bool> getHealthSyncEnabled() async {
+    return (await _settings())?.healthSyncEnabled ?? false;
+  }
+
+  Future<void> saveHealthLastSyncAt(int? millis) async {
+    await _updateSettings(healthLastSyncAt: Value(millis));
+  }
+
+  Future<int?> getHealthLastSyncAt() async {
+    return (await _settings())?.healthLastSyncAt;
+  }
+
+  Future<void> saveHealthLastSyncError(String? message) async {
+    await _updateSettings(
+      healthLastSyncError: Value(
+        message?.trim().isEmpty == true ? null : message?.trim(),
+      ),
+    );
+  }
+
+  Future<String?> getHealthLastSyncError() async {
+    return (await _settings())?.healthLastSyncError;
+  }
+
   Future<void> saveUserProfile({
     required int age,
     required double weight, // kg
@@ -271,6 +299,9 @@ class SettingsService {
     Value<String> workoutCategory = const Value.absent(),
     Value<String?> nutritionistInstructions = const Value.absent(),
     Value<String?> trainerInstructions = const Value.absent(),
+    Value<bool> healthSyncEnabled = const Value.absent(),
+    Value<int?> healthLastSyncAt = const Value.absent(),
+    Value<String?> healthLastSyncError = const Value.absent(),
   }) async {
     final audit = await _audit();
     final existing = await _settings();
@@ -307,6 +338,15 @@ class SettingsService {
     final nextTrainerInstructions = trainerInstructions.present
         ? trainerInstructions.value
         : existing?.trainerInstructions;
+    final nextHealthSyncEnabled = healthSyncEnabled.present
+        ? healthSyncEnabled.value
+        : (existing?.healthSyncEnabled ?? false);
+    final nextHealthLastSyncAt = healthLastSyncAt.present
+        ? healthLastSyncAt.value
+        : existing?.healthLastSyncAt;
+    final nextHealthLastSyncError = healthLastSyncError.present
+        ? healthLastSyncError.value
+        : existing?.healthLastSyncError;
 
     await _db
         .into(_db.appSettings)
@@ -325,6 +365,9 @@ class SettingsService {
             workoutCategory: Value(nextWorkoutCategory),
             nutritionistInstructions: Value(nextNutritionistInstructions),
             trainerInstructions: Value(nextTrainerInstructions),
+            healthSyncEnabled: Value(nextHealthSyncEnabled),
+            healthLastSyncAt: Value(nextHealthLastSyncAt),
+            healthLastSyncError: Value(nextHealthLastSyncError),
             updatedAt: Value(audit.now),
             updatedBy: Value(audit.deviceId),
             deletedAt: const Value(null),
