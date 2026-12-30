@@ -1,6 +1,6 @@
 package sk.popelis.nutrinutri
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import android.content.Context
@@ -11,9 +11,10 @@ import android.os.PowerManager
 import android.provider.Settings
 import com.google.android.gms.oss.licenses.OssLicensesMenuActivity
 
-class MainActivity : FlutterActivity() {
+class MainActivity : FlutterFragmentActivity() {
     private val LICENSES_CHANNEL = "sk.popelis.nutrinutri/licenses"
     private val NOTIFICATIONS_CHANNEL = "sk.popelis.nutrinutri/notifications"
+    private val HEALTH_CHANNEL = "sk.popelis.nutrinutri/health"
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -61,6 +62,26 @@ class MainActivity : FlutterActivity() {
                     }
                 }
                 else -> result.notImplemented()
+            }
+        }
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, HEALTH_CHANNEL).setMethodCallHandler { call, result ->
+            if (call.method == "openHealthConnectSettings") {
+                try {
+                    startActivity(Intent("androidx.health.ACTION_HEALTH_CONNECT_SETTINGS"))
+                    result.success(null)
+                } catch (error: Exception) {
+                    try {
+                        val fallback = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                            .setData(Uri.parse("package:com.google.android.apps.healthdata"))
+                        startActivity(fallback)
+                        result.success(null)
+                    } catch (fallbackError: Exception) {
+                        result.error("settings_unavailable", fallbackError.message, null)
+                    }
+                }
+            } else {
+                result.notImplemented()
             }
         }
     }
