@@ -21,6 +21,7 @@ void main() {
       await v7
           .into(v7.appSettings)
           .insert(AppSettingsCompanion.insert(id: const Value(1)));
+      await v7.customStatement('DROP TABLE IF EXISTS health_days');
       for (final table in [
         'workout_rest_states',
         'workout_set_records',
@@ -36,6 +37,9 @@ void main() {
         'rest_vibration',
         'rest_sound',
         'workout_category',
+        'health_sync_enabled',
+        'health_last_sync_at',
+        'health_last_sync_error',
       ]) {
         await v7.customStatement(
           'ALTER TABLE app_settings DROP COLUMN $column',

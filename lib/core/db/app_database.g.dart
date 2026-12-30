@@ -2157,6 +2157,43 @@ class $AppSettingsTable extends AppSettings
     requiredDuringInsert: false,
     defaultValue: const Constant('gym'),
   );
+  static const VerificationMeta _healthSyncEnabledMeta = const VerificationMeta(
+    'healthSyncEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> healthSyncEnabled = GeneratedColumn<bool>(
+    'health_sync_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("health_sync_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _healthLastSyncAtMeta = const VerificationMeta(
+    'healthLastSyncAt',
+  );
+  @override
+  late final GeneratedColumn<int> healthLastSyncAt = GeneratedColumn<int>(
+    'health_last_sync_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _healthLastSyncErrorMeta =
+      const VerificationMeta('healthLastSyncError');
+  @override
+  late final GeneratedColumn<String> healthLastSyncError =
+      GeneratedColumn<String>(
+        'health_last_sync_error',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
   static const VerificationMeta _nutritionistInstructionsMeta =
       const VerificationMeta('nutritionistInstructions');
   @override
@@ -2195,6 +2232,9 @@ class $AppSettingsTable extends AppSettings
     restVibration,
     restSound,
     workoutCategory,
+    healthSyncEnabled,
+    healthLastSyncAt,
+    healthLastSyncError,
     nutritionistInstructions,
     trainerInstructions,
   ];
@@ -2306,6 +2346,33 @@ class $AppSettingsTable extends AppSettings
         ),
       );
     }
+    if (data.containsKey('health_sync_enabled')) {
+      context.handle(
+        _healthSyncEnabledMeta,
+        healthSyncEnabled.isAcceptableOrUnknown(
+          data['health_sync_enabled']!,
+          _healthSyncEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('health_last_sync_at')) {
+      context.handle(
+        _healthLastSyncAtMeta,
+        healthLastSyncAt.isAcceptableOrUnknown(
+          data['health_last_sync_at']!,
+          _healthLastSyncAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('health_last_sync_error')) {
+      context.handle(
+        _healthLastSyncErrorMeta,
+        healthLastSyncError.isAcceptableOrUnknown(
+          data['health_last_sync_error']!,
+          _healthLastSyncErrorMeta,
+        ),
+      );
+    }
     if (data.containsKey('nutritionist_instructions')) {
       context.handle(
         _nutritionistInstructionsMeta,
@@ -2389,6 +2456,18 @@ class $AppSettingsTable extends AppSettings
         DriftSqlType.string,
         data['${effectivePrefix}workout_category'],
       )!,
+      healthSyncEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}health_sync_enabled'],
+      )!,
+      healthLastSyncAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}health_last_sync_at'],
+      ),
+      healthLastSyncError: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}health_last_sync_error'],
+      ),
       nutritionistInstructions: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}nutritionist_instructions'],
@@ -2432,6 +2511,15 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
   /// Last workout category shown in the Treinos tab (gym/calisthenics).
   final String workoutCategory;
 
+  /// Whether Health Connect data is synced automatically and shown.
+  final bool healthSyncEnabled;
+
+  /// Epoch milliseconds of the last successful Health Connect sync.
+  final int? healthLastSyncAt;
+
+  /// Last Health Connect sync error message, cleared on success.
+  final String? healthLastSyncError;
+
   /// Optional user-supplied guidance appended on top of the built-in
   /// nutritionist (food analysis) instructions.  The default behaviour and the
   /// strict-JSON response contract stay hardcoded; this only adds extra
@@ -2458,6 +2546,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     required this.restVibration,
     required this.restSound,
     required this.workoutCategory,
+    required this.healthSyncEnabled,
+    this.healthLastSyncAt,
+    this.healthLastSyncError,
     this.nutritionistInstructions,
     this.trainerInstructions,
   });
@@ -2488,6 +2579,13 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     map['rest_vibration'] = Variable<bool>(restVibration);
     map['rest_sound'] = Variable<String>(restSound);
     map['workout_category'] = Variable<String>(workoutCategory);
+    map['health_sync_enabled'] = Variable<bool>(healthSyncEnabled);
+    if (!nullToAbsent || healthLastSyncAt != null) {
+      map['health_last_sync_at'] = Variable<int>(healthLastSyncAt);
+    }
+    if (!nullToAbsent || healthLastSyncError != null) {
+      map['health_last_sync_error'] = Variable<String>(healthLastSyncError);
+    }
     if (!nullToAbsent || nutritionistInstructions != null) {
       map['nutritionist_instructions'] = Variable<String>(
         nutritionistInstructions,
@@ -2525,6 +2623,13 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       restVibration: Value(restVibration),
       restSound: Value(restSound),
       workoutCategory: Value(workoutCategory),
+      healthSyncEnabled: Value(healthSyncEnabled),
+      healthLastSyncAt: healthLastSyncAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(healthLastSyncAt),
+      healthLastSyncError: healthLastSyncError == null && nullToAbsent
+          ? const Value.absent()
+          : Value(healthLastSyncError),
       nutritionistInstructions: nutritionistInstructions == null && nullToAbsent
           ? const Value.absent()
           : Value(nutritionistInstructions),
@@ -2554,6 +2659,11 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       restVibration: serializer.fromJson<bool>(json['restVibration']),
       restSound: serializer.fromJson<String>(json['restSound']),
       workoutCategory: serializer.fromJson<String>(json['workoutCategory']),
+      healthSyncEnabled: serializer.fromJson<bool>(json['healthSyncEnabled']),
+      healthLastSyncAt: serializer.fromJson<int?>(json['healthLastSyncAt']),
+      healthLastSyncError: serializer.fromJson<String?>(
+        json['healthLastSyncError'],
+      ),
       nutritionistInstructions: serializer.fromJson<String?>(
         json['nutritionistInstructions'],
       ),
@@ -2580,6 +2690,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       'restVibration': serializer.toJson<bool>(restVibration),
       'restSound': serializer.toJson<String>(restSound),
       'workoutCategory': serializer.toJson<String>(workoutCategory),
+      'healthSyncEnabled': serializer.toJson<bool>(healthSyncEnabled),
+      'healthLastSyncAt': serializer.toJson<int?>(healthLastSyncAt),
+      'healthLastSyncError': serializer.toJson<String?>(healthLastSyncError),
       'nutritionistInstructions': serializer.toJson<String?>(
         nutritionistInstructions,
       ),
@@ -2602,6 +2715,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     bool? restVibration,
     String? restSound,
     String? workoutCategory,
+    bool? healthSyncEnabled,
+    Value<int?> healthLastSyncAt = const Value.absent(),
+    Value<String?> healthLastSyncError = const Value.absent(),
     Value<String?> nutritionistInstructions = const Value.absent(),
     Value<String?> trainerInstructions = const Value.absent(),
   }) => AppSettingsRow(
@@ -2623,6 +2739,13 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     restVibration: restVibration ?? this.restVibration,
     restSound: restSound ?? this.restSound,
     workoutCategory: workoutCategory ?? this.workoutCategory,
+    healthSyncEnabled: healthSyncEnabled ?? this.healthSyncEnabled,
+    healthLastSyncAt: healthLastSyncAt.present
+        ? healthLastSyncAt.value
+        : this.healthLastSyncAt,
+    healthLastSyncError: healthLastSyncError.present
+        ? healthLastSyncError.value
+        : this.healthLastSyncError,
     nutritionistInstructions: nutritionistInstructions.present
         ? nutritionistInstructions.value
         : this.nutritionistInstructions,
@@ -2656,6 +2779,15 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       workoutCategory: data.workoutCategory.present
           ? data.workoutCategory.value
           : this.workoutCategory,
+      healthSyncEnabled: data.healthSyncEnabled.present
+          ? data.healthSyncEnabled.value
+          : this.healthSyncEnabled,
+      healthLastSyncAt: data.healthLastSyncAt.present
+          ? data.healthLastSyncAt.value
+          : this.healthLastSyncAt,
+      healthLastSyncError: data.healthLastSyncError.present
+          ? data.healthLastSyncError.value
+          : this.healthLastSyncError,
       nutritionistInstructions: data.nutritionistInstructions.present
           ? data.nutritionistInstructions.value
           : this.nutritionistInstructions,
@@ -2682,6 +2814,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
           ..write('restVibration: $restVibration, ')
           ..write('restSound: $restSound, ')
           ..write('workoutCategory: $workoutCategory, ')
+          ..write('healthSyncEnabled: $healthSyncEnabled, ')
+          ..write('healthLastSyncAt: $healthLastSyncAt, ')
+          ..write('healthLastSyncError: $healthLastSyncError, ')
           ..write('nutritionistInstructions: $nutritionistInstructions, ')
           ..write('trainerInstructions: $trainerInstructions')
           ..write(')'))
@@ -2704,6 +2839,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     restVibration,
     restSound,
     workoutCategory,
+    healthSyncEnabled,
+    healthLastSyncAt,
+    healthLastSyncError,
     nutritionistInstructions,
     trainerInstructions,
   );
@@ -2725,6 +2863,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
           other.restVibration == this.restVibration &&
           other.restSound == this.restSound &&
           other.workoutCategory == this.workoutCategory &&
+          other.healthSyncEnabled == this.healthSyncEnabled &&
+          other.healthLastSyncAt == this.healthLastSyncAt &&
+          other.healthLastSyncError == this.healthLastSyncError &&
           other.nutritionistInstructions == this.nutritionistInstructions &&
           other.trainerInstructions == this.trainerInstructions);
 }
@@ -2744,6 +2885,9 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
   final Value<bool> restVibration;
   final Value<String> restSound;
   final Value<String> workoutCategory;
+  final Value<bool> healthSyncEnabled;
+  final Value<int?> healthLastSyncAt;
+  final Value<String?> healthLastSyncError;
   final Value<String?> nutritionistInstructions;
   final Value<String?> trainerInstructions;
   const AppSettingsCompanion({
@@ -2761,6 +2905,9 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     this.restVibration = const Value.absent(),
     this.restSound = const Value.absent(),
     this.workoutCategory = const Value.absent(),
+    this.healthSyncEnabled = const Value.absent(),
+    this.healthLastSyncAt = const Value.absent(),
+    this.healthLastSyncError = const Value.absent(),
     this.nutritionistInstructions = const Value.absent(),
     this.trainerInstructions = const Value.absent(),
   });
@@ -2779,6 +2926,9 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     this.restVibration = const Value.absent(),
     this.restSound = const Value.absent(),
     this.workoutCategory = const Value.absent(),
+    this.healthSyncEnabled = const Value.absent(),
+    this.healthLastSyncAt = const Value.absent(),
+    this.healthLastSyncError = const Value.absent(),
     this.nutritionistInstructions = const Value.absent(),
     this.trainerInstructions = const Value.absent(),
   });
@@ -2797,6 +2947,9 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     Expression<bool>? restVibration,
     Expression<String>? restSound,
     Expression<String>? workoutCategory,
+    Expression<bool>? healthSyncEnabled,
+    Expression<int>? healthLastSyncAt,
+    Expression<String>? healthLastSyncError,
     Expression<String>? nutritionistInstructions,
     Expression<String>? trainerInstructions,
   }) {
@@ -2815,6 +2968,10 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
       if (restVibration != null) 'rest_vibration': restVibration,
       if (restSound != null) 'rest_sound': restSound,
       if (workoutCategory != null) 'workout_category': workoutCategory,
+      if (healthSyncEnabled != null) 'health_sync_enabled': healthSyncEnabled,
+      if (healthLastSyncAt != null) 'health_last_sync_at': healthLastSyncAt,
+      if (healthLastSyncError != null)
+        'health_last_sync_error': healthLastSyncError,
       if (nutritionistInstructions != null)
         'nutritionist_instructions': nutritionistInstructions,
       if (trainerInstructions != null)
@@ -2837,6 +2994,9 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     Value<bool>? restVibration,
     Value<String>? restSound,
     Value<String>? workoutCategory,
+    Value<bool>? healthSyncEnabled,
+    Value<int?>? healthLastSyncAt,
+    Value<String?>? healthLastSyncError,
     Value<String?>? nutritionistInstructions,
     Value<String?>? trainerInstructions,
   }) {
@@ -2855,6 +3015,9 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
       restVibration: restVibration ?? this.restVibration,
       restSound: restSound ?? this.restSound,
       workoutCategory: workoutCategory ?? this.workoutCategory,
+      healthSyncEnabled: healthSyncEnabled ?? this.healthSyncEnabled,
+      healthLastSyncAt: healthLastSyncAt ?? this.healthLastSyncAt,
+      healthLastSyncError: healthLastSyncError ?? this.healthLastSyncError,
       nutritionistInstructions:
           nutritionistInstructions ?? this.nutritionistInstructions,
       trainerInstructions: trainerInstructions ?? this.trainerInstructions,
@@ -2906,6 +3069,17 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     if (workoutCategory.present) {
       map['workout_category'] = Variable<String>(workoutCategory.value);
     }
+    if (healthSyncEnabled.present) {
+      map['health_sync_enabled'] = Variable<bool>(healthSyncEnabled.value);
+    }
+    if (healthLastSyncAt.present) {
+      map['health_last_sync_at'] = Variable<int>(healthLastSyncAt.value);
+    }
+    if (healthLastSyncError.present) {
+      map['health_last_sync_error'] = Variable<String>(
+        healthLastSyncError.value,
+      );
+    }
     if (nutritionistInstructions.present) {
       map['nutritionist_instructions'] = Variable<String>(
         nutritionistInstructions.value,
@@ -2934,6 +3108,9 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
           ..write('restVibration: $restVibration, ')
           ..write('restSound: $restSound, ')
           ..write('workoutCategory: $workoutCategory, ')
+          ..write('healthSyncEnabled: $healthSyncEnabled, ')
+          ..write('healthLastSyncAt: $healthLastSyncAt, ')
+          ..write('healthLastSyncError: $healthLastSyncError, ')
           ..write('nutritionistInstructions: $nutritionistInstructions, ')
           ..write('trainerInstructions: $trainerInstructions')
           ..write(')'))
@@ -6570,6 +6747,704 @@ class WorkoutRestStatesCompanion extends UpdateCompanion<WorkoutRestStateRow> {
   }
 }
 
+class $HealthDaysTable extends HealthDays
+    with TableInfo<$HealthDaysTable, HealthDayRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HealthDaysTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    clientDefault: _nowMs,
+  );
+  static const VerificationMeta _updatedByMeta = const VerificationMeta(
+    'updatedBy',
+  );
+  @override
+  late final GeneratedColumn<String> updatedBy = GeneratedColumn<String>(
+    'updated_by',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _activeCaloriesMeta = const VerificationMeta(
+    'activeCalories',
+  );
+  @override
+  late final GeneratedColumn<double> activeCalories = GeneratedColumn<double>(
+    'active_calories',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _basalCaloriesMeta = const VerificationMeta(
+    'basalCalories',
+  );
+  @override
+  late final GeneratedColumn<double> basalCalories = GeneratedColumn<double>(
+    'basal_calories',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _totalCaloriesMeta = const VerificationMeta(
+    'totalCalories',
+  );
+  @override
+  late final GeneratedColumn<double> totalCalories = GeneratedColumn<double>(
+    'total_calories',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _stepsMeta = const VerificationMeta('steps');
+  @override
+  late final GeneratedColumn<int> steps = GeneratedColumn<int>(
+    'steps',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _avgHeartRateMeta = const VerificationMeta(
+    'avgHeartRate',
+  );
+  @override
+  late final GeneratedColumn<double> avgHeartRate = GeneratedColumn<double>(
+    'avg_heart_rate',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _restingHeartRateMeta = const VerificationMeta(
+    'restingHeartRate',
+  );
+  @override
+  late final GeneratedColumn<double> restingHeartRate = GeneratedColumn<double>(
+    'resting_heart_rate',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sleepMinutesMeta = const VerificationMeta(
+    'sleepMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> sleepMinutes = GeneratedColumn<int>(
+    'sleep_minutes',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    updatedAt,
+    updatedBy,
+    deletedAt,
+    id,
+    activeCalories,
+    basalCalories,
+    totalCalories,
+    steps,
+    avgHeartRate,
+    restingHeartRate,
+    sleepMinutes,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'health_days';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HealthDayRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('updated_by')) {
+      context.handle(
+        _updatedByMeta,
+        updatedBy.isAcceptableOrUnknown(data['updated_by']!, _updatedByMeta),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('active_calories')) {
+      context.handle(
+        _activeCaloriesMeta,
+        activeCalories.isAcceptableOrUnknown(
+          data['active_calories']!,
+          _activeCaloriesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('basal_calories')) {
+      context.handle(
+        _basalCaloriesMeta,
+        basalCalories.isAcceptableOrUnknown(
+          data['basal_calories']!,
+          _basalCaloriesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('total_calories')) {
+      context.handle(
+        _totalCaloriesMeta,
+        totalCalories.isAcceptableOrUnknown(
+          data['total_calories']!,
+          _totalCaloriesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('steps')) {
+      context.handle(
+        _stepsMeta,
+        steps.isAcceptableOrUnknown(data['steps']!, _stepsMeta),
+      );
+    }
+    if (data.containsKey('avg_heart_rate')) {
+      context.handle(
+        _avgHeartRateMeta,
+        avgHeartRate.isAcceptableOrUnknown(
+          data['avg_heart_rate']!,
+          _avgHeartRateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('resting_heart_rate')) {
+      context.handle(
+        _restingHeartRateMeta,
+        restingHeartRate.isAcceptableOrUnknown(
+          data['resting_heart_rate']!,
+          _restingHeartRateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sleep_minutes')) {
+      context.handle(
+        _sleepMinutesMeta,
+        sleepMinutes.isAcceptableOrUnknown(
+          data['sleep_minutes']!,
+          _sleepMinutesMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  HealthDayRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HealthDayRow(
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      updatedBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_by'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      activeCalories: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}active_calories'],
+      ),
+      basalCalories: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}basal_calories'],
+      ),
+      totalCalories: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}total_calories'],
+      ),
+      steps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}steps'],
+      ),
+      avgHeartRate: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}avg_heart_rate'],
+      ),
+      restingHeartRate: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}resting_heart_rate'],
+      ),
+      sleepMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sleep_minutes'],
+      ),
+    );
+  }
+
+  @override
+  $HealthDaysTable createAlias(String alias) {
+    return $HealthDaysTable(attachedDatabase, alias);
+  }
+}
+
+class HealthDayRow extends DataClass implements Insertable<HealthDayRow> {
+  final int updatedAt;
+  final String updatedBy;
+  final int? deletedAt;
+
+  /// Local day key in `yyyy-MM-dd` format.
+  final String id;
+  final double? activeCalories;
+  final double? basalCalories;
+  final double? totalCalories;
+  final int? steps;
+  final double? avgHeartRate;
+  final double? restingHeartRate;
+  final int? sleepMinutes;
+  const HealthDayRow({
+    required this.updatedAt,
+    required this.updatedBy,
+    this.deletedAt,
+    required this.id,
+    this.activeCalories,
+    this.basalCalories,
+    this.totalCalories,
+    this.steps,
+    this.avgHeartRate,
+    this.restingHeartRate,
+    this.sleepMinutes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['updated_by'] = Variable<String>(updatedBy);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['id'] = Variable<String>(id);
+    if (!nullToAbsent || activeCalories != null) {
+      map['active_calories'] = Variable<double>(activeCalories);
+    }
+    if (!nullToAbsent || basalCalories != null) {
+      map['basal_calories'] = Variable<double>(basalCalories);
+    }
+    if (!nullToAbsent || totalCalories != null) {
+      map['total_calories'] = Variable<double>(totalCalories);
+    }
+    if (!nullToAbsent || steps != null) {
+      map['steps'] = Variable<int>(steps);
+    }
+    if (!nullToAbsent || avgHeartRate != null) {
+      map['avg_heart_rate'] = Variable<double>(avgHeartRate);
+    }
+    if (!nullToAbsent || restingHeartRate != null) {
+      map['resting_heart_rate'] = Variable<double>(restingHeartRate);
+    }
+    if (!nullToAbsent || sleepMinutes != null) {
+      map['sleep_minutes'] = Variable<int>(sleepMinutes);
+    }
+    return map;
+  }
+
+  HealthDaysCompanion toCompanion(bool nullToAbsent) {
+    return HealthDaysCompanion(
+      updatedAt: Value(updatedAt),
+      updatedBy: Value(updatedBy),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      id: Value(id),
+      activeCalories: activeCalories == null && nullToAbsent
+          ? const Value.absent()
+          : Value(activeCalories),
+      basalCalories: basalCalories == null && nullToAbsent
+          ? const Value.absent()
+          : Value(basalCalories),
+      totalCalories: totalCalories == null && nullToAbsent
+          ? const Value.absent()
+          : Value(totalCalories),
+      steps: steps == null && nullToAbsent
+          ? const Value.absent()
+          : Value(steps),
+      avgHeartRate: avgHeartRate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(avgHeartRate),
+      restingHeartRate: restingHeartRate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(restingHeartRate),
+      sleepMinutes: sleepMinutes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sleepMinutes),
+    );
+  }
+
+  factory HealthDayRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HealthDayRow(
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      updatedBy: serializer.fromJson<String>(json['updatedBy']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      id: serializer.fromJson<String>(json['id']),
+      activeCalories: serializer.fromJson<double?>(json['activeCalories']),
+      basalCalories: serializer.fromJson<double?>(json['basalCalories']),
+      totalCalories: serializer.fromJson<double?>(json['totalCalories']),
+      steps: serializer.fromJson<int?>(json['steps']),
+      avgHeartRate: serializer.fromJson<double?>(json['avgHeartRate']),
+      restingHeartRate: serializer.fromJson<double?>(json['restingHeartRate']),
+      sleepMinutes: serializer.fromJson<int?>(json['sleepMinutes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'updatedBy': serializer.toJson<String>(updatedBy),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'id': serializer.toJson<String>(id),
+      'activeCalories': serializer.toJson<double?>(activeCalories),
+      'basalCalories': serializer.toJson<double?>(basalCalories),
+      'totalCalories': serializer.toJson<double?>(totalCalories),
+      'steps': serializer.toJson<int?>(steps),
+      'avgHeartRate': serializer.toJson<double?>(avgHeartRate),
+      'restingHeartRate': serializer.toJson<double?>(restingHeartRate),
+      'sleepMinutes': serializer.toJson<int?>(sleepMinutes),
+    };
+  }
+
+  HealthDayRow copyWith({
+    int? updatedAt,
+    String? updatedBy,
+    Value<int?> deletedAt = const Value.absent(),
+    String? id,
+    Value<double?> activeCalories = const Value.absent(),
+    Value<double?> basalCalories = const Value.absent(),
+    Value<double?> totalCalories = const Value.absent(),
+    Value<int?> steps = const Value.absent(),
+    Value<double?> avgHeartRate = const Value.absent(),
+    Value<double?> restingHeartRate = const Value.absent(),
+    Value<int?> sleepMinutes = const Value.absent(),
+  }) => HealthDayRow(
+    updatedAt: updatedAt ?? this.updatedAt,
+    updatedBy: updatedBy ?? this.updatedBy,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    id: id ?? this.id,
+    activeCalories: activeCalories.present
+        ? activeCalories.value
+        : this.activeCalories,
+    basalCalories: basalCalories.present
+        ? basalCalories.value
+        : this.basalCalories,
+    totalCalories: totalCalories.present
+        ? totalCalories.value
+        : this.totalCalories,
+    steps: steps.present ? steps.value : this.steps,
+    avgHeartRate: avgHeartRate.present ? avgHeartRate.value : this.avgHeartRate,
+    restingHeartRate: restingHeartRate.present
+        ? restingHeartRate.value
+        : this.restingHeartRate,
+    sleepMinutes: sleepMinutes.present ? sleepMinutes.value : this.sleepMinutes,
+  );
+  HealthDayRow copyWithCompanion(HealthDaysCompanion data) {
+    return HealthDayRow(
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      updatedBy: data.updatedBy.present ? data.updatedBy.value : this.updatedBy,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      id: data.id.present ? data.id.value : this.id,
+      activeCalories: data.activeCalories.present
+          ? data.activeCalories.value
+          : this.activeCalories,
+      basalCalories: data.basalCalories.present
+          ? data.basalCalories.value
+          : this.basalCalories,
+      totalCalories: data.totalCalories.present
+          ? data.totalCalories.value
+          : this.totalCalories,
+      steps: data.steps.present ? data.steps.value : this.steps,
+      avgHeartRate: data.avgHeartRate.present
+          ? data.avgHeartRate.value
+          : this.avgHeartRate,
+      restingHeartRate: data.restingHeartRate.present
+          ? data.restingHeartRate.value
+          : this.restingHeartRate,
+      sleepMinutes: data.sleepMinutes.present
+          ? data.sleepMinutes.value
+          : this.sleepMinutes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HealthDayRow(')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('updatedBy: $updatedBy, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('id: $id, ')
+          ..write('activeCalories: $activeCalories, ')
+          ..write('basalCalories: $basalCalories, ')
+          ..write('totalCalories: $totalCalories, ')
+          ..write('steps: $steps, ')
+          ..write('avgHeartRate: $avgHeartRate, ')
+          ..write('restingHeartRate: $restingHeartRate, ')
+          ..write('sleepMinutes: $sleepMinutes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    updatedAt,
+    updatedBy,
+    deletedAt,
+    id,
+    activeCalories,
+    basalCalories,
+    totalCalories,
+    steps,
+    avgHeartRate,
+    restingHeartRate,
+    sleepMinutes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HealthDayRow &&
+          other.updatedAt == this.updatedAt &&
+          other.updatedBy == this.updatedBy &&
+          other.deletedAt == this.deletedAt &&
+          other.id == this.id &&
+          other.activeCalories == this.activeCalories &&
+          other.basalCalories == this.basalCalories &&
+          other.totalCalories == this.totalCalories &&
+          other.steps == this.steps &&
+          other.avgHeartRate == this.avgHeartRate &&
+          other.restingHeartRate == this.restingHeartRate &&
+          other.sleepMinutes == this.sleepMinutes);
+}
+
+class HealthDaysCompanion extends UpdateCompanion<HealthDayRow> {
+  final Value<int> updatedAt;
+  final Value<String> updatedBy;
+  final Value<int?> deletedAt;
+  final Value<String> id;
+  final Value<double?> activeCalories;
+  final Value<double?> basalCalories;
+  final Value<double?> totalCalories;
+  final Value<int?> steps;
+  final Value<double?> avgHeartRate;
+  final Value<double?> restingHeartRate;
+  final Value<int?> sleepMinutes;
+  final Value<int> rowid;
+  const HealthDaysCompanion({
+    this.updatedAt = const Value.absent(),
+    this.updatedBy = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.id = const Value.absent(),
+    this.activeCalories = const Value.absent(),
+    this.basalCalories = const Value.absent(),
+    this.totalCalories = const Value.absent(),
+    this.steps = const Value.absent(),
+    this.avgHeartRate = const Value.absent(),
+    this.restingHeartRate = const Value.absent(),
+    this.sleepMinutes = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HealthDaysCompanion.insert({
+    this.updatedAt = const Value.absent(),
+    this.updatedBy = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    required String id,
+    this.activeCalories = const Value.absent(),
+    this.basalCalories = const Value.absent(),
+    this.totalCalories = const Value.absent(),
+    this.steps = const Value.absent(),
+    this.avgHeartRate = const Value.absent(),
+    this.restingHeartRate = const Value.absent(),
+    this.sleepMinutes = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id);
+  static Insertable<HealthDayRow> custom({
+    Expression<int>? updatedAt,
+    Expression<String>? updatedBy,
+    Expression<int>? deletedAt,
+    Expression<String>? id,
+    Expression<double>? activeCalories,
+    Expression<double>? basalCalories,
+    Expression<double>? totalCalories,
+    Expression<int>? steps,
+    Expression<double>? avgHeartRate,
+    Expression<double>? restingHeartRate,
+    Expression<int>? sleepMinutes,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (updatedBy != null) 'updated_by': updatedBy,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (id != null) 'id': id,
+      if (activeCalories != null) 'active_calories': activeCalories,
+      if (basalCalories != null) 'basal_calories': basalCalories,
+      if (totalCalories != null) 'total_calories': totalCalories,
+      if (steps != null) 'steps': steps,
+      if (avgHeartRate != null) 'avg_heart_rate': avgHeartRate,
+      if (restingHeartRate != null) 'resting_heart_rate': restingHeartRate,
+      if (sleepMinutes != null) 'sleep_minutes': sleepMinutes,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HealthDaysCompanion copyWith({
+    Value<int>? updatedAt,
+    Value<String>? updatedBy,
+    Value<int?>? deletedAt,
+    Value<String>? id,
+    Value<double?>? activeCalories,
+    Value<double?>? basalCalories,
+    Value<double?>? totalCalories,
+    Value<int?>? steps,
+    Value<double?>? avgHeartRate,
+    Value<double?>? restingHeartRate,
+    Value<int?>? sleepMinutes,
+    Value<int>? rowid,
+  }) {
+    return HealthDaysCompanion(
+      updatedAt: updatedAt ?? this.updatedAt,
+      updatedBy: updatedBy ?? this.updatedBy,
+      deletedAt: deletedAt ?? this.deletedAt,
+      id: id ?? this.id,
+      activeCalories: activeCalories ?? this.activeCalories,
+      basalCalories: basalCalories ?? this.basalCalories,
+      totalCalories: totalCalories ?? this.totalCalories,
+      steps: steps ?? this.steps,
+      avgHeartRate: avgHeartRate ?? this.avgHeartRate,
+      restingHeartRate: restingHeartRate ?? this.restingHeartRate,
+      sleepMinutes: sleepMinutes ?? this.sleepMinutes,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (updatedBy.present) {
+      map['updated_by'] = Variable<String>(updatedBy.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (activeCalories.present) {
+      map['active_calories'] = Variable<double>(activeCalories.value);
+    }
+    if (basalCalories.present) {
+      map['basal_calories'] = Variable<double>(basalCalories.value);
+    }
+    if (totalCalories.present) {
+      map['total_calories'] = Variable<double>(totalCalories.value);
+    }
+    if (steps.present) {
+      map['steps'] = Variable<int>(steps.value);
+    }
+    if (avgHeartRate.present) {
+      map['avg_heart_rate'] = Variable<double>(avgHeartRate.value);
+    }
+    if (restingHeartRate.present) {
+      map['resting_heart_rate'] = Variable<double>(restingHeartRate.value);
+    }
+    if (sleepMinutes.present) {
+      map['sleep_minutes'] = Variable<int>(sleepMinutes.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HealthDaysCompanion(')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('updatedBy: $updatedBy, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('id: $id, ')
+          ..write('activeCalories: $activeCalories, ')
+          ..write('basalCalories: $basalCalories, ')
+          ..write('totalCalories: $totalCalories, ')
+          ..write('steps: $steps, ')
+          ..write('avgHeartRate: $avgHeartRate, ')
+          ..write('restingHeartRate: $restingHeartRate, ')
+          ..write('sleepMinutes: $sleepMinutes, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -6592,6 +7467,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $WorkoutSetRecordsTable(this);
   late final $WorkoutRestStatesTable workoutRestStates =
       $WorkoutRestStatesTable(this);
+  late final $HealthDaysTable healthDays = $HealthDaysTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -6609,6 +7485,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     workoutSessions,
     workoutSetRecords,
     workoutRestStates,
+    healthDays,
   ];
 }
 
@@ -7645,6 +8522,9 @@ typedef $$AppSettingsTableCreateCompanionBuilder =
       Value<bool> restVibration,
       Value<String> restSound,
       Value<String> workoutCategory,
+      Value<bool> healthSyncEnabled,
+      Value<int?> healthLastSyncAt,
+      Value<String?> healthLastSyncError,
       Value<String?> nutritionistInstructions,
       Value<String?> trainerInstructions,
     });
@@ -7664,6 +8544,9 @@ typedef $$AppSettingsTableUpdateCompanionBuilder =
       Value<bool> restVibration,
       Value<String> restSound,
       Value<String> workoutCategory,
+      Value<bool> healthSyncEnabled,
+      Value<int?> healthLastSyncAt,
+      Value<String?> healthLastSyncError,
       Value<String?> nutritionistInstructions,
       Value<String?> trainerInstructions,
     });
@@ -7744,6 +8627,21 @@ class $$AppSettingsTableFilterComposer
 
   ColumnFilters<String> get workoutCategory => $composableBuilder(
     column: $table.workoutCategory,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get healthSyncEnabled => $composableBuilder(
+    column: $table.healthSyncEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get healthLastSyncAt => $composableBuilder(
+    column: $table.healthLastSyncAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get healthLastSyncError => $composableBuilder(
+    column: $table.healthLastSyncError,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7837,6 +8735,21 @@ class $$AppSettingsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get healthSyncEnabled => $composableBuilder(
+    column: $table.healthSyncEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get healthLastSyncAt => $composableBuilder(
+    column: $table.healthLastSyncAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get healthLastSyncError => $composableBuilder(
+    column: $table.healthLastSyncError,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get nutritionistInstructions => $composableBuilder(
     column: $table.nutritionistInstructions,
     builder: (column) => ColumnOrderings(column),
@@ -7909,6 +8822,21 @@ class $$AppSettingsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<bool> get healthSyncEnabled => $composableBuilder(
+    column: $table.healthSyncEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get healthLastSyncAt => $composableBuilder(
+    column: $table.healthLastSyncAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get healthLastSyncError => $composableBuilder(
+    column: $table.healthLastSyncError,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get nutritionistInstructions => $composableBuilder(
     column: $table.nutritionistInstructions,
     builder: (column) => column,
@@ -7965,6 +8893,9 @@ class $$AppSettingsTableTableManager
                 Value<bool> restVibration = const Value.absent(),
                 Value<String> restSound = const Value.absent(),
                 Value<String> workoutCategory = const Value.absent(),
+                Value<bool> healthSyncEnabled = const Value.absent(),
+                Value<int?> healthLastSyncAt = const Value.absent(),
+                Value<String?> healthLastSyncError = const Value.absent(),
                 Value<String?> nutritionistInstructions = const Value.absent(),
                 Value<String?> trainerInstructions = const Value.absent(),
               }) => AppSettingsCompanion(
@@ -7982,6 +8913,9 @@ class $$AppSettingsTableTableManager
                 restVibration: restVibration,
                 restSound: restSound,
                 workoutCategory: workoutCategory,
+                healthSyncEnabled: healthSyncEnabled,
+                healthLastSyncAt: healthLastSyncAt,
+                healthLastSyncError: healthLastSyncError,
                 nutritionistInstructions: nutritionistInstructions,
                 trainerInstructions: trainerInstructions,
               ),
@@ -8001,6 +8935,9 @@ class $$AppSettingsTableTableManager
                 Value<bool> restVibration = const Value.absent(),
                 Value<String> restSound = const Value.absent(),
                 Value<String> workoutCategory = const Value.absent(),
+                Value<bool> healthSyncEnabled = const Value.absent(),
+                Value<int?> healthLastSyncAt = const Value.absent(),
+                Value<String?> healthLastSyncError = const Value.absent(),
                 Value<String?> nutritionistInstructions = const Value.absent(),
                 Value<String?> trainerInstructions = const Value.absent(),
               }) => AppSettingsCompanion.insert(
@@ -8018,6 +8955,9 @@ class $$AppSettingsTableTableManager
                 restVibration: restVibration,
                 restSound: restSound,
                 workoutCategory: workoutCategory,
+                healthSyncEnabled: healthSyncEnabled,
+                healthLastSyncAt: healthLastSyncAt,
+                healthLastSyncError: healthLastSyncError,
                 nutritionistInstructions: nutritionistInstructions,
                 trainerInstructions: trainerInstructions,
               ),
@@ -9935,6 +10875,332 @@ typedef $$WorkoutRestStatesTableProcessedTableManager =
       WorkoutRestStateRow,
       PrefetchHooks Function()
     >;
+typedef $$HealthDaysTableCreateCompanionBuilder =
+    HealthDaysCompanion Function({
+      Value<int> updatedAt,
+      Value<String> updatedBy,
+      Value<int?> deletedAt,
+      required String id,
+      Value<double?> activeCalories,
+      Value<double?> basalCalories,
+      Value<double?> totalCalories,
+      Value<int?> steps,
+      Value<double?> avgHeartRate,
+      Value<double?> restingHeartRate,
+      Value<int?> sleepMinutes,
+      Value<int> rowid,
+    });
+typedef $$HealthDaysTableUpdateCompanionBuilder =
+    HealthDaysCompanion Function({
+      Value<int> updatedAt,
+      Value<String> updatedBy,
+      Value<int?> deletedAt,
+      Value<String> id,
+      Value<double?> activeCalories,
+      Value<double?> basalCalories,
+      Value<double?> totalCalories,
+      Value<int?> steps,
+      Value<double?> avgHeartRate,
+      Value<double?> restingHeartRate,
+      Value<int?> sleepMinutes,
+      Value<int> rowid,
+    });
+
+class $$HealthDaysTableFilterComposer
+    extends Composer<_$AppDatabase, $HealthDaysTable> {
+  $$HealthDaysTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get activeCalories => $composableBuilder(
+    column: $table.activeCalories,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get basalCalories => $composableBuilder(
+    column: $table.basalCalories,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get totalCalories => $composableBuilder(
+    column: $table.totalCalories,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get steps => $composableBuilder(
+    column: $table.steps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get avgHeartRate => $composableBuilder(
+    column: $table.avgHeartRate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get restingHeartRate => $composableBuilder(
+    column: $table.restingHeartRate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sleepMinutes => $composableBuilder(
+    column: $table.sleepMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$HealthDaysTableOrderingComposer
+    extends Composer<_$AppDatabase, $HealthDaysTable> {
+  $$HealthDaysTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get activeCalories => $composableBuilder(
+    column: $table.activeCalories,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get basalCalories => $composableBuilder(
+    column: $table.basalCalories,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get totalCalories => $composableBuilder(
+    column: $table.totalCalories,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get steps => $composableBuilder(
+    column: $table.steps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get avgHeartRate => $composableBuilder(
+    column: $table.avgHeartRate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get restingHeartRate => $composableBuilder(
+    column: $table.restingHeartRate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sleepMinutes => $composableBuilder(
+    column: $table.sleepMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$HealthDaysTableAnnotationComposer
+    extends Composer<_$AppDatabase, $HealthDaysTable> {
+  $$HealthDaysTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedBy =>
+      $composableBuilder(column: $table.updatedBy, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<double> get activeCalories => $composableBuilder(
+    column: $table.activeCalories,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get basalCalories => $composableBuilder(
+    column: $table.basalCalories,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get totalCalories => $composableBuilder(
+    column: $table.totalCalories,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get steps =>
+      $composableBuilder(column: $table.steps, builder: (column) => column);
+
+  GeneratedColumn<double> get avgHeartRate => $composableBuilder(
+    column: $table.avgHeartRate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get restingHeartRate => $composableBuilder(
+    column: $table.restingHeartRate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sleepMinutes => $composableBuilder(
+    column: $table.sleepMinutes,
+    builder: (column) => column,
+  );
+}
+
+class $$HealthDaysTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $HealthDaysTable,
+          HealthDayRow,
+          $$HealthDaysTableFilterComposer,
+          $$HealthDaysTableOrderingComposer,
+          $$HealthDaysTableAnnotationComposer,
+          $$HealthDaysTableCreateCompanionBuilder,
+          $$HealthDaysTableUpdateCompanionBuilder,
+          (
+            HealthDayRow,
+            BaseReferences<_$AppDatabase, $HealthDaysTable, HealthDayRow>,
+          ),
+          HealthDayRow,
+          PrefetchHooks Function()
+        > {
+  $$HealthDaysTableTableManager(_$AppDatabase db, $HealthDaysTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HealthDaysTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HealthDaysTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$HealthDaysTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> updatedAt = const Value.absent(),
+                Value<String> updatedBy = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<double?> activeCalories = const Value.absent(),
+                Value<double?> basalCalories = const Value.absent(),
+                Value<double?> totalCalories = const Value.absent(),
+                Value<int?> steps = const Value.absent(),
+                Value<double?> avgHeartRate = const Value.absent(),
+                Value<double?> restingHeartRate = const Value.absent(),
+                Value<int?> sleepMinutes = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HealthDaysCompanion(
+                updatedAt: updatedAt,
+                updatedBy: updatedBy,
+                deletedAt: deletedAt,
+                id: id,
+                activeCalories: activeCalories,
+                basalCalories: basalCalories,
+                totalCalories: totalCalories,
+                steps: steps,
+                avgHeartRate: avgHeartRate,
+                restingHeartRate: restingHeartRate,
+                sleepMinutes: sleepMinutes,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> updatedAt = const Value.absent(),
+                Value<String> updatedBy = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                required String id,
+                Value<double?> activeCalories = const Value.absent(),
+                Value<double?> basalCalories = const Value.absent(),
+                Value<double?> totalCalories = const Value.absent(),
+                Value<int?> steps = const Value.absent(),
+                Value<double?> avgHeartRate = const Value.absent(),
+                Value<double?> restingHeartRate = const Value.absent(),
+                Value<int?> sleepMinutes = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HealthDaysCompanion.insert(
+                updatedAt: updatedAt,
+                updatedBy: updatedBy,
+                deletedAt: deletedAt,
+                id: id,
+                activeCalories: activeCalories,
+                basalCalories: basalCalories,
+                totalCalories: totalCalories,
+                steps: steps,
+                avgHeartRate: avgHeartRate,
+                restingHeartRate: restingHeartRate,
+                sleepMinutes: sleepMinutes,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$HealthDaysTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $HealthDaysTable,
+      HealthDayRow,
+      $$HealthDaysTableFilterComposer,
+      $$HealthDaysTableOrderingComposer,
+      $$HealthDaysTableAnnotationComposer,
+      $$HealthDaysTableCreateCompanionBuilder,
+      $$HealthDaysTableUpdateCompanionBuilder,
+      (
+        HealthDayRow,
+        BaseReferences<_$AppDatabase, $HealthDaysTable, HealthDayRow>,
+      ),
+      HealthDayRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -9963,4 +11229,6 @@ class $AppDatabaseManager {
       $$WorkoutSetRecordsTableTableManager(_db, _db.workoutSetRecords);
   $$WorkoutRestStatesTableTableManager get workoutRestStates =>
       $$WorkoutRestStatesTableTableManager(_db, _db.workoutRestStates);
+  $$HealthDaysTableTableManager get healthDays =>
+      $$HealthDaysTableTableManager(_db, _db.healthDays);
 }

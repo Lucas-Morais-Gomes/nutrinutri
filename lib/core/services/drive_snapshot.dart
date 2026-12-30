@@ -359,7 +359,12 @@ class DriveSnapshot {
   static AppSettingsRow? _parseSettings(Object? value) {
     if (value is! Map) return null;
     try {
-      return AppSettingsRow.fromJson(Map<String, dynamic>.from(value));
+      final map = Map<String, dynamic>.from(value);
+      // Snapshots saved before schema v9 lack the Health Connect columns.
+      map.putIfAbsent('healthSyncEnabled', () => false);
+      map.putIfAbsent('healthLastSyncAt', () => null);
+      map.putIfAbsent('healthLastSyncError', () => null);
+      return AppSettingsRow.fromJson(map);
     } catch (_) {
       return null;
     }

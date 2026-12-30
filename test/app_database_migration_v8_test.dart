@@ -36,6 +36,16 @@ void main() {
       await v8.customStatement(
         'ALTER TABLE app_settings DROP COLUMN workout_category',
       );
+      await v8.customStatement('DROP TABLE IF EXISTS health_days');
+      for (final column in [
+        'health_sync_enabled',
+        'health_last_sync_at',
+        'health_last_sync_error',
+      ]) {
+        await v8.customStatement(
+          'ALTER TABLE app_settings DROP COLUMN $column',
+        );
+      }
       await v8.customStatement('PRAGMA user_version = 7');
       await v8.close();
 

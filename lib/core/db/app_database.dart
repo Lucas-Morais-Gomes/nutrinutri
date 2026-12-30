@@ -93,6 +93,16 @@ class AppSettings extends Table with AuditColumns {
   /// Last workout category shown in the Treinos tab (gym/calisthenics).
   TextColumn get workoutCategory => text().withDefault(const Constant('gym'))();
 
+  /// Whether Health Connect data is synced automatically and shown.
+  BoolColumn get healthSyncEnabled =>
+      boolean().withDefault(const Constant(false))();
+
+  /// Epoch milliseconds of the last successful Health Connect sync.
+  IntColumn get healthLastSyncAt => integer().nullable()();
+
+  /// Last Health Connect sync error message, cleared on success.
+  TextColumn get healthLastSyncError => text().nullable()();
+
   /// Optional user-supplied guidance appended on top of the built-in
   /// nutritionist (food analysis) instructions.  The default behaviour and the
   /// strict-JSON response contract stay hardcoded; this only adds extra
@@ -200,6 +210,22 @@ class WorkoutSetRecords extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('HealthDayRow')
+class HealthDays extends Table with AuditColumns {
+  /// Local day key in `yyyy-MM-dd` format.
+  TextColumn get id => text()();
+  RealColumn get activeCalories => real().nullable()();
+  RealColumn get basalCalories => real().nullable()();
+  RealColumn get totalCalories => real().nullable()();
+  IntColumn get steps => integer().nullable()();
+  RealColumn get avgHeartRate => real().nullable()();
+  RealColumn get restingHeartRate => real().nullable()();
+  IntColumn get sleepMinutes => integer().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 @DataClassName('WorkoutRestStateRow')
 class WorkoutRestStates extends Table {
   TextColumn get sessionId => text()();
@@ -226,6 +252,7 @@ class WorkoutRestStates extends Table {
     WorkoutSessions,
     WorkoutSetRecords,
     WorkoutRestStates,
+    HealthDays,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -246,7 +273,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -289,6 +316,12 @@ class AppDatabase extends _$AppDatabase {
         if (from >= 7) {
           await m.addColumn(workoutPlans, workoutPlans.category);
         }
+      }
+      if (from < 9) {
+        await m.createTable(healthDays);
+        await m.addColumn(appSettings, appSettings.healthSyncEnabled);
+        await m.addColumn(appSettings, appSettings.healthLastSyncAt);
+        await m.addColumn(appSettings, appSettings.healthLastSyncError);
       }
     },
   );

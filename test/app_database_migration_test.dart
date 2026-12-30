@@ -16,6 +16,7 @@ void main() {
     await v6.customStatement(
       'ALTER TABLE diary_entries DROP COLUMN ingredients_json',
     );
+    await v6.customStatement('DROP TABLE IF EXISTS health_days');
     for (final table in [
       'workout_rest_states',
       'workout_set_records',
@@ -31,6 +32,9 @@ void main() {
       'rest_vibration',
       'rest_sound',
       'workout_category',
+      'health_sync_enabled',
+      'health_last_sync_at',
+      'health_last_sync_error',
     ]) {
       await v6.customStatement('ALTER TABLE app_settings DROP COLUMN $column');
     }
