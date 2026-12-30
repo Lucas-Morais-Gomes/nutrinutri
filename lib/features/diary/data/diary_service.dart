@@ -6,6 +6,8 @@ import 'package:nutrinutri/core/domain/nutrition_metric.dart';
 import 'package:nutrinutri/core/services/device_id_service.dart';
 import 'package:nutrinutri/core/services/sync_service.dart';
 import 'package:nutrinutri/features/diary/domain/diary_entry.dart';
+import 'package:nutrinutri/features/health/data/health_repository.dart';
+import 'package:nutrinutri/features/health/domain/energy_balance.dart';
 
 class DiaryService {
   DiaryService(this._db, this._deviceId, this._syncService);
@@ -236,6 +238,7 @@ class DiaryService {
       totals[d] = <String, double>{
         for (final metric in NutritionMetricType.values) metric.key: 0,
         'caloriesBurned': 0,
+        'manualCaloriesBurned': 0,
       };
     }
 
@@ -253,8 +256,8 @@ class DiaryService {
           metricsByEntryId[row.id] ?? const <NutritionMetricType, double>{};
 
       if (row.type == EntryType.exercise.index) {
-        summary['caloriesBurned'] =
-            (summary['caloriesBurned'] ?? 0) +
+        summary['manualCaloriesBurned'] =
+            (summary['manualCaloriesBurned'] ?? 0) +
             (metrics[NutritionMetricType.calories] ?? 0);
         continue;
       }
@@ -263,6 +266,21 @@ class DiaryService {
         summary[metric.key] =
             (summary[metric.key] ?? 0) + (metrics[metric] ?? 0);
       }
+    }
+
+    // Budget burned calories: watch active calories replace manual workouts,
+    // using the larger of the two so the same effort is never counted twice.
+    final watchDays = await HealthRepository(_db, _deviceId).getRange(
+      start,
+      end,
+    );
+    for (final entry in totals.entries) {
+      final summary = entry.value;
+      final manual = summary['manualCaloriesBurned'] ?? 0;
+      summary['caloriesBurned'] = effectiveCaloriesBurned(
+        manualBurned: manual,
+        watchData: watchDays[entry.key],
+      );
     }
 
     return totals;
