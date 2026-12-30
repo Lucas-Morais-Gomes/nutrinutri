@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:nutrinutri/core/providers.dart';
 import 'package:nutrinutri/core/router.dart';
+import 'package:nutrinutri/features/health/application/health_providers.dart';
 import 'package:nutrinutri/features/workouts/application/workout_session_controller.dart';
 import 'package:nutrinutri/features/workouts/services/local_rest_notifier.dart';
 import 'package:nutrinutri/l10n/generated/app_localizations.dart';
@@ -21,6 +22,8 @@ Future<void> main() async {
   // We don't await this to keep startup fast.
   // The UI listeners will update when the user is restored.
   unawaited(syncService.restoreSession());
+  // Sync watch data when enabled and already permitted; never prompts here.
+  unawaited(container.read(healthSyncServiceProvider).syncRecent());
 
   runApp(
     UncontrolledProviderScope(
@@ -75,6 +78,7 @@ class _NutriNutriAppWrapperState extends State<NutriNutriAppWrapper> {
       await syncService.restoreSession();
     }
     await syncService.syncIfNeeded();
+    unawaited(container.read(healthSyncServiceProvider).syncRecent());
   }
 
   Future<void> _onInactive() async {

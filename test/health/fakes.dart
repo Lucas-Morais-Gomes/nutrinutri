@@ -2,10 +2,6 @@ import 'package:nutrinutri/features/health/data/health_data_source.dart';
 import 'package:nutrinutri/features/health/domain/daily_health_data.dart';
 
 class FakeHealthDataSource implements HealthDataSource {
-  FakeHealthDataSource({HealthDataSource? delegate}) : delegate = delegate;
-
-  final HealthDataSource? delegate;
-
   HealthAvailability availabilityValue = HealthAvailability.available;
   Set<HealthMetric> granted = HealthMetric.values.toSet();
   Set<HealthMetric> requestResult = HealthMetric.values.toSet();
