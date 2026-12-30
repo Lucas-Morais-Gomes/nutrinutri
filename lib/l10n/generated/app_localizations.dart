@@ -1599,6 +1599,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The system did not show the permission request. Open the app settings and allow notifications.'**
   String get settingsNotificationsDeniedBody;
+
+  /// No description provided for @healthSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect (watch)'**
+  String get healthSectionTitle;
+
+  /// No description provided for @healthCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch data'**
+  String get healthCardTitle;
+
+  /// No description provided for @healthUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect is unavailable on this device.'**
+  String get healthUnavailable;
+
+  /// No description provided for @healthUpdateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Health Connect to read watch data.'**
+  String get healthUpdateRequired;
+
+  /// No description provided for @healthInstallUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Install/update'**
+  String get healthInstallUpdate;
+
+  /// No description provided for @healthDisabledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Health Connect to add the watch\'s active calories to your budget and see steps, sleep and heart rate.'**
+  String get healthDisabledBody;
+
+  /// No description provided for @healthConnectButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Health Connect'**
+  String get healthConnectButton;
+
+  /// No description provided for @healthNoPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'No permission granted in Health Connect.'**
+  String get healthNoPermission;
+
+  /// No description provided for @healthGrantAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access'**
+  String get healthGrantAccess;
+
+  /// No description provided for @healthOpenHealthConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Health Connect'**
+  String get healthOpenHealthConnect;
+
+  /// No description provided for @healthNoDataForDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No watch data for this day.'**
+  String get healthNoDataForDay;
+
+  /// No description provided for @healthSyncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get healthSyncNow;
+
+  /// No description provided for @healthSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get healthSyncing;
+
+  /// No description provided for @healthActiveCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Active calories'**
+  String get healthActiveCalories;
+
+  /// No description provided for @healthBasalCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Basal calories (BMR)'**
+  String get healthBasalCalories;
+
+  /// No description provided for @healthTotalCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Total calories'**
+  String get healthTotalCalories;
+
+  /// No description provided for @healthSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get healthSteps;
+
+  /// No description provided for @healthAvgHeartRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg HR'**
+  String get healthAvgHeartRate;
+
+  /// No description provided for @healthRestingHeartRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Resting HR'**
+  String get healthRestingHeartRate;
+
+  /// No description provided for @healthSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get healthSleep;
+
+  /// No description provided for @healthSleepDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}min'**
+  String healthSleepDuration(Object hours, Object minutes);
+
+  /// No description provided for @healthBudgetFromWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Burn in budget: {kcal} kcal (manual workout, larger than the watch)'**
+  String healthBudgetFromWorkout(Object kcal);
+
+  /// No description provided for @healthUpdatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {date}'**
+  String healthUpdatedAt(Object date);
+
+  /// No description provided for @healthLastSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sync: {date}'**
+  String healthLastSync(Object date);
+
+  /// No description provided for @healthSyncErrorShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed'**
+  String get healthSyncErrorShort;
+
+  /// No description provided for @healthSyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to sync watch data: {error}'**
+  String healthSyncFailed(Object error);
+
+  /// No description provided for @healthEnableDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect permission was not granted.'**
+  String get healthEnableDenied;
+
+  /// No description provided for @healthPartialPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total} permissions'**
+  String healthPartialPermissions(Object count, Object total);
+
+  /// No description provided for @healthCompletePermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete permissions'**
+  String get healthCompletePermissions;
+
+  /// No description provided for @healthPriorityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Data comes from Health Connect. If something is missing, check that Zepp is syncing with Health Connect.'**
+  String get healthPriorityHint;
+
+  /// No description provided for @healthConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get healthConnected;
+
+  /// No description provided for @healthRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get healthRetry;
 }
 
 class _AppLocalizationsDelegate

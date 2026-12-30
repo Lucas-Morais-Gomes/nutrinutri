@@ -75,6 +75,26 @@ class HealthSyncService {
     return _sync(granted);
   }
 
+  /// Asks for the remaining read permissions and syncs the granted metrics.
+  Future<HealthSyncOutcome> completePermissions() async {
+    if (!await _settings.getHealthSyncEnabled()) {
+      return HealthSyncOutcome.skippedDisabled;
+    }
+    final availability = await _source.availability();
+    if (availability != HealthAvailability.available) {
+      return HealthSyncOutcome.unavailable;
+    }
+    final Set<HealthMetric> granted;
+    try {
+      granted = await _source.requestPermissions();
+    } catch (error) {
+      await _settings.saveHealthLastSyncError(_message(error));
+      return HealthSyncOutcome.failed;
+    }
+    if (granted.isEmpty) return HealthSyncOutcome.noPermission;
+    return _sync(granted);
+  }
+
   /// Turns sync off without deleting the stored days.
   Future<void> disable() async {
     await _settings.saveHealthSyncEnabled(false);

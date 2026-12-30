@@ -170,6 +170,27 @@ void main() {
     expect((await repository.getDay(today))!.sleepMinutes, 450);
   });
 
+  test('completePermissions pede as permissões restantes e sincroniza', () async {
+    await settings.saveHealthSyncEnabled(true);
+    source.granted = {HealthMetric.steps};
+    source.requestResult = HealthMetric.values.toSet();
+    source.days = [DailyHealthData(day: today, steps: 900, activeCalories: 300)];
+
+    final outcome = await service.completePermissions();
+
+    expect(outcome, HealthSyncOutcome.synced);
+    expect(source.requestCount, 1);
+    expect(source.lastGranted, HealthMetric.values.toSet());
+    expect((await repository.getDay(today))!.activeCalories, 300);
+  });
+
+  test('completePermissions desativado não pede permissão', () async {
+    final outcome = await service.completePermissions();
+
+    expect(outcome, HealthSyncOutcome.skippedDisabled);
+    expect(source.requestCount, 0);
+  });
+
   test('disable desliga mantendo os dados', () async {
     await settings.saveHealthSyncEnabled(true);
     source.days = [DailyHealthData(day: today, steps: 1500)];

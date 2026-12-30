@@ -864,4 +864,116 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsNotificationsDeniedBody =>
       'The system did not show the permission request. Open the app settings and allow notifications.';
+
+  @override
+  String get healthSectionTitle => 'Health Connect (watch)';
+
+  @override
+  String get healthCardTitle => 'Watch data';
+
+  @override
+  String get healthUnavailable =>
+      'Health Connect is unavailable on this device.';
+
+  @override
+  String get healthUpdateRequired =>
+      'Update Health Connect to read watch data.';
+
+  @override
+  String get healthInstallUpdate => 'Install/update';
+
+  @override
+  String get healthDisabledBody =>
+      'Connect Health Connect to add the watch\'s active calories to your budget and see steps, sleep and heart rate.';
+
+  @override
+  String get healthConnectButton => 'Connect Health Connect';
+
+  @override
+  String get healthNoPermission => 'No permission granted in Health Connect.';
+
+  @override
+  String get healthGrantAccess => 'Allow access';
+
+  @override
+  String get healthOpenHealthConnect => 'Open Health Connect';
+
+  @override
+  String get healthNoDataForDay => 'No watch data for this day.';
+
+  @override
+  String get healthSyncNow => 'Sync now';
+
+  @override
+  String get healthSyncing => 'Syncing…';
+
+  @override
+  String get healthActiveCalories => 'Active calories';
+
+  @override
+  String get healthBasalCalories => 'Basal calories (BMR)';
+
+  @override
+  String get healthTotalCalories => 'Total calories';
+
+  @override
+  String get healthSteps => 'Steps';
+
+  @override
+  String get healthAvgHeartRate => 'Avg HR';
+
+  @override
+  String get healthRestingHeartRate => 'Resting HR';
+
+  @override
+  String get healthSleep => 'Sleep';
+
+  @override
+  String healthSleepDuration(Object hours, Object minutes) {
+    return '${hours}h ${minutes}min';
+  }
+
+  @override
+  String healthBudgetFromWorkout(Object kcal) {
+    return 'Burn in budget: $kcal kcal (manual workout, larger than the watch)';
+  }
+
+  @override
+  String healthUpdatedAt(Object date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String healthLastSync(Object date) {
+    return 'Last sync: $date';
+  }
+
+  @override
+  String get healthSyncErrorShort => 'Sync failed';
+
+  @override
+  String healthSyncFailed(Object error) {
+    return 'Failed to sync watch data: $error';
+  }
+
+  @override
+  String get healthEnableDenied => 'Health Connect permission was not granted.';
+
+  @override
+  String healthPartialPermissions(Object count, Object total) {
+    return '$count of $total permissions';
+  }
+
+  @override
+  String get healthCompletePermissions => 'Complete permissions';
+
+  @override
+  String get healthPriorityHint =>
+      'Data comes from Health Connect. If something is missing, check that Zepp is syncing with Health Connect.';
+
+  @override
+  String get healthConnected => 'Connected';
+
+  @override
+  String get healthRetry => 'Try again';
 }

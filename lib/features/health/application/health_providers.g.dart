@@ -353,7 +353,7 @@ final class HealthSyncControllerProvider
 }
 
 String _$healthSyncControllerHash() =>
-    r'f67b63e65ba3a326c7306ca41eeccd088182acd1';
+    r'1ae2a16c197e2b140fce76ae7bbaeb72eba3ef67';
 
 abstract class _$HealthSyncController extends $Notifier<HealthSyncUiState> {
   HealthSyncUiState build();

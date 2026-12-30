@@ -104,6 +104,10 @@ class HealthSyncController extends _$HealthSyncController {
     return _run(_service.enableAndSync);
   }
 
+  Future<HealthSyncOutcome> completePermissions() {
+    return _run(_service.completePermissions);
+  }
+
   Future<HealthSyncOutcome> syncNow() {
     return _run(() => _service.syncRecent(manual: true));
   }

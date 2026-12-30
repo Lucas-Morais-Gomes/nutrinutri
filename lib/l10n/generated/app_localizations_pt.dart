@@ -869,4 +869,116 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsNotificationsDeniedBody =>
       'O sistema não mostrou o pedido de permissão. Abra as configurações do app e permita as notificações.';
+
+  @override
+  String get healthSectionTitle => 'Health Connect (relógio)';
+
+  @override
+  String get healthCardTitle => 'Dados do relógio';
+
+  @override
+  String get healthUnavailable => 'Health Connect indisponível neste aparelho.';
+
+  @override
+  String get healthUpdateRequired =>
+      'Atualize o Health Connect para ler os dados do relógio.';
+
+  @override
+  String get healthInstallUpdate => 'Instalar/atualizar';
+
+  @override
+  String get healthDisabledBody =>
+      'Conecte o Health Connect para somar as calorias ativas do relógio e ver passos, sono e frequência cardíaca.';
+
+  @override
+  String get healthConnectButton => 'Conectar Health Connect';
+
+  @override
+  String get healthNoPermission =>
+      'Nenhuma permissão concedida no Health Connect.';
+
+  @override
+  String get healthGrantAccess => 'Permitir acesso';
+
+  @override
+  String get healthOpenHealthConnect => 'Abrir Health Connect';
+
+  @override
+  String get healthNoDataForDay => 'Sem dados do relógio neste dia.';
+
+  @override
+  String get healthSyncNow => 'Sincronizar agora';
+
+  @override
+  String get healthSyncing => 'Sincronizando…';
+
+  @override
+  String get healthActiveCalories => 'Calorias ativas';
+
+  @override
+  String get healthBasalCalories => 'Calorias basais (TMB)';
+
+  @override
+  String get healthTotalCalories => 'Calorias totais';
+
+  @override
+  String get healthSteps => 'Passos';
+
+  @override
+  String get healthAvgHeartRate => 'FC média';
+
+  @override
+  String get healthRestingHeartRate => 'FC em repouso';
+
+  @override
+  String get healthSleep => 'Sono';
+
+  @override
+  String healthSleepDuration(Object hours, Object minutes) {
+    return '${hours}h ${minutes}min';
+  }
+
+  @override
+  String healthBudgetFromWorkout(Object kcal) {
+    return 'Gasto no orçamento: $kcal kcal (treino manual, maior que o relógio)';
+  }
+
+  @override
+  String healthUpdatedAt(Object date) {
+    return 'Atualizado em $date';
+  }
+
+  @override
+  String healthLastSync(Object date) {
+    return 'Última sincronização: $date';
+  }
+
+  @override
+  String get healthSyncErrorShort => 'Falha ao sincronizar';
+
+  @override
+  String healthSyncFailed(Object error) {
+    return 'Falha ao sincronizar dados do relógio: $error';
+  }
+
+  @override
+  String get healthEnableDenied => 'Permissão do Health Connect não concedida.';
+
+  @override
+  String healthPartialPermissions(Object count, Object total) {
+    return '$count de $total permissões';
+  }
+
+  @override
+  String get healthCompletePermissions => 'Completar permissões';
+
+  @override
+  String get healthPriorityHint =>
+      'Os dados vêm do Health Connect. Se faltar algo, verifique se o Zepp está sincronizando com o Health Connect.';
+
+  @override
+  String get healthConnected => 'Conectado';
+
+  @override
+  String get healthRetry => 'Tentar novamente';
 }

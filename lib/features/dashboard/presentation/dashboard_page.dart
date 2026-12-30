@@ -10,6 +10,7 @@ import 'package:nutrinutri/features/dashboard/presentation/widgets/date_switcher
 import 'package:nutrinutri/features/dashboard/presentation/widgets/entries_list.dart';
 import 'package:nutrinutri/features/dashboard/presentation/widgets/water_log_dialog.dart';
 import 'package:nutrinutri/features/diary/application/diary_controller.dart';
+import 'package:nutrinutri/features/health/presentation/widgets/health_summary_card.dart';
 import 'package:nutrinutri/l10n/generated/app_localizations.dart';
 
 class DashboardPage extends ConsumerStatefulWidget {
@@ -212,6 +213,8 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
                             ),
                             const Gap(16),
                             DailySummarySection(today: _selectedDate),
+                            const Gap(16),
+                            HealthSummaryCard(date: _selectedDate),
                           ],
                         ),
                       ),
@@ -249,6 +252,8 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
           DateSwitcher(selectedDate: _selectedDate, onDateChange: _updateDate),
           const Gap(8),
           DailySummarySection(today: _selectedDate),
+          const Gap(16),
+          HealthSummaryCard(date: _selectedDate),
           const Gap(24),
           EntriesList(today: _selectedDate, onRefresh: _refresh),
           const Gap(80),
